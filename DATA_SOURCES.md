@@ -144,7 +144,7 @@ Real-time electricity data is obtained using [parsers](https://github.com/electr
   - PJM (US-MIDA-PJM): [PJM](http://www.pjm.com/markets-and-operations.aspx)
   - Puerto Rico (PR): [AEEPR](https://aeepr.com/#/operacion)
   - Southwest Power Pool (US-CENT-SWPP): [SPP](https://portal.spp.org/integrated-marketplace)
-- Uruguay: [UTE](https://apps.ute.com.uy/SgePublico/ConsPotenciaGeneracionArbolXFuente.aspx)
+- Uruguay: [ADME](https://pronos.adme.com.uy/gpf.php)
 - Vietnam: [EVN](https://www.nldc.evn.vn/)
   &nbsp;</details>
 
