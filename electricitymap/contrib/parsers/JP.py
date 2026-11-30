@@ -64,8 +64,15 @@ _LEGACY_RESOLUTION = timedelta(hours=1)
 # data, verified against the actual files (not just their existence).
 # Every source publishes the production mix and the area demand (エリア需要) in
 # the same row, so fetch_production and fetch_consumption share the downloads,
-# the routing and the row filtering, and differ only in the columns they read
-# (see _AreaSignal).
+# the routing and the row filtering, and differ only in the columns they read.
+# Each source has one column map, sending every column it reads to a
+# (mode, category) target: "production" and "storage" columns feed
+# fetch_production, the "consumption" column (the area demand) feeds
+# fetch_consumption (see _AreaSignal).
+
+# The area demand: the load served in the area (equal to 合計, total supply
+# incl. net imports), excluding pumping.
+_DEMAND = ("demand", "consumption")
 
 
 @dataclass(frozen=True)
@@ -209,10 +216,10 @@ _AREA_CSV_CONFIGS: dict[str, _AreaCsvConfig] = {
 # vs split DATE/TIME; multi-row and multi-line-quoted headers; unit suffixes;
 # ambiguous duplicated 実績/抑制量 sub-columns). Rather than fight the column
 # names, we map by COLUMN INDEX (stable per TSO across years, verified) and find
-# the first data row dynamically. column_map: {col_index: (mode, "production"|"storage")}.
-# Combined thermal (火力 / 火力等) maps to "unknown" — it cannot be split.
-# demand_column: index of the area demand (エリア需要), the column right after
-# the date/time column(s): 1 in the combined DATE_TIME layout, 2 in the split one.
+# the first data row dynamically. column_map: {col_index: (mode, category)}.
+# Combined thermal (火力 / 火力等) maps to "unknown" — it cannot be split. The
+# area demand is the column right after the date/time column(s): 1 in the
+# combined DATE_TIME layout, 2 in the split one.
 
 
 @dataclass(frozen=True)
@@ -223,7 +230,6 @@ class _LegacyAreaConfig:
     url_builder: Callable[[datetime], str]
     source: str
     column_map: dict[int, tuple[str, str]]
-    demand_column: int
     datetime_combined: bool = False  # True: one "YYYY/M/D H:MM" column at index 0
     kanji_time: bool = False  # True: TIME column is "N時" (JP-HKD)
     unit_multiplier: float = 1.0  # JP-TK is in 万kWh (×10 → MWh ≈ MW at 1h)
@@ -245,6 +251,7 @@ def _hr_legacy_url(dt: datetime) -> str:
 
 # Split DATE/TIME layout shared by HKD, TK, CB, HR, CG, SK (demand at 2, fuels 3-13).
 _LEGACY_MAP_SPLIT_STANDARD: dict[int, tuple[str, str]] = {
+    2: _DEMAND,  # エリア需要
     3: ("nuclear", "production"),
     4: ("unknown", "production"),  # 火力 (combined thermal)
     5: ("hydro", "production"),
@@ -264,7 +271,6 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         ),
         source="hepco.co.jp",
         column_map=_LEGACY_MAP_SPLIT_STANDARD,
-        demand_column=2,
         kanji_time=True,
     ),
     "JP-TH": _LegacyAreaConfig(
@@ -276,6 +282,7 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         source="setsuden.nw.tohoku-epco.co.jp",
         # Tohoku column order differs (hydro/thermal/nuclear before solar).
         column_map={
+            1: _DEMAND,
             2: ("hydro", "production"),
             3: ("unknown", "production"),
             4: ("nuclear", "production"),
@@ -285,7 +292,6 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
             10: ("biomass", "production"),
             11: ("hydro", "storage"),
         },
-        demand_column=1,
         datetime_combined=True,
     ),
     "JP-TK": _LegacyAreaConfig(
@@ -295,7 +301,6 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         ),
         source="tepco.co.jp",
         column_map=_LEGACY_MAP_SPLIT_STANDARD,
-        demand_column=2,
         unit_multiplier=10.0,  # 万kWh → MWh
     ),
     "JP-CB": _LegacyAreaConfig(
@@ -306,14 +311,12 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         ),
         source="powergrid.chuden.co.jp",
         column_map=_LEGACY_MAP_SPLIT_STANDARD,
-        demand_column=2,
     ),
     "JP-HR": _LegacyAreaConfig(
         start=datetime(2016, 4, 1, tzinfo=ZONE_INFO),
         url_builder=_hr_legacy_url,
         source="rikuden.co.jp",
         column_map=_LEGACY_MAP_SPLIT_STANDARD,
-        demand_column=2,
     ),
     "JP-KN": _LegacyAreaConfig(
         start=datetime(2016, 4, 1, tzinfo=ZONE_INFO),
@@ -324,6 +327,7 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         source="kansai-td.co.jp",
         # Combined DATE_TIME; demand at 1, fuels 2-12.
         column_map={
+            1: _DEMAND,
             2: ("nuclear", "production"),
             3: ("unknown", "production"),
             4: ("hydro", "production"),
@@ -333,7 +337,6 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
             9: ("wind", "production"),
             11: ("hydro", "storage"),
         },
-        demand_column=1,
         datetime_combined=True,
         referer="https://www.kansai-td.co.jp/denkiyoho/area-performance/past.html",
     ),
@@ -345,7 +348,6 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         ),
         source="energia.co.jp",
         column_map=_LEGACY_MAP_SPLIT_STANDARD,
-        demand_column=2,
     ),
     "JP-SK": _LegacyAreaConfig(
         start=datetime(2016, 4, 1, tzinfo=ZONE_INFO),
@@ -356,7 +358,6 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         # Standard split layout, but as a fiscal-year Excel workbook with
         # native datetime/time cells and 万kW units.
         column_map=_LEGACY_MAP_SPLIT_STANDARD,
-        demand_column=2,
         unit_multiplier=10.0,  # 万kW → MW
         xlsx=True,
     ),
@@ -369,6 +370,7 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         source="kyuden.co.jp",
         # Same combined layout as Kansai.
         column_map={
+            1: _DEMAND,
             2: ("nuclear", "production"),
             3: ("unknown", "production"),
             4: ("hydro", "production"),
@@ -378,7 +380,6 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
             9: ("wind", "production"),
             11: ("hydro", "storage"),
         },
-        demand_column=1,
         datetime_combined=True,
     ),
     "JP-ON": _LegacyAreaConfig(
@@ -391,20 +392,22 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         # Islanded grid: only thermal/hydro/biomass/solar/wind (no nuclear,
         # geothermal, pumped or interconnector). Index 3 is an empty spacer.
         column_map={
+            2: _DEMAND,
             4: ("unknown", "production"),
             5: ("hydro", "production"),
             6: ("biomass", "production"),
             7: ("solar", "production"),
             9: ("wind", "production"),
         },
-        demand_column=2,
     ),
 }
 
 # Column mapping: normalized Japanese column name → (mode_name, category).
-# "production" fields go into ProductionMix, "storage" fields into StorageMix (negated).
+# "production" fields go into ProductionMix, "storage" fields into StorageMix
+# (negated), the "consumption" field is the total consumption.
 # Columns not listed here are silently skipped (curtailment, 連系線, 合計, etc.).
 _AREA_COLUMN_MAP: dict[str, tuple[str, str]] = {
+    "エリア需要": _DEMAND,
     "原子力": ("nuclear", "production"),
     "火力(LNG)": ("gas", "production"),
     "火力(石炭)": ("coal", "production"),
@@ -419,12 +422,6 @@ _AREA_COLUMN_MAP: dict[str, tuple[str, str]] = {
     "揚水": ("hydro", "storage"),
     "蓄電池": ("battery", "storage"),
 }
-
-# The area demand column, read by fetch_consumption. It is the load served in
-# the area (equal to 合計, total supply incl. net imports), excluding pumping.
-_AREA_DEMAND_COLUMN = "エリア需要"
-# Target that the demand column of every source maps to.
-_DEMAND = ("demand", "consumption")
 
 
 # ─── Shared value/event helpers ──────────────────────────────────────────────
@@ -480,7 +477,7 @@ def _append_breakdown(
             # Accumulate (several columns can map to one mode, e.g. 火力(その他)
             # and その他 both → "unknown") and clamp negatives to 0.
             production.add_value(mode, value, correct_negative_with_zero=True)
-        else:
+        elif category == "storage":
             # Flip the TSO sign (positive = generating) to the EM convention.
             storage.add_value(mode, -value)
     production_list.append(
@@ -523,17 +520,36 @@ def _append_consumption(
 class _AreaSignal:
     """What to read from the area supply-demand sources, and how to emit it.
 
-    Each source lays the same row out differently, so the signal carries one
-    column mapping per source (name, position or JSON key → target), plus the
-    event list to fill and the function that turns a row's entries into an
-    event. Instances: `_PRODUCTION` and `_CONSUMPTION`, next to the fetchers.
+    Every source sends all the columns it reads to (mode, category) targets in
+    one column map. A signal keeps the columns in its categories, and turns a
+    row's entries into one event of its event list.
     """
 
-    area_columns: dict[str, tuple[str, str]]
-    legacy_columns: Callable[[_LegacyAreaConfig], dict[int, tuple[str, str]]]
-    isep_columns: dict[str, tuple[str, str]]
+    categories: frozenset[str]
     new_events: Callable[[Logger], ProductionBreakdownList | TotalConsumptionList]
     append_event: Callable[..., None]
+
+    def columns(
+        self, column_map: dict[Any, tuple[str, str]]
+    ) -> dict[Any, tuple[str, str]]:
+        """The entries of a source's column map in this signal's categories."""
+        return {
+            key: target
+            for key, target in column_map.items()
+            if target[1] in self.categories
+        }
+
+
+_PRODUCTION = _AreaSignal(
+    categories=frozenset({"production", "storage"}),
+    new_events=ProductionBreakdownList,
+    append_event=_append_breakdown,
+)
+_CONSUMPTION = _AreaSignal(
+    categories=frozenset({"consumption"}),
+    new_events=TotalConsumptionList,
+    append_event=_append_consumption,
+)
 
 
 # ─── Area CSV helper functions ───────────────────────────────────────────────
@@ -615,17 +631,14 @@ def _area_df_to_events(
     df = df[df["_datetime"].notna()]
 
     # Which CSV columns map to which target, e.g. (mode, category)
-    col_targets = [
-        (col, signal.area_columns[col])
-        for col in df.columns
-        if col in signal.area_columns
-    ]
+    columns = signal.columns(_AREA_COLUMN_MAP)
+    col_targets = [(col, columns[col]) for col in df.columns if col in columns]
     if not col_targets and not df.empty:
         # Every TSO file carries these columns; none of them means the TSO
         # renamed its header — fail loud rather than return an empty day.
         raise ParserException(
             parser="JP.py",
-            message=f"Area CSV has none of the columns {list(signal.area_columns)}",
+            message=f"Area CSV has none of the columns {list(columns)}",
             zone_key=zone_key,
         )
 
@@ -799,7 +812,7 @@ def _legacy_df_to_events(
 ) -> list:
     """Convert a legacy archive DataFrame's rows for target_datetime's day."""
     events = signal.new_events(logger)
-    columns = signal.legacy_columns(config)
+    columns = signal.columns(config.column_map)
     target_day = target_datetime.date()
     rows = df.values.tolist()
 
@@ -944,10 +957,9 @@ _ISEP_URL = (
     "&period_length=1day&display_format=residual_demand"
 )
 _ISEP_JSONVAL_RE = re.compile(r"var jsonval = JSON\.parse\('(.*?)'\)", re.S)
-# JSON key → (mode, category) for production; suppression/interconnection are
-# skipped. `demand` is the area demand, read by fetch_consumption.
-_ISEP_DEMAND_KEY = "demand"
+# JSON key → (mode, category); suppression/interconnection are skipped.
 _ISEP_COLUMN_MAP: dict[str, tuple[str, str]] = {
+    "demand": _DEMAND,
     "nuclear": ("nuclear", "production"),
     "thermal": ("unknown", "production"),  # combined thermal, like the legacy CSVs
     "hydro": ("hydro", "production"),
@@ -999,27 +1011,11 @@ def _fetch_isep(
             "isep-energychart.com",
             (
                 (target, _parse_value(record.get(key)))
-                for key, target in signal.isep_columns.items()
+                for key, target in signal.columns(_ISEP_COLUMN_MAP).items()
             ),
             _LEGACY_RESOLUTION,
         )
     return events.to_list()
-
-
-_PRODUCTION = _AreaSignal(
-    area_columns=_AREA_COLUMN_MAP,
-    legacy_columns=lambda config: config.column_map,
-    isep_columns=_ISEP_COLUMN_MAP,
-    new_events=ProductionBreakdownList,
-    append_event=_append_breakdown,
-)
-_CONSUMPTION = _AreaSignal(
-    area_columns={_AREA_DEMAND_COLUMN: _DEMAND},
-    legacy_columns=lambda config: {config.demand_column: _DEMAND},
-    isep_columns={_ISEP_DEMAND_KEY: _DEMAND},
-    new_events=TotalConsumptionList,
-    append_event=_append_consumption,
-)
 
 
 def _fetch_area_events(

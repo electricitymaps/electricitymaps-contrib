@@ -32,6 +32,7 @@ from electricitymap.contrib.parsers.JP import (
     _AREA_COLUMN_MAP,
     _AREA_CSV_CONFIGS,
     _CONSUMPTION,
+    _ISEP_COLUMN_MAP,
     _LEGACY_AREA_CONFIGS,
     _PRODUCTION,
     _area_df_to_events,
@@ -1525,11 +1526,25 @@ def test_consumption_raises_when_demand_column_is_renamed():
         )
 
 
-def test_legacy_demand_column_follows_datetime_columns():
-    """Demand sits right after the date/time column(s) in every legacy layout."""
+def test_legacy_demand_follows_datetime_columns():
+    """Every legacy column map has exactly one demand column, right after the
+    date/time column(s)."""
     for zone_key, config in _LEGACY_AREA_CONFIGS.items():
-        expected = 1 if config.datetime_combined else 2
-        assert config.demand_column == expected, zone_key
+        demand = _CONSUMPTION.columns(config.column_map)
+        assert list(demand) == [1 if config.datetime_combined else 2], zone_key
+
+
+def test_signals_split_every_column_map():
+    """Each mapped column belongs to exactly one signal, in every source."""
+    column_maps = [_AREA_COLUMN_MAP, _ISEP_COLUMN_MAP] + [
+        config.column_map for config in _LEGACY_AREA_CONFIGS.values()
+    ]
+    for column_map in column_maps:
+        production = _PRODUCTION.columns(column_map)
+        consumption = _CONSUMPTION.columns(column_map)
+        assert len(consumption) == 1
+        assert production.keys().isdisjoint(consumption.keys())
+        assert len(production) + len(consumption) == len(column_map)
 
 
 def _legacy_consumption(zone_key: str, text: str, target: datetime) -> list:
