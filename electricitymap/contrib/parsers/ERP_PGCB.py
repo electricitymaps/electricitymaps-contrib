@@ -44,8 +44,7 @@ TABLE_HEADERS = [
     "Adani",  # Import
 ]
 PARSER = "ERP_PGCB.py"
-# Import columns per neighbouring zone. Empty cells (e.g. Adani before it was
-# connected in 2024) count as zero.
+# Import columns per neighbouring zone.
 EXCHANGE_IMPORT_COLUMNS: dict[str, tuple[str, ...]] = {
     "IN-NE": ("bd_import_tripura",),
     "IN-EA": ("bd_import_bheramara", "bd_import_adani"),  # Adani: Jharkhand plant
@@ -54,6 +53,14 @@ EXCHANGE_IMPORT_COLUMNS: dict[str, tuple[str, ...]] = {
 IMPORT_COLUMNS = [
     column for columns in EXCHANGE_IMPORT_COLUMNS.values() for column in columns
 ]
+# First row in which these import columns are filled. Before that they're empty
+# because the import wasn't reported separately: Adani was counted in the Coal
+# column, and there were no Nepal imports yet. After it, an empty cell is
+# missing data.
+IMPORT_COLUMN_START = {
+    "bd_import_adani": datetime(2024, 8, 28, tzinfo=TIMEZONE),
+    "bd_import_nepal": datetime(2024, 11, 14, 18, tzinfo=TIMEZONE),
+}
 
 
 def table_entry_to_float(entry: str):
@@ -196,16 +203,28 @@ def query(
     return row_data
 
 
+def reported_imports(row: dict[str, Any], columns: tuple[str, ...] | list[str]):
+    """
+    The row's values for the import columns that existed at the row's time.
+    A value is None if the cell is empty, i.e. the data is missing.
+    """
+    return [
+        row[column]
+        for column in columns
+        if column not in IMPORT_COLUMN_START
+        or row["time"] >= IMPORT_COLUMN_START[column]
+    ]
+
+
 def domestic_generation_mw(row: dict[str, Any]) -> float | None:
     """
     The table's total generation includes all imports, so subtract them to get
-    the generation within Bangladesh.
+    the generation within Bangladesh. None if the total or an import is missing.
     """
-    if row["total_generation"] is None:
+    imports = reported_imports(row, IMPORT_COLUMNS)
+    if row["total_generation"] is None or None in imports:
         return None
-    return row["total_generation"] - sum(
-        row[column] or 0.0 for column in IMPORT_COLUMNS
-    )
+    return row["total_generation"] - sum(imports)
 
 
 @refetch_frequency(timedelta(days=1))
@@ -273,14 +292,14 @@ def fetch_exchange(
 
     exchange_list = ExchangeList(logger)
     for row in row_data:
-        imports = [row[column] for column in import_columns]
-        if all(value is None for value in imports):
-            continue  # no data in table
+        imports = reported_imports(row, import_columns)
+        if not imports or None in imports:
+            continue  # not reported yet, or missing data
 
         exchange_list.append(
             zoneKey=sortedZoneKeys,
             datetime=row["time"],
-            netFlow=-sum(value or 0.0 for value in imports),  # BD only imports
+            netFlow=-sum(imports),  # BD only imports
             source=SOURCE,
         )
 

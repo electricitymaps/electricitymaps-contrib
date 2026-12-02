@@ -64,11 +64,23 @@ def test_fetch_production_nuclear_and_midnight_row(requests_mock, session):
 
 def test_domestic_generation_subtracts_all_imports():
     row = {
+        "time": datetime.fromisoformat("2025-01-01 12:00:00 +06:00"),
         "total_generation": 1000.0,
         "bd_import_bheramara": 100.0,
         "bd_import_tripura": 50.0,
-        "bd_import_adani": None,  # e.g. before Adani was connected
+        "bd_import_adani": 700.0,
         "bd_import_nepal": 38.0,
     }
-    assert domestic_generation_mw(row) == 812.0
+    assert domestic_generation_mw(row) == 112.0
     assert domestic_generation_mw({**row, "total_generation": None}) is None
+    # Once a column exists, an empty cell is missing data, not zero.
+    assert domestic_generation_mw({**row, "bd_import_nepal": None}) is None
+
+    # Before the Adani and Nepal columns existed, their empty cells are skipped.
+    before = {
+        **row,
+        "time": datetime.fromisoformat("2024-08-27 12:00:00 +06:00"),
+        "bd_import_adani": None,
+        "bd_import_nepal": None,
+    }
+    assert domestic_generation_mw(before) == 850.0
