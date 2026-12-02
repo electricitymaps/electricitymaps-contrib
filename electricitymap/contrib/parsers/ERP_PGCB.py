@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, timedelta
 from logging import Logger, getLogger
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -44,11 +44,15 @@ TABLE_HEADERS = [
     "Adani",  # Import
 ]
 PARSER = "ERP_PGCB.py"
+# Import columns per neighbouring zone. Empty cells (e.g. Adani before it was
+# connected in 2024) count as zero.
+EXCHANGE_IMPORT_COLUMNS: dict[str, tuple[str, ...]] = {
+    "IN-NE": ("bd_import_tripura",),
+    "IN-EA": ("bd_import_bheramara", "bd_import_adani"),  # Adani: Jharkhand plant
+    "NP": ("bd_import_nepal",),
+}
 IMPORT_COLUMNS = [
-    "bd_import_bheramara",
-    "bd_import_tripura",
-    "bd_import_adani",
-    "bd_import_nepal",
+    column for columns in EXCHANGE_IMPORT_COLUMNS.values() for column in columns
 ]
 
 
@@ -80,17 +84,13 @@ def parse_table_body(table_body: Tag) -> list[dict]:
         row_items = row.find_all("td")
         row_items = [item.text.strip() for item in row_items]
 
-        # date and time in [0]; [1] are DD-MM-YYYY; HH:mm[:ss]
-        parsed_day = datetime.strptime(row_items[0], "%d-%m-%Y").date()
-        hour = int(row_items[1][0:2])
-        minute = int(row_items[1][3:5])
-        second = int(row_items[1][6:8])
+        # date and time in [0]; [1] are DD-MM-YYYY; HH:MM:SS
+        parsed_day = datetime.strptime(row_items[0], "%d-%m-%Y")
+        hour, minute, second = (int(part) for part in row_items[1].split(":"))
         # The time label is backwards looking: the 01:00 row covers 00:00-01:00,
         # and the 00:00 row is the last hour of the previous day.
-        row_datetime = (
-            datetime.combine(parsed_day, time(0), tzinfo=TIMEZONE)
-            + timedelta(hours=hour, minutes=minute, seconds=second)
-            - timedelta(hours=1)
+        row_datetime = parsed_day.replace(tzinfo=TIMEZONE) + timedelta(
+            hours=hour - 1, minutes=minute, seconds=second
         )
 
         row_data.append(
@@ -108,7 +108,6 @@ def parse_table_body(table_body: Tag) -> list[dict]:
                 "bd_import_tripura": table_entry_to_float(row_items[11]),
                 "bd_import_adani": table_entry_to_float(row_items[12]),
                 "bd_import_nepal": table_entry_to_float(row_items[13]),
-                "remarks": row_items[14],
             }
         )
 
@@ -200,8 +199,7 @@ def query(
 def domestic_generation_mw(row: dict[str, Any]) -> float | None:
     """
     The table's total generation includes all imports, so subtract them to get
-    the generation within Bangladesh. Empty import cells (e.g. Adani before it
-    was connected in 2024) count as zero.
+    the generation within Bangladesh.
     """
     if row["total_generation"] is None:
         return None
@@ -263,42 +261,26 @@ def fetch_exchange(
 ) -> list[dict[str, Any]]:
     session = session or Session()
 
-    # Query table, contains import from india.
+    sortedZoneKeys = ZoneKey("->".join(sorted([zone_key1, zone_key2])))
+    import_columns = EXCHANGE_IMPORT_COLUMNS.get(zone_key2)
+    if import_columns is None:
+        raise ParserException(
+            parser=PARSER,
+            message=f"Exchange pair {sortedZoneKeys} is not implemented.",
+        )
+
     row_data = query(session, target_datetime, logger)
 
     exchange_list = ExchangeList(logger)
-    sortedZoneKeys = ZoneKey("->".join(sorted([zone_key1, zone_key2])))
-
     for row in row_data:
-        if zone_key2 == "IN-NE":
-            # Import from India NorthEast via Tripura
-            bd_import = row["bd_import_tripura"]
-        elif zone_key2 == "IN-EA":
-            # Import from India East via Bheramara and Adani (Jharkhand plant)
-            bd_import = row["bd_import_bheramara"]
-
-            if (
-                target_datetime is None
-                or target_datetime.date() > datetime(2024, 8, 27).date()
-            ):
-                bd_import += row["bd_import_adani"]
-        elif zone_key2 == "NP":
-            # Import from Nepal
-            bd_import = row["bd_import_nepal"]
-        else:
-            raise ParserException(
-                parser=PARSER,
-                message=f"Exchange pair {sortedZoneKeys} is not implemented.",
-            )
-        if bd_import is None:
+        imports = [row[column] for column in import_columns]
+        if all(value is None for value in imports):
             continue  # no data in table
-
-        bd_export = -1.0 * bd_import
 
         exchange_list.append(
             zoneKey=sortedZoneKeys,
             datetime=row["time"],
-            netFlow=bd_export,
+            netFlow=-sum(value or 0.0 for value in imports),  # BD only imports
             source=SOURCE,
         )
 
