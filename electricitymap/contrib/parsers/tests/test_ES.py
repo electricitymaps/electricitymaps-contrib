@@ -44,6 +44,7 @@ def mock_response(requests_mock):
             content=data.read(),
         )
 
+
 @pytest.mark.parametrize(
     "zone_key,target_date",
     [(z, d) for z, _, d in ZONE_FIXTURES],
