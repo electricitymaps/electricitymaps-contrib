@@ -1,0 +1,37 @@
+# serializer version: 1
+# name: test_fetch_exchange[ES-ES-CE]
+  list([
+    dict({
+      'datetime': datetime.datetime(2026, 12, 2, 21, 0, tzinfo=zoneinfo.ZoneInfo(key='Africa/Ceuta')),
+      'end_datetime': None,
+      'netFlow': 0.7,
+      'sortedZoneKeys': 'ES->ES-CE',
+      'source': 'demanda.ree.es',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+    }),
+    dict({
+      'datetime': datetime.datetime(2026, 12, 2, 21, 5, tzinfo=zoneinfo.ZoneInfo(key='Africa/Ceuta')),
+      'end_datetime': None,
+      'netFlow': 0.7,
+      'sortedZoneKeys': 'ES->ES-CE',
+      'source': 'demanda.ree.es',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+    }),
+    dict({
+      'datetime': datetime.datetime(2026, 12, 2, 21, 10, tzinfo=zoneinfo.ZoneInfo(key='Africa/Ceuta')),
+      'end_datetime': None,
+      'netFlow': 0.7,
+      'sortedZoneKeys': 'ES->ES-CE',
+      'source': 'demanda.ree.es',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+    }),
+    dict({
+      'datetime': datetime.datetime(2026, 12, 2, 21, 15, tzinfo=zoneinfo.ZoneInfo(key='Africa/Ceuta')),
+      'end_datetime': None,
+      'netFlow': 0.7,
+      'sortedZoneKeys': 'ES->ES-CE',
+      'source': 'demanda.ree.es',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+    }),
+  ])
+# ---
