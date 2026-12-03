@@ -15,7 +15,7 @@ ZONE_FIXTURES = [
     (ZoneKey("ES-IB-MA"), "demandaGeneracionBaleares.json", "2024-10-26"),
     (ZoneKey("ES-CN-TE"), "demandaGeneracionCanarias.json", "2024-10-26"),
     (ZoneKey("ES-CN-LZ"), "demandaGeneracionCanariasLanzarote.json", "2026-04-28"),
-    (ZoneKey("ES-CE"), "demandaGeneracionPeninsulaCeuta.json", "2026-12-03"),
+    (ZoneKey("ES-CE"), "demandaGeneracionPeninsulaCeuta.json", "2026-04-21"),
 ]
 
 
@@ -37,6 +37,12 @@ def mock_response(requests_mock):
             content=data.read(),
         )
 
+    with open(f"{MOCKS_DIR}/demandaGeneracionPeninsulaCeutaEnlace.json", "rb") as data:
+        requests_mock.register_uri(
+            GET,
+            ES.get_url(ZoneKey("ES-CE"), "2026-12-03"),
+            content=data.read(),
+        )
 
 @pytest.mark.parametrize(
     "zone_key,target_date",
