@@ -58,8 +58,8 @@ IMPORT_COLUMNS = [
 # column, and there were no Nepal imports yet. After it, an empty cell is
 # missing data.
 IMPORT_COLUMN_START = {
-    "bd_import_adani": datetime(2024, 8, 28, tzinfo=TIMEZONE),
-    "bd_import_nepal": datetime(2024, 11, 14, 18, tzinfo=TIMEZONE),
+    "bd_import_adani": datetime(2024, 8, 28, 1, tzinfo=TIMEZONE),
+    "bd_import_nepal": datetime(2024, 11, 14, 19, tzinfo=TIMEZONE),
 }
 
 
@@ -91,14 +91,13 @@ def parse_table_body(table_body: Tag) -> list[dict]:
         row_items = row.find_all("td")
         row_items = [item.text.strip() for item in row_items]
 
-        # date and time in [0]; [1] are DD-MM-YYYY; HH:MM:SS
-        parsed_day = datetime.strptime(row_items[0], "%d-%m-%Y")
-        hour, minute, second = (int(part) for part in row_items[1].split(":"))
-        # The time label is backwards looking: the 01:00 row covers 00:00-01:00,
-        # and the 00:00 row is the last hour of the previous day.
-        row_datetime = parsed_day.replace(tzinfo=TIMEZONE) + timedelta(
-            hours=hour - 1, minutes=minute, seconds=second
-        )
+        # date and time in [0]; [1] are DD-MM-YYYY; HH:MM:SS. The values are
+        # readings taken at that time (solar output peaks at solar noon in label
+        # time, and there are extra readings at e.g. 19:30 around the evening
+        # peak), so the label is used as is.
+        row_datetime = datetime.strptime(
+            f"{row_items[0]} {row_items[1]}", "%d-%m-%Y %H:%M:%S"
+        ).replace(tzinfo=TIMEZONE)
 
         row_data.append(
             {

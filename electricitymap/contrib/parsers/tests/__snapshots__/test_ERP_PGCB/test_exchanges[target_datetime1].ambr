@@ -2,14 +2,6 @@
 # name: test_exchanges[target_datetime1]
   list([
     dict({
-      'datetime': datetime.datetime(2026, 11, 23, 23, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
-      'end_datetime': None,
-      'netFlow': -104.0,
-      'sortedZoneKeys': 'BD->IN-NE',
-      'source': 'erp.powergrid.gov.bd',
-      'sourceType': <EventSourceType.measured: 'measured'>,
-    }),
-    dict({
       'datetime': datetime.datetime(2026, 11, 24, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
       'netFlow': -104.0,
@@ -20,7 +12,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 1, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -92.0,
+      'netFlow': -104.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -28,7 +20,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 2, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -98.0,
+      'netFlow': -92.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -36,7 +28,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 3, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -94.0,
+      'netFlow': -98.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -44,7 +36,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 4, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -92.0,
+      'netFlow': -94.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -52,7 +44,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 5, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -90.0,
+      'netFlow': -92.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -60,7 +52,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 6, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -84.0,
+      'netFlow': -90.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -68,7 +60,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 7, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -106.0,
+      'netFlow': -84.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -76,7 +68,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 8, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -92.0,
+      'netFlow': -106.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -84,7 +76,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 9, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -106.0,
+      'netFlow': -92.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -92,7 +84,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 10, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -112.0,
+      'netFlow': -106.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -100,7 +92,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 11, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -116.0,
+      'netFlow': -112.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -108,7 +100,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 12, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -118.0,
+      'netFlow': -116.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -116,7 +108,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 13, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -112.0,
+      'netFlow': -118.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -132,7 +124,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 15, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -102.0,
+      'netFlow': -112.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -140,7 +132,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 16, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -106.0,
+      'netFlow': -102.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -148,15 +140,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 17, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -112.0,
-      'sortedZoneKeys': 'BD->IN-NE',
-      'source': 'erp.powergrid.gov.bd',
-      'sourceType': <EventSourceType.measured: 'measured'>,
-    }),
-    dict({
-      'datetime': datetime.datetime(2026, 11, 24, 17, 30, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
-      'end_datetime': None,
-      'netFlow': -114.0,
+      'netFlow': -106.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -164,7 +148,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 18, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -110.0,
+      'netFlow': -112.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -172,7 +156,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 18, 30, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -112.0,
+      'netFlow': -114.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -180,7 +164,15 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 19, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -114.0,
+      'netFlow': -110.0,
+      'sortedZoneKeys': 'BD->IN-NE',
+      'source': 'erp.powergrid.gov.bd',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+    }),
+    dict({
+      'datetime': datetime.datetime(2026, 11, 24, 19, 30, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
+      'end_datetime': None,
+      'netFlow': -112.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -188,7 +180,7 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 20, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -102.0,
+      'netFlow': -114.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
@@ -196,13 +188,21 @@
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 21, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
-      'netFlow': -104.0,
+      'netFlow': -102.0,
       'sortedZoneKeys': 'BD->IN-NE',
       'source': 'erp.powergrid.gov.bd',
       'sourceType': <EventSourceType.measured: 'measured'>,
     }),
     dict({
       'datetime': datetime.datetime(2026, 11, 24, 22, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
+      'end_datetime': None,
+      'netFlow': -104.0,
+      'sortedZoneKeys': 'BD->IN-NE',
+      'source': 'erp.powergrid.gov.bd',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+    }),
+    dict({
+      'datetime': datetime.datetime(2026, 11, 24, 23, 0, tzinfo=zoneinfo.ZoneInfo(key='Asia/Dhaka')),
       'end_datetime': None,
       'netFlow': -100.0,
       'sortedZoneKeys': 'BD->IN-NE',

@@ -48,17 +48,17 @@ def test_fetch_production(requests_mock, session, snapshot, target_datetime):
     ) == fetch_production(session=session, target_datetime=target_datetime)
 
 
-def test_fetch_production_nuclear_and_midnight_row(requests_mock, session):
+def test_fetch_production_uses_label_time_and_parses_nuclear(requests_mock, session):
     _load_mock_response(requests_mock, historical_dt)
     production = {
         event["datetime"]: event["production"]
         for event in fetch_production(session=session, target_datetime=historical_dt)
     }
 
-    # The "24-11-2026 00:00" row is the last hour of the previous day (local time).
-    assert min(production) == datetime.fromisoformat("2026-11-23 23:00:00 +06:00")
-    # The "24-11-2026 23:00" row covers 22:00-23:00 local time.
-    assert max(production) == datetime.fromisoformat("2026-11-24 22:00:00 +06:00")
+    # The rows are readings at the labelled time, so a day's page covers
+    # 00:00-23:00 local time of that day.
+    assert min(production) == datetime.fromisoformat("2026-11-24 00:00:00 +06:00")
+    assert max(production) == datetime.fromisoformat("2026-11-24 23:00:00 +06:00")
     assert any(mix.get("nuclear") for mix in production.values())
 
 
