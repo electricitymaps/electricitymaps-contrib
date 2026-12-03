@@ -11,7 +11,6 @@ from electricitymap.contrib.parsers.MD import (
     fetch_consumption,
     fetch_exchange,
     fetch_exchange_forecast,
-    fetch_price,
     fetch_production,
 )
 from electricitymap.contrib.types import ZoneKey
@@ -129,33 +128,6 @@ def test_fetch_exchange_forecast_historical(requests_mock, session, snapshot, ne
         ZoneKey(neighbor),
         target_datetime=historical_datetime,
         session=session,
-    )
-
-
-@frozen_live_time
-def test_fetch_price_live(snapshot):
-    assert snapshot == fetch_price()
-
-
-@pytest.mark.parametrize(
-    "historical_datetime",
-    [
-        datetime(2000, 1, 1, tzinfo=UTC),
-        datetime(2000, 4, 1, tzinfo=UTC),
-        datetime(2001, 10, 1, tzinfo=UTC),
-        datetime(2002, 9, 1, tzinfo=UTC),
-        datetime(2005, 9, 1, tzinfo=UTC),
-        datetime(2007, 8, 3, tzinfo=UTC),
-        datetime(2010, 1, 19, tzinfo=UTC),
-        datetime(2012, 5, 11, tzinfo=UTC),
-        datetime(2015, 7, 31, tzinfo=UTC),
-        datetime(2023, 12, 31, tzinfo=UTC),
-        datetime(2024, 3, 21, tzinfo=UTC),
-    ],
-)
-def test_fetch_price_historical(snapshot, historical_datetime):
-    assert snapshot(extension_class=SingleFileAmberSnapshotExtension) == fetch_price(
-        target_datetime=historical_datetime
     )
 
 
