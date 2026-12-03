@@ -1,6 +1,6 @@
 [project]
 name = "electricitymap-contrib"
-version = "3.1.1"
+version = "3.1.2"
 description = ""
 authors = [{ name = "Electricity Maps", email = "app@electricitymaps.com" }]
 requires-python = ">= 3.11, < 3.14"
