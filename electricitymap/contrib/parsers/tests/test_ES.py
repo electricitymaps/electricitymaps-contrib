@@ -15,7 +15,7 @@ ZONE_FIXTURES = [
     (ZoneKey("ES-IB-MA"), "demandaGeneracionBaleares.json", "2024-10-26"),
     (ZoneKey("ES-CN-TE"), "demandaGeneracionCanarias.json", "2024-10-26"),
     (ZoneKey("ES-CN-LZ"), "demandaGeneracionCanariasLanzarote.json", "2026-04-28"),
-    (ZoneKey("ES-CE"), "demandaGeneracionPeninsulaCeuta.json", "2026-04-21"),
+    (ZoneKey("ES-CE"), "demandaGeneracionPeninsulaCeuta.json", "2026-12-03"),
 ]
 
 
@@ -67,8 +67,15 @@ def test_fetch_production(requests_mock, session, snapshot, zone_key, target_dat
         (ZoneKey("ES-IB-IZ"), ZoneKey("ES-IB-MA"), "2024-10-26"),
         (ZoneKey("ES-CN-FV"), ZoneKey("ES-CN-LZ"), "2026-04-28"),
         (ZoneKey("ES-CN-IG"), ZoneKey("ES-CN-TE"), "2026-08-01"),
+        (ZoneKey("ES"), ZoneKey("ES-CE"), "2026-12-03"),
     ],
-    ids=["ES->PT", "ES-IB-IZ->ES-IB-MA", "ES-CN-FV->ES-CN-LZ", "ES-CN-IG->ES-CN-TE"],
+    ids=[
+        "ES->PT",
+        "ES-IB-IZ->ES-IB-MA",
+        "ES-CN-FV->ES-CN-LZ",
+        "ES-CN-IG->ES-CN-TE",
+        "ES->ES-CE",
+    ],
 )
 def test_fetch_exchange(
     requests_mock, session, snapshot, zone_key1, zone_key2, target_date

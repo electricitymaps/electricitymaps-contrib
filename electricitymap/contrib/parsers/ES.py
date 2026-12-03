@@ -210,6 +210,11 @@ EXCHANGE_MAPPING = {
         "codes": ["etlg"],
         "coef": -1,
     },
+    ZoneKey("ES->ES-CE"): {
+        "zone_ref": ZoneKey("ES-CE"),
+        "codes": ["epc"],
+        "coef": 1,
+    },
 }
 
 EXCHANGE_MAPPING_CODES = [m for v in EXCHANGE_MAPPING.values() for m in v["codes"]]
