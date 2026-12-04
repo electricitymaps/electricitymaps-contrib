@@ -1,3 +1,13 @@
+# Capacity: 180 MVA = 60 (66 kV link, 2005) + 120 (132 kV link, 2022)
+
+# Source 60 MVA: Oficina de Transición Energética de Tenerife
+# https://occet.es/wp-content/uploads/2022/09/D4_Estrategia_Generacion_Gestionable.pdf
+
+# Source 120 MVA: MITECO / Red Eléctrica - Conexión eléctrica a 132 kV simple circuito entre Lanzarote (SE Playa Blanca) y Fuerteventura (SE La Oliva)
+# https://www.miteco.gob.es/content/dam/miteco/images/es/proyectobasico_tcm30-503681.pdf
+capacity:
+  - -180
+  - 180
 lonlat:
   - -13.86
   - 28.8
