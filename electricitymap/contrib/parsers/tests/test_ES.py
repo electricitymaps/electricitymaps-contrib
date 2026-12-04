@@ -18,31 +18,26 @@ ZONE_FIXTURES = [
     (ZoneKey("ES-CE"), "demandaGeneracionPeninsulaCeuta.json", "2026-04-21"),
 ]
 
+# (zone_key, mock_filename, target_date) — Extra upstream responses used only by the exchange tests.
+ZONE_EXCHANGE_ONLY_FIXTURES = [
+    (ZoneKey("ES-CN-IG"), "demandaGeneracionCanariasLaGomera.json", "2026-08-01"),
+    (ZoneKey("ES-CE"), "demandaGeneracionPeninsulaCeutaEnlace.json", "2026-12-03"),
+]
+
 
 @pytest.fixture(autouse=True)
 def mock_response(requests_mock):
     # The upstream payloads are JSONP-wrapped, not strictly valid JSON.
-    for zone_key, filename, target_date in ZONE_FIXTURES:
+    for zone_key, filename, target_date in [
+        *ZONE_FIXTURES,
+        *ZONE_EXCHANGE_ONLY_FIXTURES,
+    ]:
         with open(f"{MOCKS_DIR}/{filename}", "rb") as data:
             requests_mock.register_uri(
                 GET,
                 ES.get_url(zone_key, target_date),
                 content=data.read(),
             )
-
-    with open(f"{MOCKS_DIR}/demandaGeneracionCanariasLaGomera.json", "rb") as data:
-        requests_mock.register_uri(
-            GET,
-            ES.get_url(ZoneKey("ES-CN-IG"), "2026-08-01"),
-            content=data.read(),
-        )
-
-    with open(f"{MOCKS_DIR}/demandaGeneracionPeninsulaCeutaEnlace.json", "rb") as data:
-        requests_mock.register_uri(
-            GET,
-            ES.get_url(ZoneKey("ES-CE"), "2026-12-03"),
-            content=data.read(),
-        )
 
 
 @pytest.mark.parametrize(
