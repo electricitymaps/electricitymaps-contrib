@@ -1,3 +1,9 @@
+# Nominal capacity: 2 x 50 MVA (66 kV double circuit)
+# Source: Gobierno de Canarias (Dirección General de Energía) - Proyecto técnico SE20006 - (Enlace Submarino 66 kV DC SE Chío – SE El Palmar)
+# https://www.gobiernodecanarias.org/energia/descargas/STyGRO/ConsPublica/20210226_SE20006_Enlace_Submarino_66kV_DC_SE_CHIO_SE_EL_PALMAR.pdf
+capacity:
+  - -100
+  - 100
 lonlat:
   - -16.963275
   - 28.155637
