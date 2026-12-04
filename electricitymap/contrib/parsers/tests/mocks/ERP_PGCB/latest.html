@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -17,36 +16,41 @@
 
 <!-- PWA  -->
 <meta name="theme-color" content="#6777ef"/>
-<link rel="apple-touch-icon" href="https://erp.pgcb.gov.bd/images/logo_r.png">
+<link rel="apple-touch-icon" href="https://erp.powergrid.gov.bd/images/logo_r.png">
 
 
 
-    <!--<link rel="manifest" href="https://erp.pgcb.gov.bd/manifests/transgrid.json"> -->
+    <!--<link rel="manifest" href="https://erp.powergrid.gov.bd/manifests/transgrid.json"> -->
 
 
 
 
 
 
-    <title>PGCB Website</title>
-    <link rel="icon" href="https://erp.pgcb.gov.bd/favicon.ico" type="image/x-icon"/>
-<link rel="shortcut icon" href="https://erp.pgcb.gov.bd/favicon.ico" type="image/x-icon"/>
+    <title>Power Grid Bangladesh PLC</title>
+    <link rel="icon" href="https://erp.powergrid.gov.bd/favicon.ico" type="image/x-icon"/>
+<link rel="shortcut icon" href="https://erp.powergrid.gov.bd/favicon.ico" type="image/x-icon"/>
 
-<link href="https://erp.pgcb.gov.bd/dist/css/tabler.min.css" rel="stylesheet"/>
-<link href="https://erp.pgcb.gov.bd/dist/css/tabler-flags.min.css" rel="stylesheet"/>
-<link href="https://erp.pgcb.gov.bd/dist/css/tabler-payments.min.css" rel="stylesheet"/>
-<link href="https://erp.pgcb.gov.bd/dist/css/tabler-vendors.min.css" rel="stylesheet"/>
-<link href="https://erp.pgcb.gov.bd/dist/css/demo.min.css" rel="stylesheet"/>
-<link href="https://erp.pgcb.gov.bd/css/bootstrap-datepicker.min.css" rel="stylesheet"/>
+<link href="https://erp.powergrid.gov.bd/dist/css/tabler.min.css" rel="stylesheet"/>
+<link href="https://erp.powergrid.gov.bd/dist/css/tabler-flags.min.css" rel="stylesheet"/>
+<link href="https://erp.powergrid.gov.bd/dist/css/tabler-payments.min.css" rel="stylesheet"/>
+<link href="https://erp.powergrid.gov.bd/dist/css/tabler-vendors.min.css" rel="stylesheet"/>
+<link href="https://erp.powergrid.gov.bd/dist/css/demo.min.css" rel="stylesheet"/>
+<link href="https://erp.powergrid.gov.bd/css/bootstrap-datepicker.min.css" rel="stylesheet"/>
 
 <!-- Styles -->
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" />
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
 
 <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.0.1/css/buttons.dataTables.min.css">
 
+<!-- Tabler CSS -->
+
+
+<!-- DataTables CSS -->
+<link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet">
 
 
 
@@ -73,11 +77,11 @@
     }
     @font-face {
         font-family: Kalpurush;
-        src: url(https://erp.pgcb.gov.bd/fonts/kalpurush.ttf);
+        src: url(https://erp.powergrid.gov.bd/fonts/kalpurush.ttf);
     }
     @font-face {
         font-family: SolaimanLipi;
-        src: url(https://erp.pgcb.gov.bd/fonts/SolaimanLipi.ttf);
+        src: url(https://erp.powergrid.gov.bd/fonts/SolaimanLipi.ttf);
     }
     .bn{
         font-family: SolaimanLipi !important;
@@ -124,12 +128,12 @@
 
             <a href="https://pgcb.gov.bd/" style="font-size: 15px; font-weight: normal; text-decoration: none; font-family: Arial, Helvetica, sans-serif !important;">
                 <img class="navbar-brand-image" width="32" height="32" alt="PGCB"
-                     src="https://erp.pgcb.gov.bd/images/logo_r.png">
+                     src="https://erp.powergrid.gov.bd/images/logo_r.png">
                 Back to Website
             </a>
         </h1>
         <div class="navbar-nav flex-row order-md-last">
-                            <a href="https://erp.pgcb.gov.bd/login" class="nav-link d-flex lh-1 text-reset p-0">
+                            <a href="https://erp.powergrid.gov.bd/login" class="nav-link d-flex lh-1 text-reset p-0">
                     <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-login" width="24"
                          height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
                          stroke-linecap="round" stroke-linejoin="round">
@@ -155,7 +159,7 @@
                     <div class="row g-2 align-items-center">
         <div class="col">
             <h2 class="page-title">
-                Hourly generation and Load shed
+                Hourly generation
             </h2>
         </div>
     </div>
@@ -172,7 +176,7 @@
     </style>
     <div class="row">
         <div class="col-sm-3">
-            <form method="GET" action="https://erp.pgcb.gov.bd/web/generations/view_generations" accept-charset="UTF-8">
+            <form method="GET" action="https://erp.powergrid.gov.bd/web/generations/view_generations" accept-charset="UTF-8">
             <input type="text" name="search" placeholder="Search by Date" id="search" class="form-control"
                    style="margin: 5px; margin-left: 0px;" value="">
             <button type="submit" class="btn btn-sm btn-success" style="display: none">
@@ -194,14 +198,15 @@
                     <th style="width: 80px;" rowspan="2">Date</th>
                     <th rowspan="2">Time</th>
                     <th rowspan="2">Generation(MW)</th>
-                    <th rowspan="2">Demand(MW)</th>
-                    <th rowspan="2">Loadshed</th>
+                    <!--th rowspan="2">Demand(MW)</th>
+                    <th rowspan="2">Loadshed</th-->
                     <th rowspan="2">Gas</th>
                     <th rowspan="2">Liquid Fuel</th>
                     <th rowspan="2">Coal</th>
                     <th rowspan="2">Hydro</th>
                     <th rowspan="2">Solar</th>
                     <th rowspan="2">Wind</th>
+                    <th rowspan="2">Nuclear</th>
                     <th rowspan="1" colspan="3">India</th>
                     <th rowspan="2">Nepal</th>
                     <th style="width: 100px;" rowspan="2">Remarks</th>
@@ -215,146 +220,131 @@
                 <tbody>
                 
                     <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>23:00:00</td>
-                        <td>9529</td>
-                        <td>9529</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4822</td>
-                        <td>496</td>
-                        <td>3193</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>9</td>
-                        <td>915</td>
-                        <td>54</td>
-                        <td>0</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>22:00:00</td>
-                        <td>10054</td>
-                        <td>10054</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4858</td>
-                        <td>505</td>
-                        <td>3226</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>8</td>
-                        <td>910</td>
-                        <td>58</td>
-                        <td>449</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>21:00:00</td>
-                        <td>10658</td>
-                        <td>10658</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4903</td>
-                        <td>792</td>
-                        <td>3491</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>9</td>
-                        <td>909</td>
-                        <td>56</td>
-                        <td>458</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
+                        <td class="text-nowrap">02-12-2026</td>
                         <td>20:00:00</td>
-                        <td>10769</td>
-                        <td>10769</td>
-                    <!--<td>0.00</td>-->
+                        <td>11871</td>
+                        <!--td></td-->
+                    <!--<td>-11871.00</td>
+                        <td>0</td>-->
+                        <td>4554</td>
+                        <td>521</td>
+                        <td>5002</td>
+                        <td>86</td>
                         <td>0</td>
-                        <td>5093</td>
-                        <td>576</td>
-                        <td>3559</td>
-                        <td>40</td>
+                        <td>18</td>
                         <td>0</td>
-                        <td>8</td>
-                        <td>909</td>
-                        <td>56</td>
-                        <td>528</td>
+                        <td>895</td>
+                        <td>92</td>
+                        <td>703</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">15-01-2025</td>
+                        <td class="text-nowrap">02-12-2026</td>
                         <td>19:30:00</td>
-                        <td>10879</td>
-                        <td>10879</td>
-                    <!--<td>0.00</td>-->
+                        <td>11990</td>
+                        <!--td></td-->
+                    <!--<td>-11990.00</td>
+                        <td>0</td>-->
+                        <td>4556</td>
+                        <td>639</td>
+                        <td>4988</td>
+                        <td>86</td>
                         <td>0</td>
-                        <td>5245</td>
-                        <td>480</td>
-                        <td>3557</td>
-                        <td>40</td>
+                        <td>15</td>
                         <td>0</td>
-                        <td>8</td>
-                        <td>909</td>
-                        <td>56</td>
-                        <td>584</td>
+                        <td>895</td>
+                        <td>88</td>
+                        <td>723</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">15-01-2025</td>
+                        <td class="text-nowrap">02-12-2026</td>
                         <td>19:00:00</td>
-                        <td>10893</td>
-                        <td>10893</td>
-                    <!--<td>0.00</td>-->
+                        <td>12273</td>
+                        <!--td></td-->
+                    <!--<td>-12273.00</td>
+                        <td>0</td>-->
+                        <td>4552</td>
+                        <td>818</td>
+                        <td>5046</td>
+                        <td>86</td>
                         <td>0</td>
-                        <td>4962</td>
-                        <td>673</td>
-                        <td>3520</td>
-                        <td>40</td>
+                        <td>14</td>
                         <td>0</td>
-                        <td>12</td>
-                        <td>910</td>
-                        <td>58</td>
-                        <td>718</td>
+                        <td>895</td>
+                        <td>100</td>
+                        <td>762</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>18:30:00</td>
+                        <td>12487</td>
+                        <!--td></td-->
+                    <!--<td>-12487.00</td>
+                        <td>0</td>-->
+                        <td>4587</td>
+                        <td>949</td>
+                        <td>5096</td>
+                        <td>86</td>
+                        <td>0</td>
+                        <td>13</td>
+                        <td>0</td>
+                        <td>895</td>
+                        <td>102</td>
+                        <td>759</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>18:00:00</td>
+                        <td>12497</td>
+                        <!--td></td-->
+                    <!--<td>-12497.00</td>
+                        <td>0</td>-->
+                        <td>4636</td>
+                        <td>1158</td>
+                        <td>4866</td>
+                        <td>86</td>
+                        <td>0</td>
+                        <td>14</td>
+                        <td>0</td>
+                        <td>895</td>
+                        <td>108</td>
+                        <td>734</td>
                         <td>0</td>
                         <td>Evening Peak</td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>18:00:00</td>
-                        <td>10577</td>
-                        <td>10577</td>
-                    <!--<td>0.00</td>-->
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>17:00:00</td>
+                        <td>11025</td>
+                        <!--td></td-->
+                    <!--<td>-11025.00</td>
+                        <td>0</td>-->
+                        <td>4399</td>
+                        <td>630</td>
+                        <td>4288</td>
+                        <td>86</td>
+                        <td>7</td>
+                        <td>19</td>
                         <td>0</td>
-                        <td>4697</td>
-                        <td>910</td>
-                        <td>3349</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>10</td>
-                        <td>909</td>
-                        <td>60</td>
+                        <td>894</td>
+                        <td>100</td>
                         <td>602</td>
                         <td>0</td>
                         <td></td>
@@ -362,230 +352,131 @@
 
                 
                     <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>17:00:00</td>
-                        <td>9468</td>
-                        <td>9468</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4394</td>
-                        <td>530</td>
-                        <td>3000</td>
-                        <td>40</td>
-                        <td>25</td>
-                        <td>4</td>
-                        <td>909</td>
-                        <td>58</td>
-                        <td>508</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
+                        <td class="text-nowrap">02-12-2026</td>
                         <td>16:00:00</td>
-                        <td>9347</td>
-                        <td>9347</td>
-                    <!--<td>0.00</td>-->
+                        <td>10604</td>
+                        <!--td></td-->
+                    <!--<td>-10604.00</td>
+                        <td>0</td>-->
+                        <td>4527</td>
+                        <td>273</td>
+                        <td>4081</td>
+                        <td>46</td>
+                        <td>135</td>
+                        <td>11</td>
                         <td>0</td>
-                        <td>4349</td>
-                        <td>479</td>
-                        <td>2883</td>
-                        <td>40</td>
-                        <td>155</td>
-                        <td>7</td>
-                        <td>909</td>
-                        <td>62</td>
-                        <td>463</td>
+                        <td>894</td>
+                        <td>104</td>
+                        <td>533</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">15-01-2025</td>
+                        <td class="text-nowrap">02-12-2026</td>
                         <td>15:00:00</td>
-                        <td>9788</td>
-                        <td>9788</td>
-                    <!--<td>0.00</td>-->
+                        <td>10885</td>
+                        <!--td></td-->
+                    <!--<td>-10885.00</td>
+                        <td>0</td>-->
+                        <td>4520</td>
+                        <td>214</td>
+                        <td>4200</td>
+                        <td>46</td>
+                        <td>371</td>
+                        <td>17</td>
                         <td>0</td>
-                        <td>4246</td>
-                        <td>472</td>
-                        <td>3239</td>
-                        <td>40</td>
-                        <td>341</td>
-                        <td>6</td>
-                        <td>910</td>
-                        <td>58</td>
-                        <td>476</td>
+                        <td>895</td>
+                        <td>106</td>
+                        <td>516</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">15-01-2025</td>
+                        <td class="text-nowrap">02-12-2026</td>
                         <td>14:00:00</td>
-                        <td>10046</td>
-                        <td>10046</td>
-                    <!--<td>0.00</td>-->
+                        <td>11089</td>
+                        <!--td></td-->
+                    <!--<td>-11089.00</td>
+                        <td>0</td>-->
+                        <td>4432</td>
+                        <td>196</td>
+                        <td>4331</td>
+                        <td>46</td>
+                        <td>523</td>
+                        <td>31</td>
                         <td>0</td>
-                        <td>4196</td>
-                        <td>471</td>
-                        <td>3382</td>
-                        <td>40</td>
-                        <td>431</td>
-                        <td>0</td>
-                        <td>910</td>
-                        <td>62</td>
-                        <td>554</td>
+                        <td>895</td>
+                        <td>96</td>
+                        <td>539</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">15-01-2025</td>
+                        <td class="text-nowrap">02-12-2026</td>
                         <td>13:00:00</td>
-                        <td>10403</td>
-                        <td>10434</td>
-                    <!--<td>31.00</td>-->
-                        <td>30</td>
-                        <td>4567</td>
-                        <td>399</td>
-                        <td>3349</td>
-                        <td>40</td>
-                        <td>517</td>
-                        <td>4</td>
-                        <td>909</td>
-                        <td>60</td>
-                        <td>558</td>
+                        <td>11529</td>
+                        <!--td></td-->
+                    <!--<td>-11529.00</td>
+                        <td>0</td>-->
+                        <td>4540</td>
+                        <td>197</td>
+                        <td>4475</td>
+                        <td>46</td>
+                        <td>653</td>
+                        <td>35</td>
+                        <td>0</td>
+                        <td>895</td>
+                        <td>94</td>
+                        <td>594</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">15-01-2025</td>
+                        <td class="text-nowrap">02-12-2026</td>
                         <td>12:00:00</td>
-                        <td>10149</td>
-                        <td>10149</td>
-                    <!--<td>0.00</td>-->
+                        <td>11185</td>
+                        <!--td></td-->
+                    <!--<td>-11185.00</td>
+                        <td>0</td>-->
+                        <td>4626</td>
+                        <td>142</td>
+                        <td>4019</td>
+                        <td>46</td>
+                        <td>699</td>
+                        <td>35</td>
                         <td>0</td>
-                        <td>4606</td>
-                        <td>345</td>
-                        <td>3102</td>
-                        <td>40</td>
-                        <td>532</td>
-                        <td>7</td>
-                        <td>909</td>
-                        <td>50</td>
-                        <td>558</td>
+                        <td>895</td>
+                        <td>106</td>
+                        <td>617</td>
                         <td>0</td>
                         <td>Day Peak</td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">15-01-2025</td>
+                        <td class="text-nowrap">02-12-2026</td>
                         <td>11:00:00</td>
-                        <td>9576</td>
-                        <td>9576</td>
-                    <!--<td>0.00</td>-->
+                        <td>10509</td>
+                        <!--td></td-->
+                    <!--<td>-10509.00</td>
+                        <td>0</td>-->
+                        <td>4471</td>
+                        <td>142</td>
+                        <td>3562</td>
+                        <td>46</td>
+                        <td>684</td>
+                        <td>53</td>
                         <td>0</td>
-                        <td>4257</td>
-                        <td>362</td>
-                        <td>2860</td>
-                        <td>40</td>
-                        <td>532</td>
-                        <td>8</td>
-                        <td>909</td>
-                        <td>50</td>
-                        <td>558</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>10:00:00</td>
-                        <td>9496</td>
-                        <td>9496</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4247</td>
-                        <td>366</td>
-                        <td>2859</td>
-                        <td>40</td>
-                        <td>450</td>
-                        <td>10</td>
-                        <td>909</td>
-                        <td>54</td>
-                        <td>561</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>09:00:00</td>
-                        <td>9682</td>
-                        <td>9682</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4404</td>
-                        <td>296</td>
-                        <td>3007</td>
-                        <td>40</td>
-                        <td>297</td>
-                        <td>16</td>
-                        <td>909</td>
-                        <td>48</td>
-                        <td>665</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>08:00:00</td>
-                        <td>9363</td>
-                        <td>9363</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4374</td>
-                        <td>180</td>
-                        <td>3037</td>
-                        <td>40</td>
-                        <td>111</td>
-                        <td>25</td>
-                        <td>908</td>
-                        <td>42</td>
-                        <td>646</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>07:00:00</td>
-                        <td>8542</td>
-                        <td>8542</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4603</td>
-                        <td>99</td>
-                        <td>2302</td>
-                        <td>40</td>
-                        <td>7</td>
-                        <td>38</td>
-                        <td>858</td>
-                        <td>38</td>
+                        <td>894</td>
+                        <td>100</td>
                         <td>557</td>
                         <td>0</td>
                         <td></td>
@@ -593,230 +484,373 @@
 
                 
                     <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>06:00:00</td>
-                        <td>7908</td>
-                        <td>7908</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4702</td>
-                        <td>0</td>
-                        <td>1948</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>40</td>
-                        <td>721</td>
-                        <td>38</td>
-                        <td>419</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>05:00:00</td>
-                        <td>7365</td>
-                        <td>7365</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4236</td>
-                        <td>0</td>
-                        <td>1973</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>33</td>
-                        <td>627</td>
-                        <td>38</td>
-                        <td>418</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>04:00:00</td>
-                        <td>7426</td>
-                        <td>7426</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4292</td>
-                        <td>0</td>
-                        <td>1976</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>33</td>
-                        <td>627</td>
-                        <td>40</td>
-                        <td>418</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>03:00:00</td>
-                        <td>7687</td>
-                        <td>7687</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4458</td>
-                        <td>0</td>
-                        <td>1979</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>30</td>
-                        <td>721</td>
-                        <td>40</td>
-                        <td>419</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>02:00:00</td>
-                        <td>7967</td>
-                        <td>7967</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4629</td>
-                        <td>24</td>
-                        <td>2063</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>27</td>
-                        <td>722</td>
-                        <td>42</td>
-                        <td>420</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">15-01-2025</td>
-                        <td>01:00:00</td>
-                        <td>8415</td>
-                        <td>8415</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4640</td>
-                        <td>43</td>
-                        <td>2294</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>31</td>
-                        <td>904</td>
-                        <td>44</td>
-                        <td>419</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>24:00:00</td>
-                        <td>8966</td>
-                        <td>8966</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4692</td>
-                        <td>125</td>
-                        <td>2692</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>45</td>
-                        <td>906</td>
-                        <td>48</td>
-                        <td>418</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>23:00:00</td>
-                        <td>9427</td>
-                        <td>9427</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4845</td>
-                        <td>140</td>
-                        <td>2939</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>39</td>
-                        <td>905</td>
-                        <td>54</td>
-                        <td>465</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>22:00:00</td>
-                        <td>10125</td>
-                        <td>10125</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4839</td>
-                        <td>288</td>
-                        <td>3319</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>30</td>
-                        <td>909</td>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>10:00:00</td>
+                        <td>10238</td>
+                        <!--td></td-->
+                    <!--<td>-10238.00</td>
+                        <td>0</td>-->
+                        <td>4307</td>
+                        <td>158</td>
+                        <td>3554</td>
+                        <td>46</td>
+                        <td>596</td>
                         <td>56</td>
-                        <td>644</td>
+                        <td>0</td>
+                        <td>895</td>
+                        <td>90</td>
+                        <td>536</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>09:00:00</td>
+                        <td>10482</td>
+                        <!--td></td-->
+                    <!--<td>-10482.00</td>
+                        <td>0</td>-->
+                        <td>4305</td>
+                        <td>175</td>
+                        <td>3966</td>
+                        <td>46</td>
+                        <td>450</td>
+                        <td>40</td>
+                        <td>0</td>
+                        <td>895</td>
+                        <td>68</td>
+                        <td>537</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>08:00:00</td>
+                        <td>10790</td>
+                        <!--td></td-->
+                    <!--<td>-10790.00</td>
+                        <td>0</td>-->
+                        <td>4537</td>
+                        <td>169</td>
+                        <td>4246</td>
+                        <td>46</td>
+                        <td>227</td>
+                        <td>51</td>
+                        <td>0</td>
+                        <td>895</td>
+                        <td>74</td>
+                        <td>545</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>07:00:00</td>
+                        <td>10017</td>
+                        <!--td></td-->
+                    <!--<td>-10017.00</td>
+                        <td>0</td>-->
+                        <td>4344</td>
+                        <td>144</td>
+                        <td>3923</td>
+                        <td>46</td>
+                        <td>42</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>895</td>
+                        <td>70</td>
+                        <td>507</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>06:00:00</td>
+                        <td>8928</td>
+                        <!--td></td-->
+                    <!--<td>-8928.00</td>
+                        <td>0</td>-->
+                        <td>3972</td>
+                        <td>35</td>
+                        <td>3416</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>42</td>
+                        <td>0</td>
+                        <td>894</td>
+                        <td>74</td>
+                        <td>449</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>05:00:00</td>
+                        <td>8581</td>
+                        <!--td></td-->
+                    <!--<td>-8581.00</td>
+                        <td>0</td>-->
+                        <td>3827</td>
+                        <td>16</td>
+                        <td>3258</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>40</td>
+                        <td>0</td>
+                        <td>895</td>
+                        <td>72</td>
+                        <td>427</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>04:00:00</td>
+                        <td>8533</td>
+                        <!--td></td-->
+                    <!--<td>-8533.00</td>
+                        <td>0</td>-->
+                        <td>3854</td>
+                        <td>25</td>
+                        <td>3175</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>895</td>
+                        <td>76</td>
+                        <td>416</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>03:00:00</td>
+                        <td>8868</td>
+                        <!--td></td-->
+                    <!--<td>-8868.00</td>
+                        <td>0</td>-->
+                        <td>4129</td>
+                        <td>25</td>
+                        <td>3233</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>55</td>
+                        <td>0</td>
+                        <td>888</td>
+                        <td>74</td>
+                        <td>418</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>02:00:00</td>
+                        <td>9173</td>
+                        <!--td></td-->
+                    <!--<td>-9173.00</td>
+                        <td>0</td>-->
+                        <td>4213</td>
+                        <td>25</td>
+                        <td>3373</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>49</td>
+                        <td>0</td>
+                        <td>888</td>
+                        <td>74</td>
+                        <td>505</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>01:00:00</td>
+                        <td>9779</td>
+                        <!--td></td-->
+                    <!--<td>-9779.00</td>
+                        <td>0</td>-->
+                        <td>4383</td>
+                        <td>25</td>
+                        <td>3731</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>42</td>
+                        <td>0</td>
+                        <td>887</td>
+                        <td>76</td>
+                        <td>589</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">02-12-2026</td>
+                        <td>00:00:00</td>
+                        <td>10367</td>
+                        <!--td></td-->
+                    <!--<td>-10367.00</td>
+                        <td>0</td>-->
+                        <td>4471</td>
+                        <td>61</td>
+                        <td>4138</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>52</td>
+                        <td>0</td>
+                        <td>873</td>
+                        <td>76</td>
+                        <td>650</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>23:00:00</td>
+                        <td>10637</td>
+                        <!--td></td-->
+                    <!--<td>-10637.00</td>
+                        <td>0</td>-->
+                        <td>4397</td>
+                        <td>156</td>
+                        <td>4337</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>63</td>
+                        <td>0</td>
+                        <td>874</td>
+                        <td>80</td>
+                        <td>684</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>22:00:00</td>
+                        <td>11081</td>
+                        <!--td></td-->
+                    <!--<td>-11081.00</td>
+                        <td>0</td>-->
+                        <td>4352</td>
+                        <td>262</td>
+                        <td>4663</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>37</td>
+                        <td>0</td>
+                        <td>873</td>
+                        <td>88</td>
+                        <td>760</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>21:00:00</td>
-                        <td>10458</td>
-                        <td>10458</td>
-                    <!--<td>0.00</td>-->
+                        <td>11520</td>
+                        <!--td></td-->
+                    <!--<td>-11520.00</td>
+                        <td>0</td>-->
+                        <td>4492</td>
+                        <td>454</td>
+                        <td>4770</td>
+                        <td>46</td>
                         <td>0</td>
-                        <td>4866</td>
-                        <td>515</td>
-                        <td>3349</td>
-                        <td>40</td>
+                        <td>35</td>
                         <td>0</td>
-                        <td>20</td>
-                        <td>909</td>
-                        <td>58</td>
-                        <td>701</td>
+                        <td>873</td>
+                        <td>88</td>
+                        <td>762</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>20:00:00</td>
-                        <td>10725</td>
-                        <td>10725</td>
-                    <!--<td>0.00</td>-->
+                        <td>11866</td>
+                        <!--td></td-->
+                    <!--<td>-11866.00</td>
+                        <td>0</td>-->
+                        <td>4555</td>
+                        <td>713</td>
+                        <td>4821</td>
+                        <td>46</td>
                         <td>0</td>
-                        <td>4885</td>
-                        <td>586</td>
-                        <td>3473</td>
-                        <td>40</td>
+                        <td>16</td>
                         <td>0</td>
-                        <td>14</td>
-                        <td>909</td>
-                        <td>64</td>
+                        <td>873</td>
+                        <td>90</td>
+                        <td>752</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>19:30:00</td>
+                        <td>12015</td>
+                        <!--td></td-->
+                    <!--<td>-12015.00</td>
+                        <td>0</td>-->
+                        <td>4616</td>
+                        <td>764</td>
+                        <td>4862</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>11</td>
+                        <td>0</td>
+                        <td>873</td>
+                        <td>88</td>
+                        <td>755</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>19:00:00</td>
+                        <td>12093</td>
+                        <!--td></td-->
+                    <!--<td>-12093.00</td>
+                        <td>0</td>-->
+                        <td>4620</td>
+                        <td>786</td>
+                        <td>4909</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>15</td>
+                        <td>0</td>
+                        <td>873</td>
+                        <td>90</td>
                         <td>754</td>
                         <td>0</td>
                         <td></td>
@@ -824,377 +858,351 @@
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>19:30:00</td>
-                        <td>10772</td>
-                        <td>10772</td>
-                    <!--<td>0.00</td>-->
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>18:30:00</td>
+                        <td>12517</td>
+                        <!--td></td-->
+                    <!--<td>-12517.00</td>
+                        <td>0</td>-->
+                        <td>4656</td>
+                        <td>1138</td>
+                        <td>4932</td>
+                        <td>46</td>
                         <td>0</td>
-                        <td>4887</td>
-                        <td>603</td>
-                        <td>3496</td>
-                        <td>40</td>
+                        <td>18</td>
                         <td>0</td>
-                        <td>19</td>
-                        <td>909</td>
-                        <td>63</td>
-                        <td>755</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>19:00:00</td>
-                        <td>10901</td>
-                        <td>10901</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4823</td>
-                        <td>718</td>
-                        <td>3591</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>17</td>
-                        <td>909</td>
-                        <td>66</td>
-                        <td>737</td>
+                        <td>873</td>
+                        <td>96</td>
+                        <td>758</td>
                         <td>0</td>
                         <td>Evening Peak</td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>18:00:00</td>
-                        <td>10701</td>
-                        <td>10701</td>
-                    <!--<td>0.00</td>-->
+                        <td>12503</td>
+                        <!--td></td-->
+                    <!--<td>-12503.00</td>
+                        <td>0</td>-->
+                        <td>4738</td>
+                        <td>1219</td>
+                        <td>4779</td>
+                        <td>46</td>
                         <td>0</td>
-                        <td>4684</td>
-                        <td>1020</td>
-                        <td>3328</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>16</td>
-                        <td>909</td>
-                        <td>62</td>
-                        <td>642</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>17:00:00</td>
-                        <td>9714</td>
-                        <td>9714</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4455</td>
-                        <td>564</td>
-                        <td>3083</td>
-                        <td>40</td>
-                        <td>27</td>
-                        <td>18</td>
-                        <td>910</td>
-                        <td>56</td>
-                        <td>561</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>16:00:00</td>
-                        <td>9513</td>
-                        <td>9513</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>4287</td>
-                        <td>510</td>
-                        <td>2974</td>
-                        <td>40</td>
-                        <td>150</td>
-                        <td>29</td>
-                        <td>909</td>
-                        <td>54</td>
-                        <td>560</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>15:00:00</td>
-                        <td>9699</td>
-                        <td>9740</td>
-                    <!--<td>41.00</td>-->
-                        <td>39</td>
-                        <td>4293</td>
-                        <td>508</td>
-                        <td>2988</td>
-                        <td>40</td>
-                        <td>298</td>
-                        <td>40</td>
-                        <td>909</td>
-                        <td>62</td>
-                        <td>561</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>14:00:00</td>
-                        <td>10163</td>
-                        <td>10210</td>
-                    <!--<td>47.00</td>-->
-                        <td>45</td>
-                        <td>4435</td>
-                        <td>523</td>
-                        <td>3183</td>
-                        <td>40</td>
-                        <td>405</td>
-                        <td>41</td>
-                        <td>911</td>
-                        <td>62</td>
-                        <td>563</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>13:00:00</td>
-                        <td>10426</td>
-                        <td>10465</td>
-                    <!--<td>39.00</td>-->
-                        <td>37</td>
-                        <td>4407</td>
-                        <td>570</td>
-                        <td>3300</td>
-                        <td>40</td>
-                        <td>454</td>
                         <td>15</td>
-                        <td>910</td>
-                        <td>70</td>
-                        <td>660</td>
+                        <td>0</td>
+                        <td>874</td>
+                        <td>96</td>
+                        <td>736</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>12:00:00</td>
-                        <td>10242</td>
-                        <td>10242</td>
-                    <!--<td>0.00</td>-->
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>17:00:00</td>
+                        <td>11111</td>
+                        <!--td></td-->
+                    <!--<td>-11111.00</td>
+                        <td>0</td>-->
+                        <td>4258</td>
+                        <td>758</td>
+                        <td>4414</td>
+                        <td>46</td>
+                        <td>6</td>
+                        <td>13</td>
                         <td>0</td>
-                        <td>4142</td>
-                        <td>565</td>
-                        <td>3280</td>
-                        <td>40</td>
-                        <td>472</td>
-                        <td>14</td>
-                        <td>910</td>
-                        <td>60</td>
-                        <td>759</td>
+                        <td>873</td>
+                        <td>100</td>
+                        <td>643</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>16:00:00</td>
+                        <td>10835</td>
+                        <!--td></td-->
+                    <!--<td>-10835.00</td>
+                        <td>0</td>-->
+                        <td>4346</td>
+                        <td>266</td>
+                        <td>4392</td>
+                        <td>46</td>
+                        <td>142</td>
+                        <td>13</td>
+                        <td>0</td>
+                        <td>873</td>
+                        <td>104</td>
+                        <td>653</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>15:00:00</td>
+                        <td>10949</td>
+                        <!--td></td-->
+                    <!--<td>-10949.00</td>
+                        <td>0</td>-->
+                        <td>4321</td>
+                        <td>253</td>
+                        <td>4342</td>
+                        <td>46</td>
+                        <td>347</td>
+                        <td>12</td>
+                        <td>0</td>
+                        <td>874</td>
+                        <td>100</td>
+                        <td>654</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>14:00:00</td>
+                        <td>11345</td>
+                        <!--td></td-->
+                    <!--<td>-11345.00</td>
+                        <td>0</td>-->
+                        <td>4394</td>
+                        <td>250</td>
+                        <td>4474</td>
+                        <td>46</td>
+                        <td>548</td>
+                        <td>12</td>
+                        <td>0</td>
+                        <td>873</td>
+                        <td>108</td>
+                        <td>640</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>13:00:00</td>
+                        <td>11677</td>
+                        <!--td></td-->
+                    <!--<td>-11677.00</td>
+                        <td>0</td>-->
+                        <td>4550</td>
+                        <td>240</td>
+                        <td>4520</td>
+                        <td>46</td>
+                        <td>646</td>
+                        <td>7</td>
+                        <td>0</td>
+                        <td>874</td>
+                        <td>110</td>
+                        <td>684</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>12:00:00</td>
+                        <td>11452</td>
+                        <!--td></td-->
+                    <!--<td>-11452.00</td>
+                        <td>0</td>-->
+                        <td>4680</td>
+                        <td>170</td>
+                        <td>4213</td>
+                        <td>46</td>
+                        <td>700</td>
+                        <td>7</td>
+                        <td>0</td>
+                        <td>874</td>
+                        <td>102</td>
+                        <td>660</td>
                         <td>0</td>
                         <td>Day Peak</td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>11:00:00</td>
-                        <td>9681</td>
-                        <td>9710</td>
-                    <!--<td>29.00</td>-->
-                        <td>28</td>
-                        <td>3848</td>
-                        <td>492</td>
-                        <td>3123</td>
-                        <td>40</td>
-                        <td>448</td>
-                        <td>10</td>
-                        <td>909</td>
-                        <td>54</td>
-                        <td>757</td>
+                        <td>10745</td>
+                        <!--td></td-->
+                    <!--<td>-10745.00</td>
+                        <td>0</td>-->
+                        <td>4616</td>
+                        <td>170</td>
+                        <td>3683</td>
+                        <td>46</td>
+                        <td>664</td>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>874</td>
+                        <td>104</td>
+                        <td>586</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>10:00:00</td>
-                        <td>9644</td>
-                        <td>9675</td>
-                    <!--<td>31.00</td>-->
-                        <td>30</td>
-                        <td>3912</td>
-                        <td>456</td>
-                        <td>3136</td>
-                        <td>40</td>
-                        <td>374</td>
-                        <td>9</td>
-                        <td>908</td>
-                        <td>54</td>
-                        <td>755</td>
+                        <td>10580</td>
+                        <!--td></td-->
+                    <!--<td>-10580.00</td>
+                        <td>0</td>-->
+                        <td>4578</td>
+                        <td>187</td>
+                        <td>3643</td>
+                        <td>46</td>
+                        <td>608</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>874</td>
+                        <td>100</td>
+                        <td>544</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>09:00:00</td>
-                        <td>9854</td>
-                        <td>9854</td>
-                    <!--<td>0.00</td>-->
+                        <td>10815</td>
+                        <!--td></td-->
+                    <!--<td>-10815.00</td>
+                        <td>0</td>-->
+                        <td>4568</td>
+                        <td>215</td>
+                        <td>3973</td>
+                        <td>46</td>
+                        <td>465</td>
                         <td>0</td>
-                        <td>3963</td>
-                        <td>450</td>
-                        <td>3430</td>
-                        <td>40</td>
-                        <td>245</td>
-                        <td>13</td>
-                        <td>908</td>
-                        <td>48</td>
-                        <td>757</td>
+                        <td>0</td>
+                        <td>874</td>
+                        <td>90</td>
+                        <td>584</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>08:00:00</td>
-                        <td>9358</td>
-                        <td>9358</td>
-                    <!--<td>0.00</td>-->
+                        <td>10871</td>
+                        <!--td></td-->
+                    <!--<td>-10871.00</td>
+                        <td>0</td>-->
+                        <td>4668</td>
+                        <td>244</td>
+                        <td>4095</td>
+                        <td>46</td>
+                        <td>229</td>
+                        <td>3</td>
                         <td>0</td>
-                        <td>4007</td>
-                        <td>302</td>
-                        <td>3353</td>
-                        <td>40</td>
-                        <td>101</td>
-                        <td>28</td>
-                        <td>908</td>
-                        <td>40</td>
-                        <td>579</td>
+                        <td>873</td>
+                        <td>80</td>
+                        <td>633</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>07:00:00</td>
-                        <td>8664</td>
-                        <td>8664</td>
-                    <!--<td>0.00</td>-->
+                        <td>10133</td>
+                        <!--td></td-->
+                    <!--<td>-10133.00</td>
+                        <td>0</td>-->
+                        <td>4715</td>
+                        <td>141</td>
+                        <td>3646</td>
+                        <td>46</td>
+                        <td>42</td>
+                        <td>8</td>
                         <td>0</td>
-                        <td>4066</td>
-                        <td>132</td>
-                        <td>2891</td>
-                        <td>40</td>
-                        <td>6</td>
-                        <td>27</td>
-                        <td>908</td>
-                        <td>36</td>
-                        <td>558</td>
+                        <td>874</td>
+                        <td>72</td>
+                        <td>589</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>06:00:00</td>
-                        <td>7854</td>
-                        <td>7854</td>
-                    <!--<td>0.00</td>-->
+                        <td>9089</td>
+                        <!--td></td-->
+                    <!--<td>-9089.00</td>
+                        <td>0</td>-->
+                        <td>4320</td>
                         <td>0</td>
-                        <td>4007</td>
-                        <td>13</td>
-                        <td>2582</td>
-                        <td>40</td>
+                        <td>3267</td>
+                        <td>46</td>
                         <td>0</td>
-                        <td>12</td>
-                        <td>720</td>
-                        <td>52</td>
-                        <td>428</td>
+                        <td>11</td>
+                        <td>0</td>
+                        <td>873</td>
+                        <td>64</td>
+                        <td>508</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>05:00:00</td>
-                        <td>7469</td>
-                        <td>7469</td>
-                    <!--<td>0.00</td>-->
+                        <td>8700</td>
+                        <!--td></td-->
+                    <!--<td>-8700.00</td>
+                        <td>0</td>-->
+                        <td>4175</td>
                         <td>0</td>
-                        <td>3833</td>
+                        <td>3108</td>
+                        <td>46</td>
                         <td>0</td>
-                        <td>2488</td>
-                        <td>40</td>
+                        <td>4</td>
                         <td>0</td>
-                        <td>13</td>
-                        <td>624</td>
-                        <td>50</td>
-                        <td>421</td>
+                        <td>873</td>
+                        <td>70</td>
+                        <td>424</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>04:00:00</td>
-                        <td>7517</td>
-                        <td>7517</td>
-                    <!--<td>0.00</td>-->
+                        <td>8793</td>
+                        <!--td></td-->
+                    <!--<td>-8793.00</td>
+                        <td>0</td>-->
+                        <td>4293</td>
                         <td>0</td>
-                        <td>3885</td>
+                        <td>3093</td>
+                        <td>46</td>
                         <td>0</td>
-                        <td>2489</td>
-                        <td>40</td>
                         <td>0</td>
-                        <td>9</td>
-                        <td>624</td>
-                        <td>50</td>
-                        <td>420</td>
                         <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">14-01-2025</td>
-                        <td>03:00:00</td>
-                        <td>7674</td>
-                        <td>7674</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>3851</td>
-                        <td>0</td>
-                        <td>2586</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>12</td>
-                        <td>719</td>
-                        <td>44</td>
+                        <td>873</td>
+                        <td>66</td>
                         <td>422</td>
                         <td>0</td>
                         <td></td>
@@ -1202,84 +1210,132 @@
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>03:00:00</td>
+                        <td>9060</td>
+                        <!--td></td-->
+                    <!--<td>-9060.00</td>
+                        <td>0</td>-->
+                        <td>4478</td>
+                        <td>0</td>
+                        <td>3164</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>874</td>
+                        <td>76</td>
+                        <td>422</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>02:00:00</td>
-                        <td>8069</td>
-                        <td>8069</td>
-                    <!--<td>0.00</td>-->
+                        <td>9329</td>
+                        <!--td></td-->
+                    <!--<td>-9329.00</td>
+                        <td>0</td>-->
+                        <td>4668</td>
+                        <td>16</td>
+                        <td>3238</td>
+                        <td>46</td>
                         <td>0</td>
-                        <td>3821</td>
-                        <td>52</td>
-                        <td>2863</td>
-                        <td>40</td>
                         <td>0</td>
-                        <td>5</td>
-                        <td>719</td>
-                        <td>50</td>
-                        <td>519</td>
+                        <td>0</td>
+                        <td>874</td>
+                        <td>74</td>
+                        <td>413</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">14-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
                         <td>01:00:00</td>
-                        <td>8508</td>
-                        <td>8508</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>3821</td>
-                        <td>79</td>
-                        <td>2993</td>
-                        <td>40</td>
-                        <td>0</td>
-                        <td>0</td>
-                        <td>908</td>
-                        <td>54</td>
-                        <td>613</td>
-                        <td>0</td>
-                        <td></td>
-                    </tr>
-
-                
-                    <tr>
-                        <td class="text-nowrap">13-01-2025</td>
-                        <td>24:00:00</td>
-                        <td>9093</td>
-                        <td>9093</td>
-                    <!--<td>0.00</td>-->
-                        <td>0</td>
-                        <td>3831</td>
-                        <td>177</td>
-                        <td>3368</td>
-                        <td>40</td>
+                        <td>10043</td>
+                        <!--td></td-->
+                    <!--<td>-10043.00</td>
+                        <td>0</td>-->
+                        <td>4740</td>
+                        <td>25</td>
+                        <td>3768</td>
+                        <td>46</td>
                         <td>0</td>
                         <td>0</td>
-                        <td>907</td>
-                        <td>55</td>
-                        <td>715</td>
+                        <td>0</td>
+                        <td>873</td>
+                        <td>78</td>
+                        <td>513</td>
                         <td>0</td>
                         <td></td>
                     </tr>
 
                 
                     <tr>
-                        <td class="text-nowrap">13-01-2025</td>
+                        <td class="text-nowrap">01-12-2026</td>
+                        <td>00:00:00</td>
+                        <td>10544</td>
+                        <!--td></td-->
+                    <!--<td>-10544.00</td>
+                        <td>0</td>-->
+                        <td>4743</td>
+                        <td>87</td>
+                        <td>4141</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>874</td>
+                        <td>88</td>
+                        <td>565</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">30-11-2026</td>
                         <td>23:00:00</td>
-                        <td>9480</td>
-                        <td>9480</td>
-                    <!--<td>0.00</td>-->
+                        <td>10935</td>
+                        <!--td></td-->
+                    <!--<td>-10935.00</td>
+                        <td>0</td>-->
+                        <td>4781</td>
+                        <td>103</td>
+                        <td>4433</td>
+                        <td>46</td>
                         <td>0</td>
-                        <td>3932</td>
-                        <td>306</td>
-                        <td>3483</td>
-                        <td>40</td>
                         <td>0</td>
                         <td>0</td>
-                        <td>907</td>
-                        <td>56</td>
-                        <td>756</td>
+                        <td>874</td>
+                        <td>86</td>
+                        <td>612</td>
+                        <td>0</td>
+                        <td></td>
+                    </tr>
+
+                
+                    <tr>
+                        <td class="text-nowrap">30-11-2026</td>
+                        <td>22:00:00</td>
+                        <td>11360</td>
+                        <!--td></td-->
+                    <!--<td>-11360.00</td>
+                        <td>0</td>-->
+                        <td>4754</td>
+                        <td>223</td>
+                        <td>4749</td>
+                        <td>46</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>873</td>
+                        <td>80</td>
+                        <td>635</td>
                         <td>0</td>
                         <td></td>
                     </tr>
@@ -1302,19 +1358,19 @@
                 </a></li>
         
                                                                                             <li class="page-item"><a class="page-link active">1</a></li>
-                                                                                <li class="page-item"><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=2">2</a></li>
-                                                                                <li class="page-item"><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=3">3</a></li>
-                                                                                <li class="page-item"><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=4">4</a></li>
-                                                                                <li class="page-item"><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=5">5</a></li>
-                                                                                <li class="page-item"><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=6">6</a></li>
-                                                                                <li class="page-item"><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=7">7</a></li>
-                                                                                <li class="page-item"><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=8">8</a></li>
-                                                                                <li class="page-item"><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=9">9</a></li>
-                                                                                <li class="page-item"><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=10">10</a></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=2">2</a></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=3">3</a></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=4">4</a></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=5">5</a></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=6">6</a></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=7">7</a></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=8">8</a></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=9">9</a></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=10">10</a></li>
                                                                                     <li class="page-item"><a class="page-link">...</a></li>
-                                                                                                                    <li class="page-item"><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=1742">1742</a></li>
-                                                                                <li class="page-item"><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=1743">1743</a></li>
-                                                                            <li><a class="page-link" href="https://erp.pgcb.gov.bd/web/generations/view_generations?page=2" rel="next">
+                                                                                                                    <li class="page-item"><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=2078">2078</a></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=2079">2079</a></li>
+                                                                            <li><a class="page-link" href="https://erp.powergrid.gov.bd/w/generations/view_generations?page=2" rel="next">
                     <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
                          stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
                          stroke-linejoin="round">
@@ -1333,7 +1389,6 @@
         <div class="row text-center align-items-center flex-row-reverse">
             <div class="col-lg-auto ms-lg-auto">
                 <ul class="list-inline list-inline-dots mb-0">
-
                     <li class="list-inline-item">
                         <a href="#" class="link-secondary">About</a>
                     </li>
@@ -1345,37 +1400,35 @@
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
                 <ul class="list-inline list-inline-dots mb-0">
                     <li class="list-inline-item font-weight-lighter">
-                        Copyright &copy; 2024
-                        <a href="http://pgcb.gov.bd/" class="link-secondary" style="font-weight: bold;">ICT, Power Grid</a>.
-                        All rights reserved.
-
-
+                        Copyright &copy; 2026
+                        <a href="http://powergrid.gov.bd/" class="link-secondary" style="font-weight: bold;">
+                            ICT, Power Grid
+                        </a>
                     </li>
                     <li class="list-inline-item">
                         <a href="#" class="link-secondary" rel="noopener">
-
-
                         </a>
                     </li>
                 </ul>
             </div>
         </div>
     </div>
-</footer>    </div>
+</footer>
+    </div>
 </div>
-<script src="https://erp.pgcb.gov.bd/js/printThis.js"></script>
-<script src="https://erp.pgcb.gov.bd/dist/js/demo-theme.min.js"></script>
-<script src="https://erp.pgcb.gov.bd/dist/libs/apexcharts/dist/apexcharts.min.js"></script>
-<script src="https://erp.pgcb.gov.bd/dist/libs/jsvectormap/dist/js/jsvectormap.min.js"></script>
-<script src="https://erp.pgcb.gov.bd/dist/libs/jsvectormap/dist/maps/world.js"></script>
-<script src="https://erp.pgcb.gov.bd/dist/libs/jsvectormap/dist/maps/world-merc.js"></script>
+<script src="https://erp.powergrid.gov.bd/js/printThis.js"></script>
+<script src="https://erp.powergrid.gov.bd/dist/js/demo-theme.min.js"></script>
+<script src="https://erp.powergrid.gov.bd/dist/libs/apexcharts/dist/apexcharts.min.js"></script>
+<script src="https://erp.powergrid.gov.bd/dist/libs/jsvectormap/dist/js/jsvectormap.min.js"></script>
+<script src="https://erp.powergrid.gov.bd/dist/libs/jsvectormap/dist/maps/world.js"></script>
+<script src="https://erp.powergrid.gov.bd/dist/libs/jsvectormap/dist/maps/world-merc.js"></script>
 <!-- Tabler Core -->
-<script src="https://erp.pgcb.gov.bd/dist/js/tabler.min.js"></script>
-<script src="https://erp.pgcb.gov.bd/dist/js/demo.min.js"></script>
+<script src="https://erp.powergrid.gov.bd/dist/js/tabler.min.js"></script>
+<script src="https://erp.powergrid.gov.bd/dist/js/demo.min.js"></script>
 
-<script src="https://erp.pgcb.gov.bd/dist/libs/nouislider/dist/nouislider.min.js" defer></script>
-<script src="https://erp.pgcb.gov.bd/dist/libs/litepicker/dist/litepicker.js" defer></script>
-<script src="https://erp.pgcb.gov.bd/dist/libs/tom-select/dist/js/tom-select.base.min.js" defer></script>
+<script src="https://erp.powergrid.gov.bd/dist/libs/nouislider/dist/nouislider.min.js" defer></script>
+<script src="https://erp.powergrid.gov.bd/dist/libs/litepicker/dist/litepicker.js" defer></script>
+<script src="https://erp.powergrid.gov.bd/dist/libs/tom-select/dist/js/tom-select.base.min.js" defer></script>
 <!-- Libs JS -->
 <script src="./dist/libs/fslightbox/index.js?1674944800" defer></script>
 <!-- Scripts -->
@@ -1383,7 +1436,8 @@
         integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g="
         crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-<script type="text/javascript" src="https://cdn.datatables.net/v/dt/dt-1.10.25/datatables.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
 <script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/2.0.1/js/dataTables.buttons.min.js"></script>
 <script type="text/javascript" language="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
 <script type="text/javascript" language="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
@@ -1399,6 +1453,15 @@
 
 
     $(document).ready(function () {
+        $('.msg').each(function() {
+            var $msg = $(this);
+            setTimeout(function() {
+                $msg.fadeOut('fast', function() {
+                    $msg.remove();
+                });
+            }, 3000);
+        });
+
         $(".readonly").on('keydown paste focus', function(e){
             if(e.keyCode != 9) // ignore tab
                 e.preventDefault();
@@ -1461,9 +1524,7 @@
             closeOnSelect: false,
         });
 
-
         $('.erpdatatable').DataTable({
-
             select: true,
             "bPaginate": false,
             "bLengthChange": false,
@@ -1492,7 +1553,7 @@
                     text: 'Pdf A4 Portrait',
 
                     exportOptions: {
-                        columns: ':visible', orthogonal: 'print'
+                        columns: ':visible:not(.no-display)', orthogonal: 'print'
                     }
                 },
                 {
@@ -1501,7 +1562,7 @@
                     orientation: 'landscape',
 
                     exportOptions: {
-                        columns: ':visible', orthogonal: 'print'
+                        columns: ':visible:not(.no-display)', orthogonal: 'print'
                     }
                 },
                 {
@@ -1510,7 +1571,7 @@
                     pageSize: 'LEGAL',
 
                     exportOptions: {
-                        columns: ':visible', orthogonal: 'print'
+                        columns: ':visible:not(.no-display)', orthogonal: 'print'
                     }
                 },
 
@@ -1521,7 +1582,7 @@
                     orientation: 'landscape',
 
                     exportOptions: {
-                        columns: ':visible', orthogonal: 'print'
+                        columns: ':visible:not(.no-display)', orthogonal: 'print'
                     }
                 }
             ],
@@ -1541,7 +1602,7 @@
 
 
 </script>
-<script src="https://erp.pgcb.gov.bd/sw.js"></script>
+<script src="https://erp.powergrid.gov.bd/sw.js"></script>
 <script>
     if ("serviceWorker" in navigator) {
         // Register a service worker hosted at the root of the
