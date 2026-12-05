@@ -1,9 +1,12 @@
+# Source: Red Eléctrica Proyecto Rómulo «Enlace eléctrico Península-Baleares»
+# https://www.ree.es/sites/default/files/downloaduble/monograficoromulo.pdf
+# Subestación Morvedre: 39.548091, -0.307566; Subestación Santa Ponsa: 39.533654, 2.505848
 capacity:
   - -400
   - 400
 lonlat:
-  - 2.23
-  - 40.271
+  - 1.1
+  - 39.54
 parsers:
   exchange: ES.fetch_exchange
-rotation: 135
+rotation: 89
