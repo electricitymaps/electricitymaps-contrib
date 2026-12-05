@@ -70,7 +70,7 @@ def fetch_data(
     )
 
     params = {
-        "limit": 500,
+        "limit": 3000 if is_forecast else 500,
         "filter": '{"PriceArea":"DK1"}'
         if price_area == "DK1"
         else '{"PriceArea":"DK2"}',
