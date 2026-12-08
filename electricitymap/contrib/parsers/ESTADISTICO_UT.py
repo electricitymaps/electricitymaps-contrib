@@ -176,7 +176,6 @@ def _process_data(
 
 
 @refetch_frequency(timedelta(days=1))
-# estadistico.ut.com.sv doesn't answer requests from cloud providers' IP ranges.
 @use_proxy(country_code="SV")
 def fetch_production(
     zone_key: ZoneKey = ZoneKey("SV"),
