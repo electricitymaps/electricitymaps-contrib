@@ -94,6 +94,7 @@ def test_skips_the_hour_that_does_not_exist_when_clocks_go_forward(
     # On 2026-09-06 clocks go from 00:00 to 01:00, but the API still reports a 00:00.
     def row(hour, mw):
         return {
+            "id_opreal": 1,
             "fecha_hora": f"2026-09-06 {hour}:00:00",
             "gen_real_mw": mw,
             "tipo_tecnologia": "Solar",
@@ -155,3 +156,36 @@ def test_cogeneration_is_biomass_when_it_counts_as_renewable(session, requests_m
     )
 
     assert production[0]["production"] == {"biomass": 40.0, "unknown": 20.0}
+
+
+def test_rows_lost_at_a_page_boundary_are_fetched_with_another_page_size(
+    session, requests_mock
+):
+    def row(plant):
+        return {
+            "id_opreal": plant,
+            "fecha_hora": "2026-11-04 12:00:00",
+            "gen_real_mw": float(plant),
+            "tipo_tecnologia": "Solar",
+            "subtipo_tecnologia": None,
+        }
+
+    def pages(*pages):
+        return [{"json": {"data": data, "totalPages": len(pages)}} for data in pages]
+
+    url = f"{CL.API_URL}?startDate=2026-11-04&endDate=2026-11-04"
+    requests_mock.register_uri(GET, f"{url}&pageSize=1&page=1", json={"totalPages": 3})
+    # Plant 2 comes on both 10k pages and plant 3 on none.
+    for page, response in enumerate(pages([row(1), row(2)], [row(2)]), start=1):
+        requests_mock.register_uri(GET, f"{url}&pageSize=10000&page={page}", **response)
+    for page, response in enumerate(pages([row(1), row(3)], [row(2)]), start=1):
+        requests_mock.register_uri(GET, f"{url}&pageSize=9000&page={page}", **response)
+
+    production = CL.fetch_production(
+        ZoneKey("CL-SEN"),
+        session=session,
+        target_datetime=datetime(2026, 11, 4, 18, tzinfo=UTC),
+    )
+
+    # Not 1 + 2 + 2 (duplicate counted) or 1 + 2 (row lost).
+    assert production[0]["production"]["solar"] == 1 + 2 + 3

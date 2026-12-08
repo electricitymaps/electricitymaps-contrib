@@ -31,7 +31,8 @@ from electricitymap.contrib.parsers.lib.utils import get_token
 # Days are queried one at a time: a range only covers its last day's first hour.
 API_URL = "https://sipub.api.coordinador.cl/generacion-real/v3/findByDate"
 # ~33k rows per day. The server takes ~1 s per 1k rows, and 15k-row pages fail with a 502.
-PAGE_SIZE = 10_000
+# Tried in turn until all rows of a day are fetched, see _fetch_day.
+PAGE_SIZES = (10_000, 9_000)
 # The API's gateway lets ~1 request through every 3-4 s and answers 429 to the others, also
 # when requests are sequential. Retry patiently, with jitter so that competing requests
 # (parallel refetch chunks) spread out instead of colliding again: up to ~7 minutes per request.
@@ -45,7 +46,7 @@ RETRY = Retry(
 )
 # Refetches run all their chunks in parallel, so chunks of a week fetched one day after the
 # other keep the requests from piling up on that rate limit (2 chunks for a 10-day refetch,
-# instead of 11 with daily chunks). A day takes ~30 s.
+# instead of 11 with daily chunks). A day takes ~1 min.
 REFETCH_DAYS = 7
 
 TIMEZONE = ZoneInfo("Chile/Continental")
@@ -100,15 +101,30 @@ def _query(
     return response.json()
 
 
-def _fetch_day(session: Session, day: date, user_key: str) -> list[dict[str, Any]]:
+def _fetch_day(
+    session: Session, day: date, user_key: str, logger: Logger
+) -> list[dict[str, Any]]:
     """Returns the rows (one per plant and hour) of `day`."""
-    rows, page, pages = [], 1, 1
-    while page <= pages:
-        body = _query(session, day, user_key, page, PAGE_SIZE)
-        pages = body["totalPages"]
-        rows += body["data"]
-        page += 1
-    return rows
+    # The API has no stable order, so rows can move across a page boundary between
+    # two requests and come twice while others never come. Rows are deduplicated,
+    # and missing ones are fetched again with another page size, whose boundaries
+    # fall elsewhere. With one row per page, totalPages is the number of rows.
+    expected = _query(session, day, user_key, page=1, page_size=1)["totalPages"]
+    rows: dict[tuple[Any, str], dict[str, Any]] = {}
+    for page_size in PAGE_SIZES:
+        page, pages = 1, 1
+        while page <= pages:
+            body = _query(session, day, user_key, page, page_size)
+            pages = body["totalPages"]
+            rows.update(
+                {(row["id_opreal"], row["fecha_hora"]): row for row in body["data"]}
+            )
+            page += 1
+        if len(rows) >= expected:
+            break
+    else:
+        logger.warning(f"CL-SEN: got {len(rows)} of {expected} rows for {day}")
+    return list(rows.values())
 
 
 @refetch_frequency(timedelta(days=REFETCH_DAYS))
@@ -127,7 +143,7 @@ def fetch_production(
         today = datetime.now(tz=TIMEZONE).date()
         days = [today - timedelta(days=1), today]
     user_key = get_token("CL_SEN_SIP_API_KEY")
-    rows = [row for day in days for row in _fetch_day(session, day, user_key)]
+    rows = [row for day in days for row in _fetch_day(session, day, user_key, logger)]
 
     production: defaultdict[str, defaultdict[str, float]] = defaultdict(
         lambda: defaultdict(float)
