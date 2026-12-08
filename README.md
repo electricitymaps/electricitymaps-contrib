@@ -33,7 +33,7 @@ A collection of parsers to collect and standardize electricity data such as prod
 
 This repository contains some of the parsers used by the [Electricity Maps platform](https://electricitymaps.com) to collect electricity data.
 
-We fetch the raw data from public, free, and official sources. They include official government and transmission system operators' data. This data powers the [Electricity Maps platform](https://app.electricitymaps.com). Download the app on [Google Play](https://play.google.com/store/apps/details?id=com.tmrow.electricitymap&utm_source=github) or the [App store](https://itunes.apple.com/us/app/electricity-map/id1224594248&utm_source=github).
+We fetch the raw data from public, free, and official sources. They include official government and transmission system operators' data. This data powers the [Electricity Maps platform](https://app.electricitymaps.com). Download the app on [Google Play](https://play.google.com/store/apps/details?id=com.tmrow.electricitymap&utm_source=github) or the [App store](https://itunes.apple.com/us/app/electricity-map/id1224594248&utm_source=github). Follow us on [LinkedIn](https://www.linkedin.com/company/electricitymaps) for the latest news.
 
 ## Contributing
 
