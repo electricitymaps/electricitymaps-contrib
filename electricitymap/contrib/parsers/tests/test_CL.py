@@ -1,5 +1,5 @@
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from importlib import resources
 from json import loads
 
@@ -37,7 +37,7 @@ def test_snapshot_historical_data(session, snapshot):
     assert snapshot == CL.fetch_production(
         ZoneKey("CL-SEN"),
         session=session,
-        target_datetime=datetime(2026, 11, 8, 12, tzinfo=timezone.utc),
+        target_datetime=datetime(2026, 11, 8, 12, tzinfo=UTC),
     )
 
 
@@ -55,7 +55,7 @@ def test_returns_a_partially_published_day_as_it_is(session):
     production = CL.fetch_production(
         ZoneKey("CL-SEN"),
         session=session,
-        target_datetime=datetime(2026, 11, 9, 12, tzinfo=timezone.utc),
+        target_datetime=datetime(2026, 11, 9, 12, tzinfo=UTC),
     )
 
     # 2026-11-09's 23:00 is not published yet, so it is missing rather than zero.
@@ -72,7 +72,7 @@ def test_refetch_fetches_the_week_up_to_the_target_day_one_day_at_a_time(
     CL.fetch_production(
         ZoneKey("CL-SEN"),
         session=session,
-        target_datetime=datetime(2026, 11, 8, 12, tzinfo=timezone.utc),
+        target_datetime=datetime(2026, 11, 8, 12, tzinfo=UTC),
     )
 
     days = [request.qs["startdate"][0] for request in requests_mock.request_history]
