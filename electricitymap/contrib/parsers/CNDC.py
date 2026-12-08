@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 
 import json
-import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from logging import Logger, getLogger
 from zoneinfo import ZoneInfo
 
@@ -27,31 +26,14 @@ gas_oil_ratio = ZONES_CONFIG["BO"]["capacity"]["gas"][-1]["value"] / (
     ZONES_CONFIG["BO"]["capacity"]["gas"][-1]["value"]
     + ZONES_CONFIG["BO"]["capacity"]["oil"][-1]["value"]
 )
-INDEX_URL = "https://www.cndc.bo/gene/index.php"
-DATA_URL = "https://www.cndc.bo/gene/dat/gene.php?fechag={0}"
+DATA_URL = "https://www.cndc.bo/wp-json/cndc/v1/rt/generacion?fecha={0}"
 SOURCE = "cndc.bo"
-# User-Agent to avoid being blocked as a bot
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
-REQUEST_TIMEOUT = 30  # seconds
-
-
-def extract_xsrf_token(html):
-    """Extracts XSRF token from the source code of the generation graph page."""
-    return re.search(r'var ttoken = "([a-f0-9]+)";', html).group(1)
-
-
-def get_datetime(query_date: datetime, hour: int) -> datetime:
-    return datetime(
-        year=query_date.year,
-        month=query_date.month,
-        day=query_date.day,
-        hour=hour,
-        tzinfo=tz_bo,
-    )
+REQUEST_TIMEOUT = 30
+REQUIRED_PRODUCTION_KEYS = ("TOT", "TERMO", "HIDRO", "SOLAR", "EOL", "BAGAZO")
 
 
 def _check_response(response, context: str = ""):
-    """Check HTTP response and raise appropriate ParserException if needed."""
     if response.status_code == 403:
         raise ParserException(
             "CNDC.py",
@@ -72,53 +54,42 @@ def _check_response(response, context: str = ""):
 
 def fetch_data(
     session: Session | None = None, target_datetime: datetime | None = None
-) -> tuple[list[dict], datetime]:
+) -> tuple[dict[str, list[float | None]], datetime]:
     session = session or Session()
     target_datetime = (target_datetime or datetime.now()).astimezone(tz_bo)
     formatted_dt = target_datetime.strftime("%Y-%m-%d")
 
-    # Headers to mimic a browser and avoid being blocked
     headers = {
         "User-Agent": USER_AGENT,
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.5",
-        "Connection": "keep-alive",
+        "Accept": "application/json",
     }
 
     try:
-        # Get XSRF token from index page
-        index_response = session.get(
-            INDEX_URL, headers=headers, timeout=REQUEST_TIMEOUT
-        )
-        _check_response(index_response)
-
-        try:
-            xsrf_token = extract_xsrf_token(index_response.text)
-        except (AttributeError, IndexError) as e:
-            raise ParserException(
-                "CNDC.py",
-                "Failed to extract XSRF token. Website structure may have changed.",
-                "BO",
-            ) from e
-
-        # Fetch data with XSRF token
-        headers["x-csrf-token"] = xsrf_token
         data_response = session.get(
             DATA_URL.format(formatted_dt), headers=headers, timeout=REQUEST_TIMEOUT
         )
         _check_response(data_response, " when fetching data")
 
-        # Parse JSON response
         try:
-            hour_rows = json.loads(data_response.text.replace("ï»¿", ""))["data"]
-        except (json.JSONDecodeError, KeyError) as e:
+            payload = data_response.json()
+            if not isinstance(payload, list):
+                raise TypeError(f"Expected list, got {type(payload).__name__}")
+            series: dict[str, list[float | None]] = {}
+            for item in payload:
+                valores = item["valores"]
+                if not isinstance(valores, list):
+                    raise TypeError(
+                        f"Expected list for valores, got {type(valores).__name__}"
+                    )
+                series[item["codigo"]] = valores
+        except (json.JSONDecodeError, KeyError, TypeError) as e:
             raise ParserException(
                 "CNDC.py",
                 f"Failed to parse JSON response. API format may have changed: {e}",
                 "BO",
             ) from e
 
-        return hour_rows, target_datetime
+        return series, target_datetime
 
     except ParserException:
         raise
@@ -131,19 +102,21 @@ def fetch_data(
 
 
 def parse_generation_forecast(
-    zone_key: ZoneKey, date: datetime, raw_data: list[dict], logger: Logger
+    zone_key: ZoneKey,
+    date: datetime,
+    raw_data: dict[str, list[float | None]],
+    logger: Logger,
 ) -> TotalProductionList:
     result = TotalProductionList(logger)
     assert date.tzinfo == tz_bo
-    for hour_row in raw_data:
-        [hour, forecast, total, thermo, hydro, wind, solar, bagasse] = hour_row
-
-        # "hour" is one-indexed
-        timestamp = get_datetime(query_date=date, hour=hour - 1)
+    day_start = datetime(year=date.year, month=date.month, day=date.day, tzinfo=tz_bo)
+    for idx, forecast in enumerate(raw_data.get("PREV", [])):
+        if forecast is None or forecast < 0:
+            continue
 
         result.append(
             zoneKey=zone_key,
-            datetime=timestamp,
+            datetime=day_start + timedelta(minutes=15 * idx),
             value=forecast,
             source=SOURCE,
             sourceType=EventSourceType.forecasted,
@@ -153,26 +126,29 @@ def parse_generation_forecast(
 
 
 def parser_production_breakdown(
-    zone_key: ZoneKey, date: datetime, raw_data: list[dict], logger: Logger
+    zone_key: ZoneKey,
+    date: datetime,
+    raw_data: dict[str, list[float | None]],
+    logger: Logger,
 ) -> ProductionBreakdownList:
     result = ProductionBreakdownList(logger)
     assert date.tzinfo == tz_bo
-    for hour_row in raw_data:
-        [hour, forecast, total, thermo, hydro, wind, solar, bagasse] = hour_row
+    if not all(key in raw_data for key in REQUIRED_PRODUCTION_KEYS):
+        return result
 
-        # "hour" is one-indexed
-        timestamp = get_datetime(query_date=date, hour=hour - 1)
-        modes_extracted = [hydro, solar, wind, bagasse]
-
-        if total is None or None in modes_extracted:
+    day_start = datetime(year=date.year, month=date.month, day=date.day, tzinfo=tz_bo)
+    rows = zip(*(raw_data[key] for key in REQUIRED_PRODUCTION_KEYS), strict=False)
+    for idx, values in enumerate(rows):
+        if any(v is None or v < 0 for v in values):
             continue
 
+        total, thermo, hydro, solar, wind, bagasse = values
         unknown_value = round(total - thermo - hydro - solar - wind - bagasse, 3)
         unknown_value = None if abs(unknown_value) < 0.05 else unknown_value
 
         result.append(
             zoneKey=zone_key,
-            datetime=timestamp,
+            datetime=day_start + timedelta(minutes=15 * idx),
             production=ProductionMix(
                 hydro=hydro,
                 solar=solar,
