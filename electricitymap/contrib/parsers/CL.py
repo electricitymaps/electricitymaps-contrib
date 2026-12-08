@@ -60,7 +60,6 @@ TYPE_MAPPING = {
     ("Térmica", "Carbón"): "coal",
     ("Térmica", "PetCoke"): "coal",
     ("Térmica", "Gas Natural"): "gas",
-    ("Térmica", "Cogeneración"): "gas",
     ("Térmica", "Diésel"): "oil",
     ("Térmica", "Fuel Oil"): "oil",
     ("Térmica", "GLP"): "oil",
@@ -68,6 +67,9 @@ TYPE_MAPPING = {
     ("Térmica", "BioGas"): "biomass",
     ("Térmica", "Termosolar"): "solar",
 }
+# factor_ernc is the share of a plant's output that counts as non-conventional
+# renewable energy (ERNC) under Chilean law.
+COGENERATION = ("Térmica", "Cogeneración")
 # Battery rows are either charging ("Retiro") or discharging ("Inyección"), both positive.
 BATTERY_SIGN = {"Retiro": 1, "Inyección": -1}
 
@@ -137,6 +139,13 @@ def fetch_production(
         kind = (row["tipo_tecnologia"], row["subtipo_tecnologia"])
         if kind[0] == "BESS" and kind[1] in BATTERY_SIGN:
             battery[hour] += BATTERY_SIGN[kind[1]] * value
+        elif kind == COGENERATION:
+            # Mostly pulp mills burning black liquor and wood, which count fully as
+            # non-conventional renewable (factor_ernc 1). The others (factor_ernc 0)
+            # don't say what they burn.
+            production[hour]["biomass" if row["factor_ernc"] == 1 else "unknown"] += (
+                value
+            )
         else:
             if kind not in TYPE_MAPPING:
                 unknown_types.add(kind)

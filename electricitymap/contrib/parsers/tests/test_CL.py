@@ -129,3 +129,29 @@ def test_errors_do_not_leak_the_api_key(session, requests_mock):
 
     assert "token" not in str(error.value)
     assert error.value.__cause__ is None and error.value.__suppress_context__
+
+
+def test_cogeneration_is_biomass_when_it_counts_as_renewable(session, requests_mock):
+    def row(plant, factor_ernc, mw):
+        return {
+            "id_opreal": plant,
+            "fecha_hora": "2026-11-04 12:00:00",
+            "gen_real_mw": mw,
+            "tipo_tecnologia": "Térmica",
+            "subtipo_tecnologia": "Cogeneración",
+            "factor_ernc": factor_ernc,
+        }
+
+    requests_mock.register_uri(
+        GET,
+        f"{CL.API_URL}?startDate=2026-11-04&endDate=2026-11-04&pageSize=10000&page=1",
+        json={"data": [row(1, 1.0, 40.0), row(2, 0.0, 20.0)], "totalPages": 1},
+    )
+
+    production = CL.fetch_production(
+        ZoneKey("CL-SEN"),
+        session=session,
+        target_datetime=datetime(2026, 11, 4, 18, tzinfo=UTC),
+    )
+
+    assert production[0]["production"] == {"biomass": 40.0, "unknown": 20.0}
