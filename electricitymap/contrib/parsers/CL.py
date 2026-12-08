@@ -3,7 +3,7 @@
 """Parser for the electricity grid of Chile"""
 
 from collections import defaultdict
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from logging import Logger, getLogger
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -139,9 +139,16 @@ def fetch_production(
 
     production_list = ProductionBreakdownList(logger)
     for hour, modes in sorted(production.items()):
+        local_hour = datetime.fromisoformat(hour)
+        dt = local_hour.replace(tzinfo=TIMEZONE)
+        # The API reports 24 hours every day, so on the day clocks go forward it has
+        # a placeholder for an hour that doesn't exist, which would land on the same
+        # instant as the next hour. Such an hour doesn't survive a round trip via UTC.
+        if dt.astimezone(UTC).astimezone(TIMEZONE).replace(tzinfo=None) != local_hour:
+            continue
         production_list.append(
             zoneKey=zone_key,
-            datetime=datetime.fromisoformat(hour).replace(tzinfo=TIMEZONE),
+            datetime=dt,
             production=ProductionMix(**modes),
             storage=StorageMix(battery=battery.get(hour)),
             source=SOURCE,

@@ -85,3 +85,32 @@ def test_retries_on_429():
     retry = session.adapters["https://"].max_retries
     assert 429 in retry.status_forcelist
     assert retry.backoff_jitter > 0
+
+
+def test_skips_the_hour_that_does_not_exist_when_clocks_go_forward(
+    session, requests_mock
+):
+    # On 2026-09-06 clocks go from 00:00 to 01:00, but the API still reports a 00:00.
+    def row(hour, mw):
+        return {
+            "fecha_hora": f"2026-09-06 {hour}:00:00",
+            "gen_real_mw": mw,
+            "tipo_tecnologia": "Solar",
+            "subtipo_tecnologia": None,
+        }
+
+    requests_mock.register_uri(
+        GET,
+        f"{CL.API_URL}?startDate=2026-09-06&endDate=2026-09-06&pageSize=10000&page=1",
+        json={"data": [row("00", 1.0), row("01", 2.0)], "totalPages": 1},
+    )
+
+    production = CL.fetch_production(
+        ZoneKey("CL-SEN"),
+        session=session,
+        target_datetime=datetime(2026, 9, 6, 12, tzinfo=UTC),
+    )
+
+    assert [
+        (event["datetime"], event["production"]["solar"]) for event in production
+    ] == [(datetime(2026, 9, 6, 4, tzinfo=UTC), 2.0)]
