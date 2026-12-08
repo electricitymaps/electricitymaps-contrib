@@ -8,13 +8,14 @@ from logging import Logger, getLogger
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from requests import Session
+from requests import RequestException, Session
 from urllib3.util.retry import Retry
 
 from electricitymap.contrib.config import ZoneKey
 from electricitymap.contrib.lib.models.event_lists import ProductionBreakdownList
 from electricitymap.contrib.lib.models.events import ProductionMix, StorageMix
 from electricitymap.contrib.parsers.lib.config import refetch_frequency
+from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.parsers.lib.session import mount_retry
 from electricitymap.contrib.parsers.lib.utils import get_token
 
@@ -76,17 +77,24 @@ SOURCE = "coordinador.cl"
 def _query(
     session: Session, day: date, user_key: str, page: int, page_size: int
 ) -> dict[str, Any]:
-    response = session.get(
-        API_URL,
-        params={
-            "startDate": day.isoformat(),
-            "endDate": day.isoformat(),
-            "pageSize": page_size,
-            "page": page,
-            "user_key": user_key,
-        },
-    )
-    response.raise_for_status()
+    try:
+        response = session.get(
+            API_URL,
+            params={
+                "startDate": day.isoformat(),
+                "endDate": day.isoformat(),
+                "pageSize": page_size,
+                "page": page,
+                "user_key": user_key,
+            },
+        )
+        response.raise_for_status()
+    except RequestException as error:
+        # The API only takes the key in the query string, and requests puts the URL
+        # in its error messages, so mask it before the error reaches the logs.
+        raise ParserException(
+            "CL.py", str(error).replace(user_key, "***"), ZoneKey("CL-SEN")
+        ) from None
     return response.json()
 
 

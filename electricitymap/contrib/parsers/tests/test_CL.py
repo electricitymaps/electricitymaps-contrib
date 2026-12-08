@@ -9,6 +9,7 @@ from requests import Session
 from requests_mock import GET
 
 from electricitymap.contrib.parsers import CL
+from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.types import ZoneKey
 
 MOCKS = resources.files("electricitymap.contrib.parsers.tests.mocks.CL")
@@ -114,3 +115,17 @@ def test_skips_the_hour_that_does_not_exist_when_clocks_go_forward(
     assert [
         (event["datetime"], event["production"]["solar"]) for event in production
     ] == [(datetime(2026, 9, 6, 4, tzinfo=UTC), 2.0)]
+
+
+def test_errors_do_not_leak_the_api_key(session, requests_mock):
+    requests_mock.register_uri(GET, CL.API_URL, status_code=403)
+
+    with pytest.raises(ParserException) as error:
+        CL.fetch_production(
+            ZoneKey("CL-SEN"),
+            session=session,
+            target_datetime=datetime(2026, 11, 8, 12, tzinfo=UTC),
+        )
+
+    assert "token" not in str(error.value)
+    assert error.value.__cause__ is None and error.value.__suppress_context__
