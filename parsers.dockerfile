@@ -3,7 +3,7 @@
 # Run with  "$ docker run parsers US-CAL-CISO production"
 # If needed, pass any token env var using "docker run -e TOKEN=<token>"
 
-FROM astral/uv:0.13-python3.10-trixie-slim
+FROM astral/uv:0.13-python3.11-trixie-slim
 WORKDIR /workspace
 COPY . .
 RUN uv sync --frozen --group dev --extra parsers --compile-bytecode
