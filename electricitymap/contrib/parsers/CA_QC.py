@@ -94,6 +94,11 @@ def fetch_consumption(
     target_datetime: datetime | None = None,
     logger: Logger = getLogger(__name__),
 ):
+    if target_datetime is not None:
+        raise NotImplementedError(
+            "CA-QC parser does not support historical data requests."
+        )
+
     data = _fetch_quebec_consumption(session)
 
     consumption = TotalConsumptionList(logger)
