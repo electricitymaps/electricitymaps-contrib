@@ -55,7 +55,6 @@ parsers = [
     "freezegun>=0.3.15,<0.4",
     "signalr-client-threads~=0.0.12",
     "openpyxl>=3.1.2,<4",
-    "pydataxm>=0.3.2,<0.4",
     "pycountry>=22.3.5,<23",
     "odfpy>=1.4.1,<2",
     "pdfplumber>=0.11,<0.12",

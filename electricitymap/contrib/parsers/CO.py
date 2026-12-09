@@ -6,7 +6,6 @@ from logging import Logger, getLogger
 from typing import Any
 from zoneinfo import ZoneInfo
 
-import pydataxm.pydataxm as pydataxm
 from requests import Response, Session
 from urllib3.util.retry import Retry
 
@@ -21,34 +20,23 @@ from electricitymap.contrib.parsers.lib.config import refetch_frequency, use_pro
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.parsers.lib.session import mount_retry
 
-# The price and historical consumption parsers make use of a third
-# party library called pydataxm, for details on what data is available, refer to
-# https://github.com/EquipoAnaliticaXM/API_XM/?tab=readme-ov-file#variables-disponibles-para-consumir-en-la-api-xm.
-#
-# Note:
-# - Currently there is a delay of two days for data to be made available via
-#   this library.
-# - Sometimes fetching data with start date / end date being the same day, you
-#   can get a full month of days.
-#
-# Delay live production and price data fetches, as data isn't made available
-# that quick when using the pydataxm library
-XM_DELAY_MIN = 2
-XM_DELAY_MAX = 5
-
-# Fetching live consumption is done using another API currently, which as of
-# 2023-02-11 provides demand data with 5-minute-granularity of the current day.
-# For details, refer to https://www.xm.com.co/consumo/demanda-en-tiempo-real.
-#
+# Live consumption comes from the 5-minute demand of the current day shown on
+# https://www.xm.com.co/consumo/demanda-en-tiempo-real. Its host only resolves
+# from Colombia.
 CO_DEMAND_URL = "https://serviciosfacturacion.xm.com.co/XM.Portal.Indicadores/api/Operacion/DemandaTiempoReal"
 
 ZONE_INFO = ZoneInfo("America/Bogota")  # UTC-5
 
-# Production comes from SIMEM, XM's open data platform:
+# Everything else comes from SIMEM, XM's open data platform:
 # https://www.simem.co/backend-files/api/datos-publicos takes a datasetId and a
-# date range, and returns its records. Days are published ~3 days later.
+# date range, and returns its records. Days are published ~3 days later (demand
+# ~5 days), so live fetches return the newest published day.
 SIMEM_URL = "https://www.simem.co/backend-files/api/datos-publicos"
+XM_DELAY_MIN = 2
+XM_DELAY_MAX = 5
 SIMEM_GENERATION = "055A4D"  # Generación real: hourly, per plant, in kWh
+SIMEM_PRICE = "EC6945"  # Precio de bolsa: hourly, in COP/kWh
+SIMEM_DEMAND = "14fabb"  # Demanda real: hourly, per retailer and market, in kWh
 SIMEM_PLANTS = "E17D25"  # Daily generation per plant, with its TipoGeneracion
 SIMEM_FUELS = "AA7064"  # Monthly heat rates of thermal plants, with their fuels
 SETTLEMENT_VERSIONS = ("TX1", "TX2", "TXR", "TXF")
@@ -84,21 +72,37 @@ FUEL_PRIORITY = ("oil", "coal", "gas")
 
 
 @refetch_frequency(timedelta(days=1))
-@use_proxy(country_code="CO", monkeypatch_for_pydataxm=True)
 def fetch_consumption(
     zone_key: ZoneKey = ZoneKey("CO"),
     session: Session | None = None,
     target_datetime: datetime | None = None,
     logger: Logger = getLogger(__name__),
 ) -> list[dict[str, Any]]:
+    session = session or Session()
     if target_datetime is None:
-        session = session or Session()
         return _fetch_live_consumption(zone_key, session, logger)
-    else:
-        target_datetime = target_datetime.astimezone(ZONE_INFO)
-        return _fetch_historical_consumption(zone_key, target_datetime, logger)
+
+    session = mount_retry(session, SIMEM_RETRY)
+    _, rows = _fetch_newest(
+        session, SIMEM_DEMAND, _days(target_datetime), zone_key, "consumption"
+    )
+    demand: defaultdict[str, float] = defaultdict(float)
+    for row in _latest_versions(rows, "CodigoSICAgente", "TipoMercado", "FechaHora"):
+        # kWh over the hour starting at FechaHora, i.e. its average power in kW.
+        demand[row["FechaHora"]] += (row["Valor"] or 0) / 1000
+
+    consumption_list = TotalConsumptionList(logger)
+    for hour, value in sorted(demand.items()):
+        consumption_list.append(
+            zoneKey=zone_key,
+            datetime=datetime.fromisoformat(hour).replace(tzinfo=ZONE_INFO),
+            consumption=round(value, 3),
+            source="xm.com.co",
+        )
+    return consumption_list.to_list()
 
 
+@use_proxy(country_code="CO")
 def _fetch_live_consumption(
     zone_key: ZoneKey,
     session: Session,
@@ -126,47 +130,6 @@ def _fetch_live_consumption(
     return demand_list.to_list()
 
 
-def _fetch_historical_consumption(
-    zone_key: ZoneKey,
-    target_datetime: datetime,
-    logger: Logger,
-) -> list[dict[str, Any]]:
-    api_client = pydataxm.ReadDB()
-    target_date = target_datetime.date()
-
-    # get system demand
-    df_cons = api_client.request_data("DemaReal", "Sistema", target_date, target_date)
-    if df_cons.empty:
-        raise ParserException(
-            parser="CO",
-            message=f"{target_datetime} : no consumption data available",
-            zone_key=zone_key,
-        )
-
-    # preserve the date column as the index
-    df_cons = df_cons.set_index("Date")
-
-    # filter out column of relevance: hour
-    df_cons = df_cons[[c for c in df_cons.columns if "Hour" in c]]
-
-    consumption_list = TotalConsumptionList(logger)
-    for date, df in df_cons.groupby("Date"):
-        for hour_col in df.columns:
-            consumption = float(df[hour_col]) / 1000
-
-            # hour_col is "Values_Hour01" to "Values_Hour24"
-            hour = int(hour_col[-2:]) - 1
-            dt = date.to_pydatetime().replace(hour=hour).replace(tzinfo=ZONE_INFO)
-
-            consumption_list.append(
-                zoneKey=zone_key,
-                datetime=dt,
-                consumption=consumption,
-                source="xm.com.co",
-            )
-    return consumption_list.to_list()
-
-
 @refetch_frequency(timedelta(days=1))
 def fetch_production(
     zone_key: ZoneKey = ZoneKey("CO"),
@@ -176,42 +139,18 @@ def fetch_production(
 ) -> list[dict[str, Any]]:
     """Hourly production of the newest published day, or of the target day."""
     session = mount_retry(session or Session(), SIMEM_RETRY)
-    if target_datetime is None:
-        today = datetime.now(ZONE_INFO).date()
-        days = [
-            today - timedelta(days=n) for n in range(XM_DELAY_MIN, XM_DELAY_MAX + 1)
-        ]
-    else:
-        days = [target_datetime.astimezone(ZONE_INFO).date()]
-
-    for day in days:
-        generation = _fetch_simem(session, SIMEM_GENERATION, day, day)
-        if generation:
-            break
-    else:
-        raise ParserException(
-            parser="CO",
-            message=f"{days[0]}: no production data available",
-            zone_key=zone_key,
-        )
-
+    day, generation = _fetch_newest(
+        session, SIMEM_GENERATION, _days(target_datetime), zone_key, "production"
+    )
     modes = _plant_modes(session, day, logger)
-    # Settlements are republished as new versions, all returned together: keep the
-    # latest one of each plant and hour.
-    latest: dict[tuple[str, str], dict[str, Any]] = {}
-    for row in generation:
-        key = (row["CodigoPlanta"], row["FechaHora"])
-        if key not in latest or _version_rank(row["Version"]) > _version_rank(
-            latest[key]["Version"]
-        ):
-            latest[key] = row
 
     production: defaultdict[str, defaultdict[str, float]] = defaultdict(
         lambda: defaultdict(float)
     )
-    for (plant, hour), row in latest.items():
+    for row in _latest_versions(generation, "CodigoPlanta", "FechaHora"):
+        mode = modes.get(row["CodigoPlanta"], "unknown")
         # kWh over the hour starting at FechaHora, i.e. its average power in kW.
-        production[hour][modes.get(plant, "unknown")] += (row["Valor"] or 0) / 1000
+        production[row["FechaHora"]][mode] += (row["Valor"] or 0) / 1000
 
     production_list = ProductionBreakdownList(logger)
     for hour, mix in sorted(production.items()):
@@ -235,6 +174,40 @@ def _fetch_simem(
     )
     response.raise_for_status()
     return response.json()
+
+
+def _days(target_datetime: datetime | None) -> list[Date]:
+    """The target day, or the days that may be the newest published one."""
+    if target_datetime is not None:
+        return [target_datetime.astimezone(ZONE_INFO).date()]
+    today = datetime.now(ZONE_INFO).date()
+    return [today - timedelta(days=n) for n in range(XM_DELAY_MIN, XM_DELAY_MAX + 1)]
+
+
+def _fetch_newest(
+    session: Session, dataset_id: str, days: list[Date], zone_key: ZoneKey, what: str
+) -> tuple[Date, list[dict[str, Any]]]:
+    """The first of `days` with records in the dataset, and its records."""
+    for day in days:
+        rows = _fetch_simem(session, dataset_id, day, day)
+        if rows:
+            return day, rows
+    raise ParserException(
+        parser="CO", message=f"{days[0]}: no {what} data available", zone_key=zone_key
+    )
+
+
+def _latest_versions(rows: list[dict[str, Any]], *keys: str) -> list[dict[str, Any]]:
+    """Settlements are republished as new versions, all returned together: keeps
+    the latest version of the rows with the same `keys`."""
+    latest: dict[tuple, dict[str, Any]] = {}
+    for row in rows:
+        key = tuple(row[k] for k in keys)
+        if key not in latest or _version_rank(row["Version"]) > _version_rank(
+            latest[key]["Version"]
+        ):
+            latest[key] = row
+    return list(latest.values())
 
 
 def _version_rank(version: str) -> int:
@@ -281,58 +254,32 @@ def _plant_modes(session: Session, day: Date, logger: Logger) -> dict[str, str]:
 
 
 @refetch_frequency(timedelta(days=1))
-@use_proxy(country_code="CO", monkeypatch_for_pydataxm=True)
 def fetch_price(
     zone_key: ZoneKey = ZoneKey("CO"),
     session: Session | None = None,
     target_datetime: datetime | None = None,
     logger: Logger = getLogger(__name__),
 ) -> list[dict[str, Any]]:
-    if target_datetime is None:
-        target_datetime = datetime.now(ZONE_INFO)
-        target_date_range = [
-            target_datetime.date() - timedelta(days=days)
-            for days in range(XM_DELAY_MIN, XM_DELAY_MAX + 1)
-        ]
-    else:
-        target_datetime = target_datetime.astimezone(ZONE_INFO)
-        target_date_range = [target_datetime.date()]
-
-    api_client = pydataxm.ReadDB()
-    for date in target_date_range:
-        df_price = api_client.request_data("PrecBolsNaci", "Sistema", date, date)
-        if df_price.empty:
-            continue
-        break
-    if df_price.empty:
-        raise ParserException(
-            parser="CO",
-            message=f"{target_datetime}: no price data available",
-            zone_key=zone_key,
-        )
-
-    # preserve the date column as the index
-    df_price = df_price.set_index("Date")
-
-    # filter out column of relevance: hour
-    df_price = df_price[[c for c in df_price.columns if "Hour" in c]]
+    """Hourly national spot price of the newest published day, or of the target day."""
+    session = mount_retry(session or Session(), SIMEM_RETRY)
+    _, rows = _fetch_newest(
+        session, SIMEM_PRICE, _days(target_datetime), zone_key, "price"
+    )
+    # The dataset also has the prices of international (PB_Int) and Ecuador (PB_Tie)
+    # transactions.
+    national = [row for row in rows if row["CodigoVariable"] == "PB_Nal"]
 
     price_list = PriceList(logger)
-    for date, df in df_price.groupby("Date"):
-        for hour_col in df.columns:
-            price = float(df[hour_col])
-
-            # hour_col is "Values_Hour01" to "Values_Hour24"
-            hour = int(hour_col[-2:]) - 1
-            dt = date.to_pydatetime().replace(hour=hour).replace(tzinfo=ZONE_INFO)
-
-            price_list.append(
-                zoneKey=zone_key,
-                datetime=dt,
-                currency="COP",
-                price=price,
-                source="xm.com.co",
-            )
+    for row in sorted(
+        _latest_versions(national, "FechaHora"), key=lambda r: r["FechaHora"]
+    ):
+        price_list.append(
+            zoneKey=zone_key,
+            datetime=datetime.fromisoformat(row["FechaHora"]).replace(tzinfo=ZONE_INFO),
+            currency="COP",
+            price=row["Valor"],
+            source="xm.com.co",
+        )
     return price_list.to_list()
 
 

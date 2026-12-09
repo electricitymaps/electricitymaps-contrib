@@ -1,19 +1,19 @@
 from datetime import datetime
 from importlib import resources
 from json import loads
-from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
 import freezegun
-import pandas as pd
 import pytest
 from requests_mock import ANY, POST
 
 from electricitymap.contrib.parsers.CO import (
     CO_DEMAND_URL,
+    SIMEM_DEMAND,
     SIMEM_FUELS,
     SIMEM_GENERATION,
     SIMEM_PLANTS,
+    SIMEM_PRICE,
     SIMEM_URL,
     fetch_consumption,
     fetch_price,
@@ -33,42 +33,40 @@ def test_fetch_consumption_live(requests_mock, session, snapshot):
     assert snapshot == fetch_consumption(session=session)
 
 
-@patch("pydataxm.pydataxm.ReadDB")
-def test_fetch_consumption_dt(mock_readdb, snapshot):
-    readdb = mock_readdb.return_value
-    readdb.request_data.side_effect = [
-        pd.read_json(mock_files.joinpath("cons_dt.json")),
-    ]
-    dt = datetime.fromisoformat("2025-01-01T00:00:00-05:00")
-    assert snapshot == fetch_consumption(target_datetime=dt)
-
-
 DAY = "2026-12-05"
 
 
-def mock_simem(requests_mock, generation=None):
-    """Serves trimmed SIMEM responses of 2026-12-05: one plant per type and fuel."""
-    if generation is None:
-        generation = loads(
-            mock_files.joinpath("simem_generation_20261205.json").read_text()
-        )
-    datasets = {
-        SIMEM_PLANTS: loads(
-            mock_files.joinpath("simem_plants_20261205.json").read_text()
-        ),
-        SIMEM_FUELS: loads(
-            mock_files.joinpath("simem_fuels_20261205.json").read_text()
-        ),
+def load(name):
+    return loads(mock_files.joinpath(name).read_text())
+
+
+def mock_simem(requests_mock, generation=None, price=None):
+    """Serves trimmed real SIMEM responses: generation (one plant per type and fuel)
+    and price of 2026-12-05, demand (3 retailers) of 2026-12-04."""
+    generation = (
+        load("simem_generation_20261205.json") if generation is None else generation
+    )
+    price = load("simem_price_20261205.json") if price is None else price
+    by_day = {
+        SIMEM_GENERATION: (DAY, generation),
+        SIMEM_PRICE: (DAY, price),
+        SIMEM_DEMAND: ("2026-12-04", load("simem_demand_20261204.json")),
+    }
+    always = {
+        SIMEM_PLANTS: load("simem_plants_20261205.json"),
+        SIMEM_FUELS: load("simem_fuels_20261205.json"),
     }
 
     def respond(request, context):
         query = parse_qs(urlparse(request.url).query)
-        if query["datasetId"][0] == SIMEM_GENERATION:
-            return generation if query["startDate"][0] == DAY else []
-        return datasets[query["datasetId"][0]]
+        dataset = query["datasetId"][0]
+        if dataset in always:
+            return always[dataset]
+        day, rows = by_day[dataset]
+        return rows if query["startDate"][0] == day else []
 
     requests_mock.register_uri(POST, SIMEM_URL, json=respond)
-    return generation
+    return generation, price
 
 
 def test_fetch_production_dt(requests_mock, session, snapshot):
@@ -86,7 +84,7 @@ def test_fetch_production_live_returns_the_newest_published_day(requests_mock, s
 
 
 def test_fetch_production_maps_plants_by_type_and_fuel(requests_mock, session):
-    generation = mock_simem(requests_mock)
+    generation, _ = mock_simem(requests_mock)
     noon = next(
         r
         for r in fetch_production(
@@ -120,7 +118,7 @@ def test_fetch_production_maps_plants_by_type_and_fuel(requests_mock, session):
 
 
 def test_fetch_production_keeps_the_latest_settlement_version(requests_mock, session):
-    generation = mock_simem(requests_mock)
+    generation, _ = mock_simem(requests_mock)
     first_hour = next(
         row
         for row in generation
@@ -147,20 +145,50 @@ def test_fetch_production_raises_without_data(requests_mock, session):
         )
 
 
-@patch("pydataxm.pydataxm.ReadDB")
-def test_fetch_price_live(mock_readdb, snapshot):
-    readdb = mock_readdb.return_value
-    readdb.request_data.side_effect = [
-        pd.read_json(mock_files.joinpath("price_live.json")),
-    ]
-    assert snapshot == fetch_price()
+def test_fetch_consumption_dt(requests_mock, session, snapshot):
+    mock_simem(requests_mock)
+    dt = datetime.fromisoformat("2026-12-04T12:00:00-05:00")
+    result = fetch_consumption(session=session, target_datetime=dt)
+    # Both markets (regulated and not) of the 3 retailers in the fixture.
+    demand = load("simem_demand_20261204.json")
+    assert result[12]["consumption"] == pytest.approx(
+        sum(r["Valor"] for r in demand if r["FechaHora"] == "2026-12-04T12:00:00")
+        / 1000,
+        abs=0.01,
+    )
+    assert snapshot == result
 
 
-@patch("pydataxm.pydataxm.ReadDB")
-def test_fetch_price_dt(mock_readdb, snapshot):
-    readdb = mock_readdb.return_value
-    readdb.request_data.side_effect = [
-        pd.read_json(mock_files.joinpath("price_dt.json")),
+def test_fetch_price_dt(requests_mock, session, snapshot):
+    mock_simem(requests_mock)
+    dt = datetime.fromisoformat("2026-12-05T12:00:00-05:00")
+    assert snapshot == fetch_price(session=session, target_datetime=dt)
+
+
+@freezegun.freeze_time("2026-12-09 12:00:00")
+def test_fetch_price_live_returns_the_newest_published_day(requests_mock, session):
+    mock_simem(requests_mock)
+    result = fetch_price(session=session)
+    assert [r["datetime"].hour for r in result] == list(range(24))
+    assert {r["datetime"].date().isoformat() for r in result} == {DAY}
+
+
+def test_fetch_price_keeps_the_national_price_of_the_latest_version(
+    requests_mock, session
+):
+    _, price = mock_simem(requests_mock)
+    first_hour = next(
+        r
+        for r in price
+        if r["CodigoVariable"] == "PB_Nal" and r["FechaHora"] == "2026-12-05T00:00:00"
+    )
+    price += [
+        {**first_hour, "Version": "TX2", "Valor": 1.0},
+        {**first_hour, "Version": "TXR", "Valor": 2.0},
     ]
-    dt = datetime.fromisoformat("2025-01-01T00:00:00-05:00")
-    assert snapshot == fetch_price(target_datetime=dt)
+    result = fetch_price(
+        session=session,
+        target_datetime=datetime.fromisoformat("2026-12-05T12:00:00-05:00"),
+    )
+    assert len(result) == 24
+    assert result[0]["price"] == 2.0
