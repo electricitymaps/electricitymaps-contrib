@@ -231,7 +231,7 @@ def fetch_exchange(
         relevant_exchanges = ["SCH - OH - NY"]
     elif sorted_zone_keys == "CA-QC->US-NY" or sorted_zone_keys == "CA-QC->US-NY-NYIS":
         direction = 1
-        relevant_exchanges = ["SCH - HQ_CEDARS", "SCH - HQ - NY"]
+        relevant_exchanges = ["SCH - HQ_CEDARS", "SCH - HQ - NY", "SCH - HQ_CHPE"]
     else:
         raise NotImplementedError(f"Exchange pair not supported: {sorted_zone_keys}")
 
