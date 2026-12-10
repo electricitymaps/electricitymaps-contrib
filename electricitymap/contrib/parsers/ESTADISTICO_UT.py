@@ -12,7 +12,7 @@ from electricitymap.contrib.lib.models.event_lists import (
     ProductionBreakdownList,
     ProductionMix,
 )
-from electricitymap.contrib.parsers.lib.config import refetch_frequency
+from electricitymap.contrib.parsers.lib.config import refetch_frequency, use_proxy
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.types import ZoneKey
 
@@ -176,6 +176,7 @@ def _process_data(
 
 
 @refetch_frequency(timedelta(days=1))
+@use_proxy(country_code="SV")
 def fetch_production(
     zone_key: ZoneKey = ZoneKey("SV"),
     session: Session | None = None,
