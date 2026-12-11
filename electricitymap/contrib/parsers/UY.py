@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 import io
+import re
 from datetime import datetime, timedelta
 from logging import Logger, getLogger
 from zoneinfo import ZoneInfo
@@ -17,7 +18,7 @@ from electricitymap.contrib.lib.models.event_lists import (
     ProductionBreakdownList,
     TotalConsumptionList,
 )
-from electricitymap.contrib.lib.models.events import ProductionMix
+from electricitymap.contrib.lib.models.events import EventSourceType, ProductionMix
 from electricitymap.contrib.parsers.lib.config import refetch_frequency
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.types import ZoneKey
@@ -26,6 +27,13 @@ UY_TZ = ZoneInfo("America/Montevideo")
 UY_SOURCE = "pronos.adme.com.uy"
 
 ADME_URL = "https://pronos.adme.com.uy/gpf.php?fecha_ini="
+# VATES re-runs ADME's dispatch forecast for the next 14 days every hour; each run
+# is published in its own folder, and the page names the latest one
+VATES_URL = "https://latorrex.adme.com.uy/vates/"
+VATES_LATEST_RUN_PATTERN = re.compile(r"ultimaCarpeta\s*=\s*(\d+)")
+# The page also lists every stored run, oldest first (since April 2026)
+VATES_RUNS_PATTERN = re.compile(r"nidCarpetas\s*=\s*\[([\d,\s]+)\]")
+VATES_SOURCE = "adme.com.uy"
 PRODUCTION_MODE_MAPPING = {
     "Salto Grande": "hydro",
     "Bonete": "hydro",
@@ -238,6 +246,87 @@ def fetch_exchange(
         )
 
     return exchange_list.to_list()
+
+
+def read_vates_run(session: Session, run: str, sheet: str) -> pd.DataFrame:
+    """Returns one sheet of a VATES run. Sheets are tab-separated UTF-8 text with a
+    comment line, a header line and one row per hour."""
+    r = session.get(f"{VATES_URL}{run}/hoja_{sheet}.xlt")
+    if not r.ok:
+        raise ParserException(
+            parser="UY.py", message=f"Could not fetch the VATES {sheet} sheet"
+        )
+    data = pd.read_csv(io.StringIO(r.content.decode("utf-8")), sep="\t", skiprows=1)
+    # "Fecha" is an Excel serial date in local time, labelling the start of the hour
+    data["datetime"] = pd.to_datetime(
+        data["Fecha"], unit="D", origin="1899-12-30"
+    ).dt.round("min")
+    return data
+
+
+def fetch_vates_sheet(
+    session: Session, sheet: str, target_datetime: datetime | None = None
+) -> pd.DataFrame:
+    """Returns one sheet of the latest VATES run, or of the last run that started at
+    or before target_datetime."""
+    r = session.get(VATES_URL)
+    if target_datetime is None:
+        match = VATES_LATEST_RUN_PATTERN.search(r.text) if r.ok else None
+        if match is None:
+            raise ParserException(parser="UY.py", message="No VATES run found")
+        return read_vates_run(session, match.group(1), sheet)
+
+    match = VATES_RUNS_PATTERN.search(r.text) if r.ok else None
+    if match is None:
+        raise ParserException(parser="UY.py", message="No VATES run list found")
+    runs = match.group(1).replace(" ", "").split(",")
+    target = target_datetime.astimezone(UY_TZ).replace(tzinfo=None)
+
+    # Runs start later as their number grows, so bisect on the first hour of each run
+    found, low, high = None, 0, len(runs) - 1
+    while low <= high:
+        middle = (low + high) // 2
+        try:
+            data = read_vates_run(session, runs[middle], sheet)
+        except ParserException:
+            # Some listed runs are no longer stored: drop them and keep searching
+            del runs[middle]
+            high -= 1
+            continue
+        if data["datetime"].iloc[0] <= target:
+            found, low = data, middle + 1
+        else:
+            high = middle - 1
+    if found is None:
+        raise ParserException(
+            parser="UY.py", message=f"No VATES run started before {target_datetime}"
+        )
+    return found
+
+
+def fetch_consumption_forecast(
+    zone_key: ZoneKey = ZoneKey("UY"),
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list:
+    """Collects ADME's (VATES) hourly demand forecast for the next 14 days. With a
+    target date, it returns the last run that started at or before it."""
+    session = session or Session()
+
+    data = fetch_vates_sheet(session, "Demanda", target_datetime)
+
+    consumption_list = TotalConsumptionList(logger)
+    for label, consumption in zip(data["datetime"], data["Prom"], strict=True):
+        consumption_list.append(
+            zoneKey=zone_key,
+            datetime=label.to_pydatetime().replace(tzinfo=UY_TZ),
+            consumption=float(consumption),
+            source=VATES_SOURCE,
+            sourceType=EventSourceType.forecasted,
+        )
+
+    return consumption_list.to_list()
 
 
 if __name__ == "__main__":
