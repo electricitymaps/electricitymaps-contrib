@@ -157,7 +157,7 @@ def fetch_exchange(
                 source=DOMAIN,
             )
     else:
-        raise NotImplementedError("'{sorted_zone_keys}' is not implemented")
+        raise NotImplementedError(f"'{sorted_zone_keys}' is not implemented")
     return all_exchange_data.to_list()
 
 

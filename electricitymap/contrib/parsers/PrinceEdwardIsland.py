@@ -62,7 +62,7 @@ def fetch_production(
     """Requests the last known production mix (in MW) of a given country."""
     if zone_key != ZONE_KEY:
         raise ParserException(
-            "PrinceEdwardIsland.py", "Cannot parse zone '{zone_key}'", zone_key
+            "PrinceEdwardIsland.py", f"Cannot parse zone '{zone_key}'", zone_key
         )
     if target_datetime:
         raise ParserException(
