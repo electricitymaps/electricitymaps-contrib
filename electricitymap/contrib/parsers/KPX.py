@@ -5,7 +5,7 @@ from logging import Logger, getLogger
 from zoneinfo import ZoneInfo
 
 import pandas as pd
-from requests import Session
+from requests import Response, Session
 
 from electricitymap.contrib.config import ZoneKey
 from electricitymap.contrib.lib.models.event_lists import (
@@ -54,6 +54,15 @@ IGNORE_LIST = [
     "regDate",
     "seq",
 ]
+
+
+def _check_response(response: Response, zone_key: ZoneKey) -> None:
+    if not response.ok:
+        raise ParserException(
+            "KPX.py",
+            f"Request to {response.url} failed with HTTP {response.status_code}",
+            zone_key,
+        )
 
 
 def parse_consumption_data(
@@ -121,7 +130,7 @@ def fetch_consumption(
 
     logger.debug(f"Fetching consumption data from {REAL_TIME_URL}")
     response = session.get(REAL_TIME_URL, verify=False)
-    assert response.ok
+    _check_response(response, zone_key)
 
     return parse_consumption_data(response.text, zone_key, logger).to_list()
 
@@ -151,7 +160,7 @@ def fetch_price(
 
     logger.debug(f"Fetching price data from {PRICE_URL}")
     response = session.get(PRICE_URL, verify=False)
-    assert response.ok
+    _check_response(response, zone_key)
 
     price_list = PriceList(logger)
 
@@ -192,8 +201,14 @@ def parse_chart_prod_data(
     production_list = ProductionBreakdownList(logger)
 
     # Extract object with data
-    json_string = re.search(r"var ictArr = (\[\{.+\}\]);", raw_data).group(1)
-    json_obj = json.loads(json_string)
+    match = re.search(r"var ictArr = (\[\{.+\}\]);", raw_data)
+    if not match:
+        raise ParserException(
+            "KPX.py",
+            "Could not find production data in response",
+            zone_key,
+        )
+    json_obj = json.loads(match.group(1))
 
     for item in json_obj:
         if item["regDate"] == "0":
@@ -237,6 +252,7 @@ def get_real_time_prod_data(
 ) -> ProductionBreakdownList:
     session = session or Session()
     res = session.get(REAL_TIME_URL, verify=False)
+    _check_response(res, zone_key)
     return parse_chart_prod_data(res.text, zone_key, logger)
 
 
@@ -266,7 +282,7 @@ def get_historical_prod_data(
 
     logger.debug(f"Fetching production data from {HISTORICAL_PRODUCTION_URL}")
     res = session.post(HISTORICAL_PRODUCTION_URL, payload)
-    assert res.ok
+    _check_response(res, zone_key)
 
     return parse_chart_prod_data(res.text, zone_key, logger)
 
