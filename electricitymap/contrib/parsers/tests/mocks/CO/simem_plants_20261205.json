@@ -1,0 +1,112 @@
+[
+ {
+  "Fecha": "2026-12-05",
+  "CodigoPlanta": "CTG2",
+  "TipoGeneracion": "Termica",
+  "TipoClasificacion": "GENERADOR",
+  "TipoDespachoRecurso": "Despachado Centralmente",
+  "GeneracionRealEstimada": 771360.0,
+  "GeneracionProgramadaDespacho": 768000.0,
+  "GeneracionProgramadaRedespacho": 768000.0
+ },
+ {
+  "Fecha": "2026-12-05",
+  "CodigoPlanta": "MRL1",
+  "TipoGeneracion": "Termica",
+  "TipoClasificacion": "GENERADOR",
+  "TipoDespachoRecurso": "Despachado Centralmente",
+  "GeneracionRealEstimada": 1948440.0,
+  "GeneracionProgramadaDespacho": 2008000.0,
+  "GeneracionProgramadaRedespacho": 2008000.0
+ },
+ {
+  "Fecha": "2026-12-05",
+  "CodigoPlanta": "TBST",
+  "TipoGeneracion": "Termica",
+  "TipoClasificacion": "CICLO COMBINADO",
+  "TipoDespachoRecurso": "Despachado Centralmente",
+  "GeneracionRealEstimada": 15537000.0,
+  "GeneracionProgramadaDespacho": 15408000.0,
+  "GeneracionProgramadaRedespacho": 15706000.0
+ },
+ {
+  "Fecha": "2026-12-05",
+  "CodigoPlanta": "TSR1",
+  "TipoGeneracion": "Termica",
+  "TipoClasificacion": "CICLO COMBINADO",
+  "TipoDespachoRecurso": "Despachado Centralmente",
+  "GeneracionRealEstimada": 4017390.0,
+  "GeneracionProgramadaDespacho": 3864000.0,
+  "GeneracionProgramadaRedespacho": 3864000.0
+ },
+ {
+  "Fecha": "2026-12-05",
+  "CodigoPlanta": "TVL1",
+  "TipoGeneracion": "Termica",
+  "TipoClasificacion": "CICLO COMBINADO",
+  "TipoDespachoRecurso": "Despachado Centralmente",
+  "GeneracionRealEstimada": 5027960.0,
+  "GeneracionProgramadaDespacho": 5616000.0,
+  "GeneracionProgramadaRedespacho": 5229000.0
+ },
+ {
+  "Fecha": "2026-12-05",
+  "CodigoPlanta": "PES1",
+  "TipoGeneracion": "Hidraulica",
+  "TipoClasificacion": "GENERADOR",
+  "TipoDespachoRecurso": "Despachado Centralmente",
+  "GeneracionRealEstimada": 18472620.0,
+  "GeneracionProgramadaDespacho": 18350000.0,
+  "GeneracionProgramadaRedespacho": 18350000.0
+ },
+ {
+  "Fecha": "2026-12-05",
+  "CodigoPlanta": "2SXQ",
+  "TipoGeneracion": "Cogenerador",
+  "TipoClasificacion": "COGENERADOR",
+  "TipoDespachoRecurso": "No Despachado Centralmente",
+  "GeneracionRealEstimada": 635710.0,
+  "GeneracionProgramadaDespacho": 360000.0,
+  "GeneracionProgramadaRedespacho": 360000.0
+ },
+ {
+  "Fecha": "2026-12-05",
+  "CodigoPlanta": "GE32",
+  "TipoGeneracion": "Termica",
+  "TipoClasificacion": "GENERADOR",
+  "TipoDespachoRecurso": "Despachado Centralmente",
+  "GeneracionRealEstimada": 5765040.0,
+  "GeneracionProgramadaDespacho": 5760000.0,
+  "GeneracionProgramadaRedespacho": 5760000.0
+ },
+ {
+  "Fecha": "2026-12-05",
+  "CodigoPlanta": "3EE4",
+  "TipoGeneracion": "Eolica",
+  "TipoClasificacion": "GENERADOR",
+  "TipoDespachoRecurso": "No Despachado Centralmente",
+  "GeneracionRealEstimada": 394060.0,
+  "GeneracionProgramadaDespacho": 405540.0,
+  "GeneracionProgramadaRedespacho": 405540.0
+ },
+ {
+  "Fecha": "2026-12-05",
+  "CodigoPlanta": "GYPO",
+  "TipoGeneracion": "Solar",
+  "TipoClasificacion": "GENERADOR",
+  "TipoDespachoRecurso": "Despachado Centralmente",
+  "GeneracionRealEstimada": 2301730.0,
+  "GeneracionProgramadaDespacho": 2231000.0,
+  "GeneracionProgramadaRedespacho": 2201000.0
+ },
+ {
+  "Fecha": "2026-12-05",
+  "CodigoPlanta": "4YCN",
+  "TipoGeneracion": "Termica",
+  "TipoClasificacion": "GENERADOR",
+  "TipoDespachoRecurso": "Despachado Centralmente",
+  "GeneracionRealEstimada": 610450.0,
+  "GeneracionProgramadaDespacho": 600000.0,
+  "GeneracionProgramadaRedespacho": 600000.0
+ }
+]
