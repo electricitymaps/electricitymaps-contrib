@@ -52,7 +52,7 @@ def fetch_production(
 
     if zone_key != ZONE_KEY:
         raise ParserException(
-            "YUKONENERGY.py", "Cannot parse zone '{zone_key}'", zone_key
+            "YUKONENERGY.py", f"Cannot parse zone '{zone_key}'", zone_key
         )
     if target_datetime:
         raise ParserException(
