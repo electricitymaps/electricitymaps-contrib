@@ -194,8 +194,30 @@ country: TR
 country_name: Turkey
 currency: TRY
 emissionFactors:
-  direct: {}
+  direct:
+    geothermal:
+      - _comment: Average of 12 Turkish geothermal power plants as of 2015, reported by Herrera Martinez et al. (2016, EBRD) and cited by Akin et al. (2020). Türkiye's national inventory does not report CO2 from geothermal power.
+        _url: https://documents1.worldbank.org/curated/en/619321627632176391/pdf/Understanding-CO2-Emissions-from-Geothermal-Power-Generation-in-Turkey.pdf
+        datetime: '2015-01-01'
+        source: Herrera Martinez et al. 2016
+        value: 887
+      - _comment: Capacity-weighted average of 14 plants (547.2 MW) in the Büyük Menderes and Gediz grabens, measured in August 2019 (Akin et al. 2020, Table 2; arithmetic average 595.92). Most recent measured value; emissions per plant decline over time.
+        _url: https://pangea.stanford.edu/ERE/db/GeoConf/papers/SGW/2020/Akin.pdf
+        datetime: '2019-01-01'
+        source: Akin et al. 2020
+        value: 582.16
   lifecycle:
+    geothermal:
+      - _comment: Direct emission factor plus the IPCC 2014 geothermal life-cycle median (38 g/kWh), as for US zones.
+        _url: https://documents1.worldbank.org/curated/en/619321627632176391/pdf/Understanding-CO2-Emissions-from-Geothermal-Power-Generation-in-Turkey.pdf
+        datetime: '2015-01-01'
+        source: Herrera Martinez et al. 2016; IPCC 2014
+        value: 925
+      - _comment: Direct emission factor plus the IPCC 2014 geothermal life-cycle median (38 g/kWh), as for US zones.
+        _url: https://pangea.stanford.edu/ERE/db/GeoConf/papers/SGW/2020/Akin.pdf
+        datetime: '2019-01-01'
+        source: Akin et al. 2020; IPCC 2014
+        value: 620.16
     solar:
       datetime: '2021-01-01'
       source: INCER ACV
@@ -368,7 +390,13 @@ parsers:
   productionPerModeForecastLatest: ENTSOE.fetch_wind_solar_forecasts_current
 region: Asia
 sources:
+  Akin et al. 2020:
+    link: https://pangea.stanford.edu/ERE/db/GeoConf/papers/SGW/2020/Akin.pdf
+  Herrera Martinez et al. 2016:
+    link: https://documents1.worldbank.org/curated/en/619321627632176391/pdf/Understanding-CO2-Emissions-from-Geothermal-Power-Generation-in-Turkey.pdf
   INCER ACV:
     link: https://docs.google.com/spreadsheets/d/1w5DJ7sPen6axIHU8TCVcuzNCjlct4I6JAbhUlw-ZXu8/edit?usp=sharing
+  IPCC 2014:
+    link: https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7
 timezone: Europe/Istanbul
 zone_name: Turkey
