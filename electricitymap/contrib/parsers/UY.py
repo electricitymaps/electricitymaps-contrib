@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 import io
+import re
 from datetime import datetime, timedelta
 from logging import Logger, getLogger
 from zoneinfo import ZoneInfo
@@ -17,7 +18,7 @@ from electricitymap.contrib.lib.models.event_lists import (
     ProductionBreakdownList,
     TotalConsumptionList,
 )
-from electricitymap.contrib.lib.models.events import ProductionMix
+from electricitymap.contrib.lib.models.events import EventSourceType, ProductionMix
 from electricitymap.contrib.parsers.lib.config import refetch_frequency
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.types import ZoneKey
@@ -26,6 +27,13 @@ UY_TZ = ZoneInfo("America/Montevideo")
 UY_SOURCE = "pronos.adme.com.uy"
 
 ADME_URL = "https://pronos.adme.com.uy/gpf.php?fecha_ini="
+# Loading this page makes ADME generate the wind and solar forecast batch of the
+# day; the page then links its chart, whose name gives the batch date
+PRONOS_URL = "https://pronos.adme.com.uy/svg/"
+PRONOS_SERIES_URL = "https://pronos.adme.com.uy/svg/pronos/cache_series_pronos/prono_{batch}_central_{central}_.sas"
+PRONOS_BATCH_PATTERN = re.compile(r"gProno-1(\d{4})(\d{2})(\d{2})d\.svg")
+# PRONOS ids of the aggregated series: 0 is total wind, -1 is total solar
+PRONOS_TOTAL_SERIES = {"wind": 0, "solar": -1}
 PRODUCTION_MODE_MAPPING = {
     "Salto Grande": "hydro",
     "Bonete": "hydro",
@@ -238,6 +246,87 @@ def fetch_exchange(
         )
 
     return exchange_list.to_list()
+
+
+def get_pronos_batch(session: Session, target_date: datetime) -> str:
+    """Returns the date that names the forecast batch ADME generates for target_date."""
+    params = {
+        "fecha": f"{target_date:%d/%m/%Y}",
+        "central": -1,
+        "send": "MOSTRAR",
+    }
+    r = session.get(PRONOS_URL, params=params)
+    match = PRONOS_BATCH_PATTERN.search(r.text) if r.ok else None
+    if match is None:
+        raise ParserException(
+            parser="UY.py",
+            message=f"No PRONOS forecast batch found for {target_date:%Y-%m-%d}",
+        )
+    return "-".join(match.groups())
+
+
+def parse_pronos_series(text: str) -> pd.Series:
+    """Parses a SimSEE series file (VERSION_FORMATO_SERIES 3) into a Series of MW
+    indexed by its local time labels (Excel serial dates)."""
+    lines = text.splitlines()
+    if not lines or not lines[0].startswith("VERSION_FORMATO_SERIES"):
+        raise ParserException(parser="UY.py", message="Unexpected PRONOS file format")
+    n_points = int(lines[4])
+    # The series name follows the "kCron" line, then one "date value" row per point
+    header_end = next(i for i, line in enumerate(lines) if line.startswith("kCron"))
+    rows = [line.split() for line in lines[header_end + 2 :] if line.strip()]
+    if len(rows) != n_points:
+        raise ParserException(
+            parser="UY.py",
+            message=f"PRONOS file has {len(rows)} points, expected {n_points}",
+        )
+    serials = pd.Series([float(row[0]) for row in rows])
+    labels = pd.to_datetime(serials, unit="D", origin="1899-12-30").dt.round("min")
+    return pd.Series([float(row[1]) for row in rows], index=labels)
+
+
+def fetch_wind_solar_forecasts(
+    zone_key: ZoneKey = ZoneKey("UY"),
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list:
+    """Collects ADME's (PRONOS) hourly P50 forecast of total wind and solar
+    production for the next 168 hours."""
+    session = session or Session()
+    target_datetime = (target_datetime or datetime.now(tz=UY_TZ)).astimezone(UY_TZ)
+    # Batches are issued daily at 21:00 and named after that day, and asking for a
+    # date returns the batch of the day before (or the latest one if it is not out
+    # yet), so asking 3 hours ahead gets the last batch issued before target_datetime
+    batch = get_pronos_batch(session, target_datetime + timedelta(hours=3))
+
+    series = {}
+    for mode, central in PRONOS_TOTAL_SERIES.items():
+        r = session.get(PRONOS_SERIES_URL.format(batch=batch, central=central))
+        if not r.ok:
+            raise ParserException(
+                parser="UY.py",
+                message=f"Could not fetch the PRONOS {mode} forecast of {batch}",
+                zone_key=zone_key,
+            )
+        series[mode] = parse_pronos_series(r.text)
+    forecast = pd.DataFrame(series)
+
+    production_list = ProductionBreakdownList(logger)
+    for label, row in forecast.iterrows():
+        production_mix = ProductionMix()
+        for mode, value in row.items():
+            production_mix.add_value(mode, value, correct_negative_with_zero=True)
+        production_list.append(
+            zoneKey=zone_key,
+            # PRONOS labels each hour by its end
+            datetime=label.to_pydatetime().replace(tzinfo=UY_TZ) - timedelta(hours=1),
+            production=production_mix,
+            source=UY_SOURCE,
+            sourceType=EventSourceType.forecasted,
+        )
+
+    return production_list.to_list()
 
 
 if __name__ == "__main__":
