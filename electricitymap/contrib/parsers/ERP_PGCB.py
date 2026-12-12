@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, timedelta
 from logging import Logger, getLogger
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -11,35 +11,31 @@ from requests import Response, Session
 from electricitymap.contrib.lib.models.event_lists import (
     ExchangeList,
     ProductionBreakdownList,
-    TotalConsumptionList,
 )
 from electricitymap.contrib.lib.models.events import ProductionMix
 from electricitymap.contrib.parsers.lib.config import refetch_frequency
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.types import ZoneKey
 
-# Power Grid Company of Bangladesh: erp.pgcb.gov.bd
-# Has table (also historical) of production, consumption and exchange.
+# Power Grid Company of Bangladesh: erp.powergrid.gov.bd
+# Has table (also historical) of production and imports.
 # This table gets updated batch-wise every few hours, so most of the time, the delay will be >2h.
 
 TIMEZONE = ZoneInfo("Asia/Dhaka")
-LATEST_URL = "https://erp.pgcb.gov.bd/web/generations/view_generations"
-HISTORICAL_URL = (
-    "https://erp.pgcb.gov.bd/web/generations/view_generations?search="  # DD-MM-YYYY
-)
-SOURCE = "erp.pgcb.gov.bd"
+LATEST_URL = "https://erp.powergrid.gov.bd/w/generations/view_generations"
+HISTORICAL_URL = f"{LATEST_URL}?search="  # DD-MM-YYYY
+SOURCE = "erp.powergrid.gov.bd"
 TABLE_HEADERS = [
     "Date",
     "Time",
-    "Generation(MW)",
-    "Demand(MW)",
-    "Loadshed",
+    "Generation(MW)",  # Total supply, including imports
     "Gas",
     "Liquid Fuel",
     "Coal",
     "Hydro",
     "Solar",
     "Wind",
+    "Nuclear",
     "India",  # Visual grouping of India imports
     "Nepal",  # Import
     "Remarks",
@@ -48,6 +44,23 @@ TABLE_HEADERS = [
     "Adani",  # Import
 ]
 PARSER = "ERP_PGCB.py"
+# Import columns per neighbouring zone.
+EXCHANGE_IMPORT_COLUMNS: dict[str, tuple[str, ...]] = {
+    "IN-NE": ("bd_import_tripura",),
+    "IN-EA": ("bd_import_bheramara", "bd_import_adani"),  # Adani: Jharkhand plant
+    "NP": ("bd_import_nepal",),
+}
+IMPORT_COLUMNS = [
+    column for columns in EXCHANGE_IMPORT_COLUMNS.values() for column in columns
+]
+# First row in which these import columns are filled. Before that they're empty
+# because the import wasn't reported separately: Adani was counted in the Coal
+# column, and there were no Nepal imports yet. After it, an empty cell is
+# missing data.
+IMPORT_COLUMN_START = {
+    "bd_import_adani": datetime(2024, 8, 28, 1, tzinfo=TIMEZONE),
+    "bd_import_nepal": datetime(2024, 11, 14, 19, tzinfo=TIMEZONE),
+}
 
 
 def table_entry_to_float(entry: str):
@@ -78,33 +91,29 @@ def parse_table_body(table_body: Tag) -> list[dict]:
         row_items = row.find_all("td")
         row_items = [item.text.strip() for item in row_items]
 
-        # date and time in [0]; [1] are DD-MM-YYYY; HH:mm[:ss]
-        parsed_day = datetime.strptime(row_items[0], "%d-%m-%Y").date()
-        assert isinstance(row_items[1], str)
-        hour = int(row_items[1][0:2])
-        # The hour is backwards looking so if it's 01:00, it's actually 00:00
-        hour = hour - 1
-        minute = int(row_items[1][3:5])
-        second = int(row_items[1][6:8])
-        parsed_time = time(hour, minute, second)
+        # date and time in [0]; [1] are DD-MM-YYYY; HH:MM:SS. The values are
+        # readings taken at that time (solar output peaks at solar noon in label
+        # time, and there are extra readings at e.g. 19:30 around the evening
+        # peak), so the label is used as is.
+        row_datetime = datetime.strptime(
+            f"{row_items[0]} {row_items[1]}", "%d-%m-%Y %H:%M:%S"
+        ).replace(tzinfo=TIMEZONE)
 
         row_data.append(
             {
-                "time": datetime.combine(parsed_day, parsed_time, tzinfo=TIMEZONE),
+                "time": row_datetime,
                 "total_generation": table_entry_to_float(row_items[2]),  # MW
-                "total_demand": table_entry_to_float(row_items[3]),  # MW
-                "loadshed": table_entry_to_float(row_items[4]),
-                "gas": table_entry_to_float(row_items[5]),
-                "oil": table_entry_to_float(row_items[6]),
-                "coal": table_entry_to_float(row_items[7]),
-                "hydro": table_entry_to_float(row_items[8]),
-                "solar": table_entry_to_float(row_items[9]),
-                "wind": table_entry_to_float(row_items[10]),
-                "bd_import_bheramara": table_entry_to_float(row_items[11]),
-                "bd_import_tripura": table_entry_to_float(row_items[12]),
-                "bd_import_adani": table_entry_to_float(row_items[13]),
-                "bd_import_nepal": table_entry_to_float(row_items[14]),
-                "remarks": row_items[15],
+                "gas": table_entry_to_float(row_items[3]),
+                "oil": table_entry_to_float(row_items[4]),
+                "coal": table_entry_to_float(row_items[5]),
+                "hydro": table_entry_to_float(row_items[6]),
+                "solar": table_entry_to_float(row_items[7]),
+                "wind": table_entry_to_float(row_items[8]),
+                "nuclear": table_entry_to_float(row_items[9]),
+                "bd_import_bheramara": table_entry_to_float(row_items[10]),
+                "bd_import_tripura": table_entry_to_float(row_items[11]),
+                "bd_import_adani": table_entry_to_float(row_items[12]),
+                "bd_import_nepal": table_entry_to_float(row_items[13]),
             }
         )
 
@@ -154,7 +163,8 @@ def query(
         target_url = HISTORICAL_URL + target_dt_str
 
     target_response: Response = session.get(target_url, verify=False)
-    # SSL verification is disabled because the server's certificate is expired.
+    # SSL verification is disabled because the server doesn't send the
+    # intermediate certificate, so the chain can't be verified.
 
     if not target_response.ok:
         raise ParserException(
@@ -192,6 +202,30 @@ def query(
     return row_data
 
 
+def reported_imports(row: dict[str, Any], columns: tuple[str, ...] | list[str]):
+    """
+    The row's values for the import columns that existed at the row's time.
+    A value is None if the cell is empty, i.e. the data is missing.
+    """
+    return [
+        row[column]
+        for column in columns
+        if column not in IMPORT_COLUMN_START
+        or row["time"] >= IMPORT_COLUMN_START[column]
+    ]
+
+
+def domestic_generation_mw(row: dict[str, Any]) -> float | None:
+    """
+    The table's total generation includes all imports, so subtract them to get
+    the generation within Bangladesh. None if the total or an import is missing.
+    """
+    imports = reported_imports(row, IMPORT_COLUMNS)
+    if row["total_generation"] is None or None in imports:
+        return None
+    return row["total_generation"] - sum(imports)
+
+
 @refetch_frequency(timedelta(days=1))
 def fetch_production(
     zone_key: ZoneKey = ZoneKey("BD"),
@@ -209,29 +243,20 @@ def fetch_production(
 
         # And add sources if they are present in the table z
         known_sources_sum_mw = 0.0
-        for source_type in ["coal", "gas", "hydro", "oil", "solar", "wind"]:
+        for source_type in ["coal", "gas", "hydro", "nuclear", "oil", "solar", "wind"]:
             if row[source_type] is not None:
                 # also accumulate the sources to infer 'unknown'
                 known_sources_sum_mw += row[source_type]
                 production.add_value(source_type, row[source_type])
 
-        # infer 'unknown'
-        if row["total_generation"] is not None:
-            # Total generation includes all sources, including imports so we need to subtract them to get the unknown source
-            # Before this date Adani import in NoneType
-
-            unknown_source_mw = (
-                row["total_generation"]
-                - known_sources_sum_mw
-                - row["bd_import_bheramara"]
-                - row["bd_import_tripura"]
-            )
-            # Adani import was added after this date
-            if target_datetime is None or target_datetime.date() > date(2024, 8, 27):
-                unknown_source_mw -= row["bd_import_adani"]
-
+        # infer 'unknown' as the part of the domestic generation not covered
+        # by the reported sources
+        domestic_mw = domestic_generation_mw(row)
+        if domestic_mw is not None:
             production.add_value(
-                "unknown", unknown_source_mw, correct_negative_with_zero=True
+                "unknown",
+                domestic_mw - known_sources_sum_mw,
+                correct_negative_with_zero=True,
             )
 
         production_data_list.append(
@@ -245,41 +270,6 @@ def fetch_production(
 
 
 @refetch_frequency(timedelta(days=1))
-def fetch_consumption(
-    zone_key: ZoneKey = ZoneKey("BD"),
-    session: Session | None = None,
-    target_datetime: datetime | None = None,
-    logger: Logger = getLogger(__name__),
-) -> list[dict[str, Any]]:
-    session = session or Session()
-
-    row_data = query(session, target_datetime, logger)
-
-    result_list = TotalConsumptionList(logger)
-
-    for row in row_data:
-        # get the demand from the table
-        consumption = row["total_demand"]
-        if consumption is None:
-            continue  # no data in table
-
-        result_list.append(
-            zoneKey=zone_key,
-            datetime=row["time"],
-            consumption=consumption,
-            source=SOURCE,
-        )
-
-    if not len(result_list):
-        raise ParserException(
-            parser=PARSER,
-            message="No valid consumption data for requested day found.",
-        )
-
-    return result_list.to_list()
-
-
-@refetch_frequency(timedelta(days=1))
 def fetch_exchange(
     zone_key1: ZoneKey,
     zone_key2: ZoneKey,
@@ -289,42 +279,26 @@ def fetch_exchange(
 ) -> list[dict[str, Any]]:
     session = session or Session()
 
-    # Query table, contains import from india.
+    sortedZoneKeys = ZoneKey("->".join(sorted([zone_key1, zone_key2])))
+    import_columns = EXCHANGE_IMPORT_COLUMNS.get(zone_key2)
+    if import_columns is None:
+        raise ParserException(
+            parser=PARSER,
+            message=f"Exchange pair {sortedZoneKeys} is not implemented.",
+        )
+
     row_data = query(session, target_datetime, logger)
 
     exchange_list = ExchangeList(logger)
-    sortedZoneKeys = ZoneKey("->".join(sorted([zone_key1, zone_key2])))
-
     for row in row_data:
-        if zone_key2 == "IN-NE":
-            # Import from India NorthEast via Tripura
-            bd_import = row["bd_import_tripura"]
-        elif zone_key2 == "IN-EA":
-            # Import from India East via Bheramara and Adani (Jharkhand plant)
-            bd_import = row["bd_import_bheramara"]
-
-            if (
-                target_datetime is None
-                or target_datetime.date() > datetime(2024, 8, 27).date()
-            ):
-                bd_import += row["bd_import_adani"]
-        elif zone_key2 == "NP":
-            # Import from Nepal
-            bd_import = row["bd_import_nepal"]
-        else:
-            raise ParserException(
-                parser=PARSER,
-                message=f"Exchange pair {sortedZoneKeys} is not implemented.",
-            )
-        if bd_import is None:
-            continue  # no data in table
-
-        bd_export = -1.0 * bd_import
+        imports = reported_imports(row, import_columns)
+        if not imports or None in imports:
+            continue  # not reported yet, or missing data
 
         exchange_list.append(
             zoneKey=sortedZoneKeys,
             datetime=row["time"],
-            netFlow=bd_export,
+            netFlow=-sum(imports),  # BD only imports
             source=SOURCE,
         )
 
@@ -334,8 +308,6 @@ def fetch_exchange(
 if __name__ == "__main__":
     print("fetch_production() ->")
     print(fetch_production())
-    print("fetch_consumption() ->")
-    print(fetch_consumption())
     print("fetch_exchange('BD', 'IN-NE') ->")
     print(fetch_exchange(ZoneKey("BD"), ZoneKey("IN-NE")))
     print("fetch_exchange('BD', 'IN-EA') ->")

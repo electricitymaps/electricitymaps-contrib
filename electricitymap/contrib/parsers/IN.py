@@ -474,7 +474,8 @@ def get_daily_generation_table(content: bytes) -> pd.DataFrame:
     """
     df = pd.read_excel(content, engine="xlrd", header=4)
 
-    START_PATTERN = "Sourcewise generation"
+    # "Sourcewise generation" until the 2026-12-03 report, "Source-wise Generation" since 2026-12-04.
+    START_PATTERN = r"Source-?wise generation"
     END_PATTERN = "Demand Diversity Factor"
     SECOND_END_PATTERN = "Total"
 
