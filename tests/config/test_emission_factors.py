@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
 
 import pandas as pd
+import pytest
 
 from electricitymap.contrib.config import CO2EQ_PARAMETERS_DIRECT
 from electricitymap.contrib.config.emission_factors_lookup import (
@@ -56,3 +57,24 @@ def test_get_zone_specific_co2eq_parameter_identical_return():
     )
 
     assert res1["value"] == res2["value"]
+
+
+def test_newfoundland_and_labrador_fallback_mix():
+    mix = get_zone_specific_co2eq_parameter(
+        co2eq_parameters=CO2EQ_PARAMETERS_DIRECT,
+        zone_key="CA-NL",
+        key="fallbackZoneMixes",
+        sub_key="powerOriginRatios",
+        dt=datetime(2023, 7, 1, tzinfo=UTC),
+    )
+
+    # Utility MWh in Canada's 2026 National Inventory Report, Table A7-2.
+    # Statistics Canada 25-10-0084-02 identifies the thermal output as petroleum.
+    assert mix["value"] == pytest.approx(
+        {
+            "hydro": 42_170_563 / 43_122_643,
+            "oil": 779_821 / 43_122_643,
+            "wind": 172_259 / 43_122_643,
+        },
+        abs=5e-8,
+    )
