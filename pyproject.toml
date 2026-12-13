@@ -47,6 +47,7 @@ electricitymap-contrib-types = { workspace = true }
 [project.optional-dependencies]
 parsers = [
     "beautifulsoup4~=4.6.0",
+    "cryptography>=50,<52",
     "demjson3>=3.0.5,<4",
     "lxml>=6.1.0,<7",
     "pandas>=1.5, <3",

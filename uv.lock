@@ -367,6 +367,7 @@ dependencies = [
 [package.optional-dependencies]
 parsers = [
     { name = "beautifulsoup4" },
+    { name = "cryptography" },
     { name = "demjson3" },
     { name = "freezegun" },
     { name = "lxml" },
@@ -398,6 +399,7 @@ scripts = [
 [package.metadata]
 requires-dist = [
     { name = "beautifulsoup4", marker = "extra == 'parsers'", specifier = "~=4.6.0" },
+    { name = "cryptography", marker = "extra == 'parsers'", specifier = ">=50,<52" },
     { name = "demjson3", marker = "extra == 'parsers'", specifier = ">=3.0.5,<4" },
     { name = "electricitymap-contrib-types", editable = "libs/types" },
     { name = "freezegun", marker = "extra == 'parsers'", specifier = ">=0.3.15,<0.4" },
