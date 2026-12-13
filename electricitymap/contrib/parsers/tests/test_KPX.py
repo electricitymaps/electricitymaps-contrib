@@ -47,7 +47,7 @@ def test_production_historical_asks_for_the_korean_day(
 ):
     # 23:00 UTC is already the next morning in Korea, and the site is queried
     # by Korean calendar day.
-    dt = datetime(2023, 8, 31, 23, 0, 0, tzinfo=timezone.utc)
+    dt = datetime(2023, 8, 31, 23, 0, 0, tzinfo=UTC)
     fetch_production(ZoneKey("KR"), session, dt)
     assert "view_sdate=2023-09-01" in requests_mock.last_request.text
     assert "view_edate=2023-09-01" in requests_mock.last_request.text
