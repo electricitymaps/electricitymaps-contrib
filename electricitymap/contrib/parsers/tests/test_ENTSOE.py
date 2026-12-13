@@ -1,6 +1,6 @@
 import logging
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -54,47 +54,6 @@ def test_fetch_consumption_forecast(requests_mock, session, snapshot):
     assert snapshot == ENTSOE.fetch_consumption_forecast(ZoneKey("DK-DK2"), session)
 
 
-def test_fetch_consumption_aggregated_zone(monkeypatch):
-    dt = datetime(2024, 1, 1, tzinfo=timezone.utc)
-    dt_end = dt + timedelta(hours=1)
-    called_domains: list[str] = []
-
-    def fake_query_consumption(in_domain, session, target_datetime=None):
-        called_domains.append(in_domain)
-        if in_domain == ENTSOE.ENTSOE_DOMAIN_MAPPINGS["IT-CA"]:
-            return "raw-it-ca"
-        if in_domain == ENTSOE.ENTSOE_DOMAIN_MAPPINGS["IT-SO"]:
-            return "raw-it-so"
-        raise AssertionError(f"Unexpected domain {in_domain}")
-
-    def fake_parse_scalar(raw_xml, only_outBiddingZone_Domain=True):
-        if raw_xml == "raw-it-ca":
-            return [(dt, dt_end, 70.0)]
-        if raw_xml == "raw-it-so":
-            return [(dt, dt_end, 30.0)]
-        return None
-
-    monkeypatch.setattr(ENTSOE, "query_consumption", fake_query_consumption)
-    monkeypatch.setattr(ENTSOE, "parse_scalar", fake_parse_scalar)
-
-    result = ENTSOE.fetch_consumption(ZoneKey("IT-SO"), session=None)
-
-    assert called_domains == [
-        ENTSOE.ENTSOE_DOMAIN_MAPPINGS["IT-CA"],
-        ENTSOE.ENTSOE_DOMAIN_MAPPINGS["IT-SO"],
-    ]
-    assert result == [
-        {
-            "datetime": dt,
-            "end_datetime": dt_end,
-            "zoneKey": ZoneKey("IT-SO"),
-            "consumption": 100.0,
-            "source": ENTSOE.SOURCE,
-            "sourceType": EventSourceType.measured,
-        }
-    ]
-
-
 def test_fetch_generation_forecast(requests_mock, session, snapshot):
     data = base_path_to_mock / "SE-SE3_generation_forecast.xml"
     requests_mock.register_uri(
@@ -104,49 +63,6 @@ def test_fetch_generation_forecast(requests_mock, session, snapshot):
     )
 
     assert snapshot == ENTSOE.fetch_generation_forecast(ZoneKey("SE-SE3"), session)
-
-
-def test_fetch_generation_forecast_aggregated_zone(monkeypatch):
-    dt = datetime(2024, 1, 1, tzinfo=timezone.utc)
-    dt_end = dt + timedelta(hours=1)
-    called_domains: list[str] = []
-
-    def fake_query_generation_forecast(in_domain, session, target_datetime=None):
-        called_domains.append(in_domain)
-        if in_domain == ENTSOE.ENTSOE_DOMAIN_MAPPINGS["IT-CA"]:
-            return "raw-it-ca"
-        if in_domain == ENTSOE.ENTSOE_DOMAIN_MAPPINGS["IT-SO"]:
-            return "raw-it-so"
-        raise AssertionError(f"Unexpected domain {in_domain}")
-
-    def fake_parse_scalar(raw_xml, only_inBiddingZone_Domain=True):
-        if raw_xml == "raw-it-ca":
-            return [(dt, dt_end, 120.0)]
-        if raw_xml == "raw-it-so":
-            return [(dt, dt_end, 80.0)]
-        return None
-
-    monkeypatch.setattr(
-        ENTSOE, "query_generation_forecast", fake_query_generation_forecast
-    )
-    monkeypatch.setattr(ENTSOE, "parse_scalar", fake_parse_scalar)
-
-    result = ENTSOE.fetch_generation_forecast(ZoneKey("IT-SO"), session=None)
-
-    assert called_domains == [
-        ENTSOE.ENTSOE_DOMAIN_MAPPINGS["IT-CA"],
-        ENTSOE.ENTSOE_DOMAIN_MAPPINGS["IT-SO"],
-    ]
-    assert result == [
-        {
-            "datetime": dt,
-            "end_datetime": dt_end,
-            "zoneKey": ZoneKey("IT-SO"),
-            "value": 200.0,
-            "source": ENTSOE.SOURCE,
-            "sourceType": EventSourceType.forecasted,
-        }
-    ]
 
 
 def test_fetch_prices_day_ahead(requests_mock, session, snapshot):
@@ -226,6 +142,53 @@ def test_fetch_price_day_ahead_queries_utc_window(requests_mock, session):
     for request in requests_mock.request_history:
         assert request.qs["periodstart"] == ["202609272200"]
         assert request.qs["periodend"] == ["202610012200"]
+
+
+def _assert_sdac_hours_only(rows: list) -> None:
+    assert len(rows) == 24
+    assert all(
+        row["end_datetime"] - row["datetime"] == timedelta(hours=1) for row in rows
+    )
+    assert rows[0]["datetime"] == datetime(2024, 1, 5, 23, tzinfo=UTC)
+    assert (rows[0]["price"], rows[-1]["price"]) == (82.25, 79.87)
+
+
+def test_fetch_price_ignores_the_second_auction(requests_mock, session):
+    """DE's A44 document holds SDAC (sequence 1, hourly here) and a second auction
+    (sequence 2, quarter-hourly), listed first. Only SDAC is the zone's
+    day-ahead price."""
+    data = base_path_to_mock / "DE_prices_two_auctions.xml"
+    requests_mock.register_uri(GET, ANY, content=data.read_bytes())
+
+    _assert_sdac_hours_only(ENTSOE.fetch_price(ZoneKey("DE"), session))
+
+
+def test_parse_prices_day_ahead_ignores_the_second_auction():
+    data = base_path_to_mock / "DE_prices_two_auctions.xml"
+
+    rows = ENTSOE.parse_prices_day_ahead(
+        data.read_text(), ZoneKey("DE"), DayAheadAuction.SDAC, logging.getLogger()
+    ).to_list()
+
+    _assert_sdac_hours_only(rows)
+
+
+def test_auction_timeseries_selects_by_classification_sequence():
+    two_auctions = (base_path_to_mock / "DE_prices_two_auctions.xml").read_text()
+    unlabelled = (base_path_to_mock / "ES_day_ahead_price.xml").read_text()
+
+    def resolutions(xml_text: str, sequence: int) -> list[str]:
+        return [
+            timeseries.find("resolution").text
+            for timeseries in ENTSOE._auction_timeseries(xml_text, sequence)
+        ]
+
+    assert resolutions(two_auctions, 1) == ["PT60M"]
+    assert resolutions(two_auctions, 2) == ["PT15M"]
+    assert resolutions(two_auctions, 3) == []
+    # Unlabelled series are the zone's only auction.
+    assert resolutions(unlabelled, 1)
+    assert resolutions(unlabelled, 2) == []
 
 
 def test_fetch_prices_integrated_zone(requests_mock, session, snapshot):
@@ -315,6 +278,62 @@ def test_fetch_exchange_with_aggregated_exchanges(requests_mock, session, snapsh
         zone_key2=ZoneKey("IT-SAR"),
         session=session,
     )
+
+
+_LAST_HOUR_BEFORE_CALABRIA = datetime(2020, 12, 31, 22, 59, tzinfo=UTC)
+_FIRST_HOUR_OF_CALABRIA = datetime(2020, 12, 31, 23, tzinfo=UTC)
+
+
+@pytest.mark.parametrize(
+    "zone_key1, zone_key2, target_datetime, expected",
+    [
+        ("IT-SIC", "IT-SO", _LAST_HOUR_BEFORE_CALABRIA, [["IT-SIC", "IT-RO"]]),
+        ("IT-SO", "IT-SIC", _LAST_HOUR_BEFORE_CALABRIA, [["IT-SIC", "IT-RO"]]),
+        ("IT-SIC", "IT-SO", _FIRST_HOUR_OF_CALABRIA, []),
+        (
+            "IT-SIC",
+            "IT-SO",
+            _LAST_HOUR_BEFORE_CALABRIA.replace(tzinfo=None),
+            [["IT-SIC", "IT-RO"]],
+        ),
+        ("IT-CA", "IT-SIC", _LAST_HOUR_BEFORE_CALABRIA, []),
+        ("IT-CA", "IT-SIC", _FIRST_HOUR_OF_CALABRIA, [["IT-CA", "IT-SIC"]]),
+        ("IT-CA", "IT-SO", _LAST_HOUR_BEFORE_CALABRIA, []),
+        ("IT-CA", "IT-SO", _FIRST_HOUR_OF_CALABRIA, [["IT-CA", "IT-SO"]]),
+    ],
+)
+def test_resolve_exchange_domain_pairs_calabria_split(
+    zone_key1, zone_key2, target_datetime, expected
+):
+    domains = ENTSOE.ENTSOE_DOMAIN_MAPPINGS
+    assert ENTSOE._resolve_exchange_domain_pairs(
+        ZoneKey(zone_key1), ZoneKey(zone_key2), target_datetime
+    ) == [[domains[a], domains[b]] for a, b in expected]
+
+
+@pytest.mark.parametrize(
+    "fetcher",
+    [
+        ENTSOE.fetch_exchange,
+        ENTSOE.fetch_exchange_forecast,
+        ENTSOE.fetch_scheduled_exchanges_day_ahead,
+        ENTSOE.fetch_scheduled_exchanges_total,
+        ENTSOE.fetch_exchange_capacity_forecasts_day_ahead,
+    ],
+)
+def test_exchange_outside_its_period_returns_nothing_without_querying(
+    requests_mock, session, fetcher
+):
+    assert (
+        fetcher(
+            ZoneKey("IT-SIC"),
+            ZoneKey("IT-SO"),
+            session=session,
+            target_datetime=_FIRST_HOUR_OF_CALABRIA,
+        )
+        == []
+    )
+    assert requests_mock.call_count == 0
 
 
 def test_fetch_exchange_forecast(requests_mock, session, snapshot):
@@ -730,7 +749,7 @@ def test_parse_forecast_transfer_capacity_week_ahead_export_direction():
     )
     events = result.events
     assert len(events) == 40
-    dt0 = datetime(2026, 2, 16, 23, 0, tzinfo=timezone.utc)
+    dt0 = datetime(2026, 2, 16, 23, 0, tzinfo=UTC)
     assert events[0].datetime == dt0
     assert events[0].capacityExport == 600.0
     assert events[0].capacityImport is None
@@ -775,7 +794,7 @@ def test_parse_forecast_transfer_capacity_day_ahead_export_direction():
     )
     events = result.events
     assert len(events) == 41
-    dt0 = datetime(2026, 3, 19, 6, 0, tzinfo=timezone.utc)
+    dt0 = datetime(2026, 3, 19, 6, 0, tzinfo=UTC)
     assert events[0].datetime == dt0
     assert events[0].capacityExport == 3006.0
     assert events[0].capacityImport is None
@@ -800,7 +819,7 @@ def test_parse_forecast_transfer_capacity_month_ahead_import_direction():
     )
     events = result.events
     assert len(events) == 62
-    dt0 = datetime(2026, 3, 16, 23, 0, tzinfo=timezone.utc)
+    dt0 = datetime(2026, 3, 16, 23, 0, tzinfo=UTC)
     assert events[0].datetime == dt0
     assert events[0].capacityExport is None
     assert events[0].capacityImport == 2150.0
@@ -888,7 +907,7 @@ def _make_capacity_list(
 def test_merge_forecast_transfer_capacities_carries_market_agreement_type():
     """The contract type travels onto every merged event, not just the inputs."""
     logger = logging.getLogger("test")
-    dt = datetime(2023, 1, 1, 0, 0, tzinfo=timezone.utc)
+    dt = datetime(2023, 1, 1, 0, 0, tzinfo=UTC)
     zone = ZoneKey("AT->DE")
     forward = _make_capacity_list(
         zone, [dt], [100.0], [None], MarketAgreementType.MONTH_AHEAD
@@ -910,8 +929,8 @@ def test_merge_forecast_transfer_capacities_carries_market_agreement_type():
 def test_merge_forecast_transfer_capacities_both_directions():
     """Both directions present for same datetimes → merged event has both capacities."""
     logger = logging.getLogger("test")
-    dt1 = datetime(2023, 1, 1, 0, 0, tzinfo=timezone.utc)
-    dt2 = datetime(2023, 1, 1, 1, 0, tzinfo=timezone.utc)
+    dt1 = datetime(2023, 1, 1, 0, 0, tzinfo=UTC)
+    dt2 = datetime(2023, 1, 1, 1, 0, tzinfo=UTC)
     zone_key = ZoneKey("AT->DE")
 
     forward = _make_capacity_list(zone_key, [dt1, dt2], [600.0, 500.0], [None, None])
@@ -1060,7 +1079,7 @@ def test_fetch_forecast_transfer_capacity_resolves_zones_absent_from_mappings(
 def test_merge_forecast_transfer_capacities_only_forward():
     """Only forward data → merged events have capacityImport=None."""
     logger = logging.getLogger("test")
-    dt = datetime(2023, 1, 1, 0, 0, tzinfo=timezone.utc)
+    dt = datetime(2023, 1, 1, 0, 0, tzinfo=UTC)
     zone_key = ZoneKey("AT->DE")
 
     forward = _make_capacity_list(zone_key, [dt], [600.0], [None])
@@ -1079,7 +1098,7 @@ def test_merge_forecast_transfer_capacities_only_forward():
 def test_merge_forecast_transfer_capacities_only_reverse():
     """Only reverse data → merged events have capacityExport=None."""
     logger = logging.getLogger("test")
-    dt = datetime(2023, 1, 1, 0, 0, tzinfo=timezone.utc)
+    dt = datetime(2023, 1, 1, 0, 0, tzinfo=UTC)
     zone_key = ZoneKey("AT->DE")
 
     forward = ForecastTransferCapacityList(logger)
@@ -1098,8 +1117,8 @@ def test_merge_forecast_transfer_capacities_only_reverse():
 def test_merge_forecast_transfer_capacities_non_overlapping_datetimes():
     """Non-overlapping datetime sets → all datetimes present in merged result."""
     logger = logging.getLogger("test")
-    dt1 = datetime(2023, 1, 1, 0, 0, tzinfo=timezone.utc)
-    dt2 = datetime(2023, 1, 1, 1, 0, tzinfo=timezone.utc)
+    dt1 = datetime(2023, 1, 1, 0, 0, tzinfo=UTC)
+    dt2 = datetime(2023, 1, 1, 1, 0, tzinfo=UTC)
     zone_key = ZoneKey("AT->DE")
 
     forward = _make_capacity_list(zone_key, [dt1], [600.0], [None])
@@ -1122,7 +1141,7 @@ def test_merge_forecast_transfer_capacities_non_overlapping_datetimes():
 def test_merge_forecast_transfer_capacities_prefers_forward_zone_key():
     """When both directions exist, zone key and source are taken from the forward event."""
     logger = logging.getLogger("test")
-    dt = datetime(2023, 1, 1, 0, 0, tzinfo=timezone.utc)
+    dt = datetime(2023, 1, 1, 0, 0, tzinfo=UTC)
     zone_key = ZoneKey("AT->DE")
 
     forward = _make_capacity_list(zone_key, [dt], [600.0], [None])

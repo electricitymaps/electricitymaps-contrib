@@ -86,6 +86,10 @@ capacity:
     - datetime: '2025-01-01'
       source: entsoe.eu
       value: 4.2
+  nuclear:
+    - datetime: '2017-01-01'
+      source: https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_s__custom_14748778/bookmark/table?lang=en&bookmarkId=35aad503-f9a2-40a7-b664-19992f0d63a2&c=1734530985533
+      value: 0.0
   oil:
     - datetime: '2017-01-01'
       source: entsoe.eu
