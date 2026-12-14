@@ -64,7 +64,7 @@ def make_request(session, payload, zone_key):
         raise ParserException(
             "CZ.py",
             f"Exception when fetching data for {zone_key}: error when calling {url} "
-            f"(HTTP {res.status_code}): {res.text[:200]}",
+            f"(HTTP {res.status_code}): {res.text[:500]}",
             zone_key,
         )
 
