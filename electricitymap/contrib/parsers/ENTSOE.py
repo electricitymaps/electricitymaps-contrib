@@ -142,6 +142,22 @@ ENTSOE_PARAMETER_BY_GROUP = {
 ENTSOE_STORAGE_PARAMETERS = list(
     chain.from_iterable(ENTSOE_PARAMETER_GROUPS["storage"].values())
 )
+
+# Production types that ENTSO-E leaves out instead of reporting a value close to
+# zero: solar at night, and DK2 hard coal while the plant is offline. A datapoint
+# missing one of them is kept instead of being discarded.
+# Solar is reported as 0, as the quality validation expects a solar value for DK.
+ENTSOE_OMITTED_ZERO_TYPES: dict[ZoneKey, frozenset[str]] = {
+    ZoneKey("DK-DK1"): frozenset({"B16"}),
+    ZoneKey("DK-DK2"): frozenset({"B16"}),
+}
+# Coal is left null rather than set to 0, B05 being DK2's only coal type.
+ENTSOE_OMITTED_NULL_TYPES: dict[ZoneKey, frozenset[str]] = {
+    ZoneKey("DK-DK2"): frozenset({"B05"}),
+}
+# Above this value, a missing type is considered not published yet rather than zero.
+OMITTED_ZERO_THRESHOLD_MW = 5
+
 # Define all ENTSOE zone_key <-> domain mapping
 # see https://transparency.entsoe.eu/content/static_content/Static%20content/web%20api/Guide.html
 ENTSOE_DOMAIN_MAPPINGS: dict[str, str] = {
@@ -693,11 +709,12 @@ def parse_production(
     grouped_data = _group_production_data_by_datetime(list_of_raw_data)
 
     expected_length = _get_expected_production_group_length(grouped_data)
+    values_by_type = _group_production_values_by_type(list_of_raw_data)
 
     # Loop over the grouped data and create production and storage mixes for each datetime.
     for datetimes, values in grouped_data.items():
         production, storage = _create_production_and_storage_mixes(
-            zoneKey, datetimes.start, values, expected_length, logger
+            zoneKey, datetimes.start, values, expected_length, values_by_type, logger
         )
         # If production and storage are None, the datapoint is considered invalid and is skipped
         # in order to not crash the parser.
@@ -750,15 +767,32 @@ def _create_production_and_storage_mixes(
     dt: datetime,
     values: list[dict[str, Any]],
     expected_length: int,
+    values_by_type: dict[str, dict[datetime, float]],
     logger: Logger,
 ) -> tuple[ProductionMix, StorageMix] | tuple[None, None]:
     """
     Creates a populated ProductionMix and StorageMix object from a list of production values and ensures that the expected length is met.
     If the expected length is not met, the datapoint is discarded. And the function returns (None, None).
+
+    Zones listed in ENTSOE_OMITTED_ZERO_TYPES or ENTSOE_OMITTED_NULL_TYPES are checked
+    per type instead: a datapoint is kept when every missing type is one ENTSO-E is
+    known to leave out for that zone, see `_get_omitted_zero_types`.
     """
     value_length = len(values)
+    omitted_zero_types: frozenset[str] = frozenset()
+    if zoneKey in ENTSOE_OMITTED_ZERO_TYPES or zoneKey in ENTSOE_OMITTED_NULL_TYPES:
+        present_types = {value["fuel_code"] for value in values}
+        accepted_zero_types = _get_omitted_zero_types(
+            zoneKey, dt, present_types, values_by_type
+        )
+        if accepted_zero_types is None:
+            logger.warning(
+                f"Missing production types {sorted(values_by_type.keys() - present_types)} for {dt} are not known to be omitted by ENTSO-E for {zoneKey}. Discarding datapoint..."
+            )
+            return None, None
+        omitted_zero_types = accepted_zero_types
     # Checks that the number of values have the expected length and skips the datapoint if not.
-    if value_length < expected_length:
+    elif value_length < expected_length:
         if zoneKey == "BE" and value_length == expected_length - 1:
             logger.warning(
                 f"BE only has {value_length} production values for {dt}, but should have {expected_length}. BE doesn't report 0 values for storage so we will continue."
@@ -779,8 +813,58 @@ def _create_production_and_storage_mixes(
             production.add_value(
                 fuel_em_type, quantity, correct_negative_with_zero=True
             )
+    for fuel_code in omitted_zero_types:
+        production.add_value(ENTSOE_PARAMETER_BY_GROUP[fuel_code], 0)
 
     return production, storage
+
+
+def _get_omitted_zero_types(
+    zoneKey: ZoneKey,
+    dt: datetime,
+    present_types: set[str],
+    values_by_type: dict[str, dict[datetime, float]],
+) -> frozenset[str] | None:
+    """
+    Returns the production types to report as 0 at `dt`, or None if the datapoint
+    misses a type that ENTSO-E is not known to leave out for the zone.
+
+    The expected types are all the types reported in the response. A missing type
+    in ENTSOE_OMITTED_NULL_TYPES is accepted and left null. A missing type in
+    ENTSOE_OMITTED_ZERO_TYPES is accepted only if it is close to zero around `dt`,
+    so a type published later than the others is not mistaken for a zero.
+    """
+    missing_types = values_by_type.keys() - present_types
+    zero_types = missing_types & ENTSOE_OMITTED_ZERO_TYPES.get(zoneKey, frozenset())
+    null_types = missing_types & ENTSOE_OMITTED_NULL_TYPES.get(zoneKey, frozenset())
+    if missing_types - zero_types - null_types:
+        return None
+    if not all(_is_omitted_zero(values_by_type[t], dt) for t in zero_types):
+        return None
+    return frozenset(zero_types)
+
+
+def _is_omitted_zero(series: dict[datetime, float], dt: datetime) -> bool:
+    """
+    Tells whether a value missing at `dt` is a zero left out by ENTSO-E, i.e. the
+    closest earlier reported value is below OMITTED_ZERO_THRESHOLD_MW. The closest
+    later value is used when there is no earlier one, at the start of a response.
+    """
+    earlier = [t for t in series if t < dt]
+    closest = max(earlier) if earlier else min(series)
+    return series[closest] < OMITTED_ZERO_THRESHOLD_MW
+
+
+def _group_production_values_by_type(
+    list_of_raw_data: list[dict[str, Any]],
+) -> dict[str, dict[datetime, float]]:
+    """Returns the reported quantities keyed by ENTSO-E production type, then datetime."""
+    values_by_type: dict[str, dict[datetime, float]] = {}
+    for event in list_of_raw_data:
+        values_by_type.setdefault(event["fuel_code"], {})[event["datetime"]] = event[
+            "quantity"
+        ]
+    return values_by_type
 
 
 def _get_expected_production_group_length(
