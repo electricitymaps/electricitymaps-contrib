@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from importlib import resources
 from json import loads
 
@@ -6,6 +6,7 @@ import pytest
 from requests_mock import GET
 
 from electricitymap.contrib.parsers import DK
+from electricitymap.contrib.types import ZoneKey
 
 
 @pytest.fixture(autouse=True)
@@ -30,6 +31,16 @@ def mock_response(requests_mock):
         ),
     )
 
+    requests_mock.register_uri(
+        GET,
+        DK.PRODUCTION_URL,
+        json=loads(
+            resources.files("electricitymap.contrib.parsers.tests.mocks.DK")
+            .joinpath("GenerationProdTypeExchange.json")
+            .read_text()
+        ),
+    )
+
 
 def test_fetch_exchange(session, snapshot):
     target_datetime = datetime(2025, 2, 21)
@@ -49,6 +60,14 @@ def test_fetch_forecast(session, snapshot):
         "DK-DK1",
         session=session,
         target_datetime=target_datetime,
+    )
+
+
+def test_fetch_production(session, snapshot):
+    assert snapshot == DK.fetch_production(
+        ZoneKey("DK-DK2"),
+        session=session,
+        target_datetime=datetime(2026, 12, 1, tzinfo=UTC),
     )
 
 
