@@ -1,0 +1,1793 @@
+# serializer version: 1
+# name: test_production_with_snapshot[DK-DK2]
+  list([
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 0, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 0, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 650.237,
+        'coal': 0.004686,
+        'gas': 22.7505,
+        'oil': 5.93278,
+        'solar': 0,
+        'wind': 111.111,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 0, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 0, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 651.437,
+        'coal': 0.004684,
+        'gas': 22.597,
+        'oil': 5.93541,
+        'solar': 0,
+        'wind': 94.5363,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 0, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 0, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 653.228,
+        'coal': 0.004685,
+        'gas': 22.7888,
+        'oil': 5.94535,
+        'solar': 0,
+        'wind': 81.4794,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 0, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 1, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 655.097,
+        'coal': 0.004682,
+        'gas': 25.5106,
+        'oil': 6.09204,
+        'solar': 0,
+        'wind': 74.1297,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 1, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 1, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 654.733,
+        'coal': 0.004684,
+        'gas': 23.9178,
+        'oil': 6.0655,
+        'solar': 0,
+        'wind': 69.3348,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 1, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 1, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 651.572,
+        'coal': 0.004685,
+        'gas': 22.6467,
+        'oil': 5.97595,
+        'solar': 0,
+        'wind': 60.7728,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 1, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 1, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 654.287,
+        'coal': 0.004682,
+        'gas': 23.7625,
+        'oil': 6.10978,
+        'solar': 0,
+        'wind': 50.9994,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 1, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 2, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 661.795,
+        'coal': 0.004686,
+        'gas': 26.5757,
+        'oil': 6.35551,
+        'solar': 0,
+        'wind': 42.0186,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 2, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 2, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 646.604,
+        'coal': 0.004682,
+        'gas': 26.2873,
+        'oil': 6.13683,
+        'solar': 0,
+        'wind': 33.8639,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 2, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 2, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 648.521,
+        'coal': 0.004689,
+        'gas': 26.3585,
+        'oil': 6.16208,
+        'solar': 0,
+        'wind': 29.9379,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 2, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 2, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 651.65,
+        'coal': 0.004682,
+        'gas': 26.3562,
+        'oil': 6.17767,
+        'solar': 0,
+        'wind': 27.4587,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 2, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 3, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 651.683,
+        'coal': 0.004688,
+        'gas': 26.438,
+        'oil': 6.16536,
+        'solar': 0,
+        'wind': 22.33168,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 3, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 3, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 648.535,
+        'coal': 0.004683,
+        'gas': 26.1666,
+        'oil': 6.13257,
+        'solar': 0,
+        'wind': 21.55262,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 3, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 3, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 637.98,
+        'coal': 0.004684,
+        'gas': 23.3771,
+        'oil': 5.95387,
+        'solar': 0,
+        'wind': 21.58236,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 3, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 3, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 644.25,
+        'coal': 0.004684,
+        'gas': 23.0123,
+        'oil': 6.04736,
+        'solar': 0,
+        'wind': 25.15853,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 3, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 4, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 624.208,
+        'coal': 0.004682,
+        'gas': 42.002,
+        'oil': 5.63596,
+        'solar': 0,
+        'wind': 28.72792,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 4, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 4, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 653.025,
+        'coal': 0.004683,
+        'gas': 50.8195,
+        'oil': 6.155,
+        'solar': 0,
+        'wind': 28.88943,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 4, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 4, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 663.631,
+        'coal': 0.004681,
+        'gas': 51.0483,
+        'oil': 10.5663,
+        'solar': 0,
+        'wind': 26.4852,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 4, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 4, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 666.94,
+        'coal': 0.004684,
+        'gas': 53.1053,
+        'oil': 13.6454,
+        'solar': 0,
+        'wind': 25.6288,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 4, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 5, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 669.934,
+        'coal': 0.004684,
+        'gas': 57.9514,
+        'oil': 14.1109,
+        'solar': 0,
+        'wind': 26.6835,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 5, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 5, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 669.184,
+        'coal': 0.004685,
+        'gas': 59.3243,
+        'oil': 11.4504,
+        'solar': 0,
+        'wind': 30.6582,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 5, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 5, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 677.561,
+        'coal': 0.004682,
+        'gas': 60.2145,
+        'oil': 15.4822,
+        'solar': 0,
+        'wind': 33.914,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 5, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 5, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 670.798,
+        'coal': 0.004681,
+        'gas': 62.7884,
+        'oil': 7.02278,
+        'solar': 0.793127,
+        'wind': 41.3354,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 5, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 6, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 676.635,
+        'coal': 0.004683,
+        'gas': 61.1512,
+        'oil': 5.04169,
+        'solar': 10.7385,
+        'wind': 50.1553,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 6, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 6, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 668.038,
+        'coal': 0.003841,
+        'gas': 59.8838,
+        'oil': 4.99323,
+        'solar': 31.5052,
+        'wind': 53.4275,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 6, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 6, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 666.575,
+        'coal': 0.001767,
+        'gas': 60.1357,
+        'oil': 4.95565,
+        'solar': 65.5102,
+        'wind': 48.1128,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 6, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 6, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 666.798,
+        'gas': 60.5734,
+        'oil': 4.98592,
+        'solar': 113.226,
+        'wind': 54.0768,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 6, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 7, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 673.008,
+        'gas': 60.6933,
+        'oil': 5.19093,
+        'solar': 161.946,
+        'wind': 73.8445,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 7, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 7, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 649.152,
+        'gas': 58.1067,
+        'oil': 5.65868,
+        'solar': 212.552,
+        'wind': 88.803,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 7, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 7, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 698.878,
+        'gas': 60.7711,
+        'oil': 6.61901,
+        'solar': 264.403,
+        'wind': 91.7025,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 7, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 7, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 706.661,
+        'gas': 61.5313,
+        'oil': 6.78888,
+        'solar': 319.754,
+        'wind': 71.6032,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 7, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 8, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 706.155,
+        'gas': 61.6252,
+        'oil': 6.82835,
+        'solar': 365.754,
+        'wind': 57.6523,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 8, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 8, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 706.863,
+        'gas': 37.6576,
+        'oil': 6.79459,
+        'solar': 400.922,
+        'wind': 47.1532,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 8, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 8, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 717.69,
+        'gas': 26.4779,
+        'oil': 7.10848,
+        'solar': 419.308,
+        'wind': 45.9129,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 8, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 8, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 724.164,
+        'gas': 26.8191,
+        'oil': 7.35224,
+        'solar': 453.011,
+        'wind': 47.5547,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 8, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 9, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 730.041,
+        'gas': 27.0524,
+        'oil': 7.44462,
+        'solar': 475.964,
+        'wind': 47.3841,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 9, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 9, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 690.853,
+        'gas': 24.1676,
+        'oil': 7.63019,
+        'solar': 518.254,
+        'wind': 47.9269,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 9, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 9, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 686.101,
+        'gas': 23.9646,
+        'oil': 7.68353,
+        'solar': 547.606,
+        'wind': 46.3173,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 9, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 9, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 731.878,
+        'gas': 27.6602,
+        'oil': 7.52317,
+        'solar': 550.032,
+        'wind': 46.0868,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 9, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 10, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 740.914,
+        'gas': 28.8692,
+        'oil': 7.35742,
+        'solar': 521.292,
+        'wind': 46.1905,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 10, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 10, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 729.645,
+        'gas': 28.4591,
+        'oil': 7.27487,
+        'solar': 527.892,
+        'wind': 53.3728,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 10, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 10, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 721.246,
+        'gas': 28.5717,
+        'oil': 7.25148,
+        'solar': 528.461,
+        'wind': 55.5459,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 10, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 10, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 712.512,
+        'gas': 28.5277,
+        'oil': 7.27062,
+        'solar': 536.337,
+        'wind': 55.2979,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 10, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 11, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 724.923,
+        'gas': 28.6979,
+        'oil': 7.43037,
+        'solar': 539.655,
+        'wind': 57.5002,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 11, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 11, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 739.608,
+        'gas': 29.406,
+        'oil': 7.60658,
+        'solar': 561.98,
+        'wind': 58.7946,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 11, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 11, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 749.968,
+        'gas': 29.7613,
+        'oil': 7.86312,
+        'solar': 591.449,
+        'wind': 62.9002,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 11, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 11, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 754.335,
+        'gas': 29.6385,
+        'oil': 8.44387,
+        'solar': 583.029,
+        'wind': 68.2199,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 11, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 12, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 696.622,
+        'gas': 27.541,
+        'oil': 8.28527,
+        'solar': 549.193,
+        'wind': 76.3009,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 12, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 12, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 689.727,
+        'gas': 26.0203,
+        'oil': 8.2481,
+        'solar': 551.843,
+        'wind': 81.6381,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 12, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 12, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 684.918,
+        'gas': 25.6823,
+        'oil': 8.20563,
+        'solar': 549.57,
+        'wind': 95.8406,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 12, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 12, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 605.49,
+        'gas': 22.6991,
+        'oil': 7.02616,
+        'solar': 547.599,
+        'wind': 106.2136,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 12, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 13, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 614.357,
+        'gas': 24.0226,
+        'oil': 7.02874,
+        'solar': 546.916,
+        'wind': 101.4165,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 13, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 13, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 662.118,
+        'gas': 25.7153,
+        'oil': 7.19451,
+        'solar': 549.702,
+        'wind': 110.9205,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 13, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 13, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 697.22,
+        'gas': 28.5532,
+        'oil': 7.57238,
+        'solar': 553.617,
+        'wind': 134.3013,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 13, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 13, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 715.643,
+        'gas': 31.9526,
+        'oil': 7.65518,
+        'solar': 542.148,
+        'wind': 140.2796,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 13, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 14, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 717.584,
+        'gas': 35.2111,
+        'oil': 7.52131,
+        'solar': 534.631,
+        'wind': 139.4137,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 14, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 14, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 728.928,
+        'gas': 35.9933,
+        'oil': 7.34991,
+        'solar': 492.357,
+        'wind': 155.8017,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 14, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 14, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 735.466,
+        'gas': 31.9089,
+        'oil': 7.11556,
+        'solar': 434.166,
+        'wind': 173.6013,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 14, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 14, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 731.319,
+        'gas': 30.0376,
+        'oil': 6.95157,
+        'solar': 393.319,
+        'wind': 175.0124,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 14, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 15, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 723.968,
+        'gas': 29.7864,
+        'oil': 6.79436,
+        'solar': 350.728,
+        'wind': 148.5285,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 15, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 15, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 711.63,
+        'gas': 34.0132,
+        'oil': 6.57722,
+        'solar': 293.027,
+        'wind': 125.2351,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 15, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 15, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 709.698,
+        'gas': 39.1025,
+        'oil': 6.48247,
+        'solar': 239.206,
+        'wind': 112.15234,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 15, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 15, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 714.413,
+        'coal': 0.001091,
+        'gas': 42.0553,
+        'oil': 6.55204,
+        'solar': 193.887,
+        'wind': 132.49832,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 15, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 16, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 724.525,
+        'coal': 0.00178,
+        'gas': 52.2855,
+        'oil': 6.7921,
+        'solar': 149.187,
+        'wind': 166.07885,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 16, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 16, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 726.383,
+        'coal': 0.003352,
+        'gas': 45.6626,
+        'oil': 6.69581,
+        'solar': 103.49,
+        'wind': 153.57867,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 16, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 16, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 751.734,
+        'coal': 0.004633,
+        'gas': 35.7683,
+        'oil': 6.81997,
+        'solar': 65.6051,
+        'wind': 131.6853,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 16, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 16, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 745.583,
+        'coal': 0.004686,
+        'gas': 35.4848,
+        'oil': 6.73222,
+        'solar': 37.4125,
+        'wind': 117.7115,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 16, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 17, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 752.645,
+        'coal': 0.004685,
+        'gas': 35.5008,
+        'oil': 6.86265,
+        'solar': 15.725,
+        'wind': 126.7993,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 17, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 17, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 737.394,
+        'coal': 0.004682,
+        'gas': 28.3932,
+        'oil': 6.37386,
+        'solar': 3.68167,
+        'wind': 129.956,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 17, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 17, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 731.605,
+        'coal': 0.004686,
+        'gas': 26.1666,
+        'oil': 6.34436,
+        'solar': 0,
+        'wind': 129.7274,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 17, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 17, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 727.028,
+        'coal': 0.004679,
+        'gas': 25.7736,
+        'oil': 6.396,
+        'solar': 0,
+        'wind': 148.8254,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 17, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 18, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 739.16,
+        'coal': 0.004686,
+        'gas': 27.2439,
+        'oil': 6.66204,
+        'solar': 0,
+        'wind': 146.2574,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 18, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 18, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 752.093,
+        'coal': 0.004687,
+        'gas': 30.5463,
+        'oil': 6.84104,
+        'solar': 0,
+        'wind': 138.3028,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 18, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 18, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 750.087,
+        'coal': 0.004682,
+        'gas': 30.581,
+        'oil': 6.89023,
+        'solar': 0,
+        'wind': 124.5744,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 18, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 18, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 751.482,
+        'coal': 0.004684,
+        'gas': 28.3076,
+        'oil': 6.7392,
+        'solar': 0,
+        'wind': 135.0836,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 18, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 19, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 736.986,
+        'coal': 0.00468,
+        'gas': 29.8767,
+        'oil': 6.51423,
+        'solar': 0,
+        'wind': 150.75,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 19, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 19, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 749.065,
+        'coal': 0.004686,
+        'gas': 31.4579,
+        'oil': 6.8543,
+        'solar': 0,
+        'wind': 199.2686,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 19, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 19, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 767.308,
+        'coal': 0.004682,
+        'gas': 37.5469,
+        'oil': 7.31539,
+        'solar': 0,
+        'wind': 333.2628,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 19, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 19, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 775.982,
+        'coal': 0.004686,
+        'gas': 35.9974,
+        'oil': 7.43819,
+        'solar': 0,
+        'wind': 410.499,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 19, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 20, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 702.49,
+        'coal': 0.004683,
+        'gas': 26.3783,
+        'oil': 7.24486,
+        'solar': 0,
+        'wind': 372.364,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 20, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 20, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 666.973,
+        'coal': 0.004682,
+        'gas': 23.0055,
+        'oil': 7.66068,
+        'solar': 0,
+        'wind': 315.49,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 20, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 20, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 742.252,
+        'coal': 0.004682,
+        'gas': 26.7218,
+        'oil': 16.2758,
+        'solar': 0,
+        'wind': 175.1076,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 20, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 20, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 776.269,
+        'coal': 0.004682,
+        'gas': 28.8266,
+        'oil': 13.6834,
+        'solar': 0,
+        'wind': 170.8601,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 20, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 21, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 758.1,
+        'coal': 0.004686,
+        'gas': 34.7875,
+        'oil': 7.27539,
+        'solar': 0,
+        'wind': 226.385,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 21, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 21, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 724.833,
+        'coal': 0.004682,
+        'gas': 47.8627,
+        'oil': 7.10332,
+        'solar': 0,
+        'wind': 381.6985,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 21, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 21, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 704.473,
+        'coal': 0.004682,
+        'gas': 32.9175,
+        'oil': 6.56961,
+        'solar': 0,
+        'wind': 653.79,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 21, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 21, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 678.068,
+        'coal': 0.004688,
+        'gas': 24.4858,
+        'oil': 6.58278,
+        'solar': 0,
+        'wind': 780.625,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 21, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 22, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 633.562,
+        'coal': 0.004682,
+        'gas': 21.7713,
+        'oil': 6.46788,
+        'solar': 0,
+        'wind': 689.692,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 22, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 22, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 623.137,
+        'coal': 0.004685,
+        'gas': 21.6397,
+        'oil': 6.52266,
+        'solar': 0,
+        'wind': 701.285,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 22, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 22, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 606.437,
+        'coal': 0.004683,
+        'gas': 21.026,
+        'oil': 6.4793,
+        'solar': 0,
+        'wind': 676.629,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 22, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 22, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 588.264,
+        'coal': 0.004681,
+        'gas': 19.7242,
+        'oil': 6.23917,
+        'solar': 0,
+        'wind': 699.204,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 22, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 23, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 571.85,
+        'coal': 0.004682,
+        'gas': 19.1674,
+        'oil': 6.22511,
+        'solar': 0,
+        'wind': 708.807,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 23, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 23, 15, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 608.176,
+        'coal': 0.004682,
+        'gas': 19.831,
+        'oil': 6.21765,
+        'solar': 0,
+        'wind': 678.023,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 23, 15, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 23, 30, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 625.851,
+        'coal': 0.004682,
+        'gas': 22.417,
+        'oil': 6.62204,
+        'solar': 0,
+        'wind': 780.89,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 23, 30, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 10, 23, 45, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 618.055,
+        'coal': 0.004684,
+        'gas': 22.113,
+        'oil': 6.49755,
+        'solar': 0,
+        'wind': 736.466,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 3, 10, 23, 45, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 3, 11, 0, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 613.057,
+        'coal': 0.004682,
+        'gas': 21.9348,
+        'oil': 6.4266,
+        'solar': 0,
+        'wind': 750.263,
+      }),
+      'source': 'entsoe.eu',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+  ])
+# ---
