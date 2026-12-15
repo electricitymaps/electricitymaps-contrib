@@ -68,7 +68,7 @@ def fetch_data(
     allow_empty: bool = False,
 ) -> tuple[dict[str, list[float | None]], datetime]:
     """Returns the 96 quarter-hourly values of each series for the target day.
-    Slot i is the reading at (i + 1) * 15 minutes after midnight; -1 means no data yet.
+    Slot i is the reading at (i + 1) * 15 minutes after midnight; -1 means no data.
     """
     session = session or Session()
     target_datetime = (target_datetime or datetime.now()).astimezone(tz_bo)
@@ -138,15 +138,21 @@ def parser_production_breakdown(
     result = ProductionBreakdownList(logger)
     assert date.tzinfo == tz_bo
     slots = list(zip(*(raw_data[code] for code in SERIES[1:]), strict=True))
+    # Readings are published about 20 minutes late, so a day is final one hour after
+    # it ends. Until then an hour needs all 4 readings, so the hour in progress is
+    # skipped. On a final day a -1 is permanent, so average the valid readings.
+    final = date.date() < (datetime.now(tz_bo) - timedelta(hours=1)).date()
     for hour in range(24):
         # Hour h (h:00 to h+1:00) is the mean of the readings in slots 4h..4h+3.
-        # Skip the hour until all 4 readings are published, so the hour in progress
-        # is not reported.
-        hour_slots = slots[4 * hour : 4 * hour + 4]
-        if any(v is None or v < 0 for slot in hour_slots for v in slot):
+        valid = [
+            slot
+            for slot in slots[4 * hour : 4 * hour + 4]
+            if all(v is not None and v >= 0 for v in slot)
+        ]
+        if len(valid) < (2 if final else 4):
             continue
         total, thermo, hydro, solar, wind, bagasse = (
-            round(sum(values) / 4, 3) for values in zip(*hour_slots, strict=True)
+            round(sum(values) / len(valid), 3) for values in zip(*valid, strict=True)
         )
 
         unknown_value = round(total - thermo - hydro - solar - wind - bagasse, 3)

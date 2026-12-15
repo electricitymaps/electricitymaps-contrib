@@ -200,7 +200,7 @@
     dict({
       'correctedModes': list([
       ]),
-      'datetime': datetime.datetime(2026, 12, 15, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
+      'datetime': FakeDatetime(2026, 12, 15, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
       'end_datetime': None,
       'production': dict({
         'biomass': 2.845,
@@ -220,7 +220,7 @@
     dict({
       'correctedModes': list([
       ]),
-      'datetime': datetime.datetime(2026, 12, 15, 1, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
+      'datetime': FakeDatetime(2026, 12, 15, 1, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
       'end_datetime': None,
       'production': dict({
         'biomass': 3.02,
@@ -240,7 +240,7 @@
     dict({
       'correctedModes': list([
       ]),
-      'datetime': datetime.datetime(2026, 12, 15, 2, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
+      'datetime': FakeDatetime(2026, 12, 15, 2, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
       'end_datetime': None,
       'production': dict({
         'biomass': 2.298,
@@ -260,7 +260,7 @@
     dict({
       'correctedModes': list([
       ]),
-      'datetime': datetime.datetime(2026, 12, 15, 3, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
+      'datetime': FakeDatetime(2026, 12, 15, 3, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
       'end_datetime': None,
       'production': dict({
         'biomass': 2.893,
@@ -280,7 +280,7 @@
     dict({
       'correctedModes': list([
       ]),
-      'datetime': datetime.datetime(2026, 12, 15, 4, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
+      'datetime': FakeDatetime(2026, 12, 15, 4, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
       'end_datetime': None,
       'production': dict({
         'biomass': 2.707,
@@ -300,7 +300,7 @@
     dict({
       'correctedModes': list([
       ]),
-      'datetime': datetime.datetime(2026, 12, 15, 5, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
+      'datetime': FakeDatetime(2026, 12, 15, 5, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
       'end_datetime': None,
       'production': dict({
         'biomass': 2.27,
@@ -320,7 +320,7 @@
     dict({
       'correctedModes': list([
       ]),
-      'datetime': datetime.datetime(2026, 12, 15, 6, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
+      'datetime': FakeDatetime(2026, 12, 15, 6, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
       'end_datetime': None,
       'production': dict({
         'biomass': 2.51,
@@ -340,7 +340,7 @@
     dict({
       'correctedModes': list([
       ]),
-      'datetime': datetime.datetime(2026, 12, 15, 7, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
+      'datetime': FakeDatetime(2026, 12, 15, 7, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
       'end_datetime': None,
       'production': dict({
         'biomass': 2.472,
@@ -360,7 +360,7 @@
     dict({
       'correctedModes': list([
       ]),
-      'datetime': datetime.datetime(2026, 12, 15, 8, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
+      'datetime': FakeDatetime(2026, 12, 15, 8, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
       'end_datetime': None,
       'production': dict({
         'biomass': 2.67,
@@ -380,7 +380,7 @@
     dict({
       'correctedModes': list([
       ]),
-      'datetime': datetime.datetime(2026, 12, 15, 9, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
+      'datetime': FakeDatetime(2026, 12, 15, 9, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
       'end_datetime': None,
       'production': dict({
         'biomass': 2.575,
@@ -400,7 +400,7 @@
     dict({
       'correctedModes': list([
       ]),
-      'datetime': datetime.datetime(2026, 12, 15, 10, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
+      'datetime': FakeDatetime(2026, 12, 15, 10, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
       'end_datetime': None,
       'production': dict({
         'biomass': 2.867,

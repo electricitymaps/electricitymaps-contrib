@@ -43,6 +43,7 @@ def test_fetch_generation_forecast(session, snapshot, target_datetime):
     )
 
 
+@freeze_time("2026-12-15 16:00:00")  # 12:00 in La Paz, the day is in progress
 def test_fetch_production(session, snapshot, target_datetime):
     assert snapshot == fetch_production(
         ZoneKey("BO"),
@@ -80,3 +81,24 @@ def test_fetch_production_live_after_midnight(session, requests_mock):
     assert {event["datetime"].date().isoformat() for event in production} == {
         "2026-12-15"
     }
+
+
+@pytest.mark.parametrize(
+    "now, expected_hours",
+    [
+        ("2026-12-16 05:00:00", 24),  # 01:00 the next day in La Paz, the day is final
+        ("2026-12-16 03:50:00", 23),  # 23:50 in La Paz, hour 23 is in progress
+    ],
+)
+def test_fetch_production_permanent_missing_slot(
+    session, requests_mock, target_datetime, now, expected_hours
+):
+    payload = [{"codigo": code, "valores": [1] * 95 + [-1]} for code in SERIES]
+    requests_mock.register_uri(
+        GET, DATA_URL.format(target_datetime.strftime("%Y-%m-%d")), json=payload
+    )
+    with freeze_time(now):
+        production = fetch_production(
+            ZoneKey("BO"), session=session, target_datetime=target_datetime
+        )
+    assert len(production) == expected_hours
