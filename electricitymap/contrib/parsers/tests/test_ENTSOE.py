@@ -100,6 +100,7 @@ def test_fetch_price_day_ahead_es(requests_mock, session, snapshot):
     [
         ("CH", DayAheadAuction.EPEX_CH_DA),
         ("IE", DayAheadAuction.SEMOPX_DA),
+        ("IE-SEM", DayAheadAuction.SEMOPX_DA),
         ("GB-NIR", DayAheadAuction.SEMOPX_DA),
         ("RS", DayAheadAuction.SEEPEX_DA),
         ("AL", DayAheadAuction.ALPEX_DA),
