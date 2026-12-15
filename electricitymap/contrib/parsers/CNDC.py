@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 
-import json
-import re
 from datetime import datetime
 from logging import Logger, getLogger
 from zoneinfo import ZoneInfo
@@ -27,17 +25,11 @@ gas_oil_ratio = ZONES_CONFIG["BO"]["capacity"]["gas"][-1]["value"] / (
     ZONES_CONFIG["BO"]["capacity"]["gas"][-1]["value"]
     + ZONES_CONFIG["BO"]["capacity"]["oil"][-1]["value"]
 )
-INDEX_URL = "https://www.cndc.bo/gene/index.php"
-DATA_URL = "https://www.cndc.bo/gene/dat/gene.php?fechag={0}"
+DATA_URL = "https://www.cndc.bo/wp-json/cndc/v1/rt/generacion?fecha={0}"
 SOURCE = "cndc.bo"
-# User-Agent to avoid being blocked as a bot
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
 REQUEST_TIMEOUT = 30  # seconds
-
-
-def extract_xsrf_token(html):
-    """Extracts XSRF token from the source code of the generation graph page."""
-    return re.search(r'var ttoken = "([a-f0-9]+)";', html).group(1)
+SERIES = ("PREV", "TOT", "TERMO", "HIDRO", "SOLAR", "EOL", "BAGAZO")
+SLOTS_PER_DAY = 96
 
 
 def get_datetime(query_date: datetime, hour: int) -> datetime:
@@ -72,54 +64,18 @@ def _check_response(response, context: str = ""):
 
 def fetch_data(
     session: Session | None = None, target_datetime: datetime | None = None
-) -> tuple[list[dict], datetime]:
+) -> tuple[dict[str, list[float | None]], datetime]:
+    """Returns the 96 quarter-hourly values of each series for the target day.
+    Slot i is the reading at (i + 1) * 15 minutes after midnight; -1 means no data yet.
+    """
     session = session or Session()
     target_datetime = (target_datetime or datetime.now()).astimezone(tz_bo)
     formatted_dt = target_datetime.strftime("%Y-%m-%d")
 
-    # Headers to mimic a browser and avoid being blocked
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.5",
-        "Connection": "keep-alive",
-    }
-
     try:
-        # Get XSRF token from index page
-        index_response = session.get(
-            INDEX_URL, headers=headers, timeout=REQUEST_TIMEOUT
-        )
-        _check_response(index_response)
-
-        try:
-            xsrf_token = extract_xsrf_token(index_response.text)
-        except (AttributeError, IndexError) as e:
-            raise ParserException(
-                "CNDC.py",
-                "Failed to extract XSRF token. Website structure may have changed.",
-                "BO",
-            ) from e
-
-        # Fetch data with XSRF token
-        headers["x-csrf-token"] = xsrf_token
-        data_response = session.get(
-            DATA_URL.format(formatted_dt), headers=headers, timeout=REQUEST_TIMEOUT
-        )
-        _check_response(data_response, " when fetching data")
-
-        # Parse JSON response
-        try:
-            hour_rows = json.loads(data_response.text.replace("ï»¿", ""))["data"]
-        except (json.JSONDecodeError, KeyError) as e:
-            raise ParserException(
-                "CNDC.py",
-                f"Failed to parse JSON response. API format may have changed: {e}",
-                "BO",
-            ) from e
-
-        return hour_rows, target_datetime
-
+        response = session.get(DATA_URL.format(formatted_dt), timeout=REQUEST_TIMEOUT)
+        _check_response(response, " when fetching data")
+        series = {item["codigo"]: item["valores"] for item in response.json()}
     except ParserException:
         raise
     except Exception as e:
@@ -129,21 +85,38 @@ def fetch_data(
             "BO",
         ) from e
 
+    # The API returns 200 with [] for days without data.
+    if not series:
+        raise ParserException("CNDC.py", f"No data for {formatted_dt}", "BO")
+    for code in SERIES:
+        values = series.get(code)
+        if not isinstance(values, list) or len(values) != SLOTS_PER_DAY:
+            raise ParserException(
+                "CNDC.py",
+                f"Series {code} for {formatted_dt} is missing or doesn't have {SLOTS_PER_DAY} values",
+                "BO",
+            )
+
+    return series, target_datetime
+
 
 def parse_generation_forecast(
-    zone_key: ZoneKey, date: datetime, raw_data: list[dict], logger: Logger
+    zone_key: ZoneKey,
+    date: datetime,
+    raw_data: dict[str, list[float | None]],
+    logger: Logger,
 ) -> TotalProductionList:
     result = TotalProductionList(logger)
     assert date.tzinfo == tz_bo
-    for hour_row in raw_data:
-        [hour, forecast, total, thermo, hydro, wind, solar, bagasse] = hour_row
-
-        # "hour" is one-indexed
-        timestamp = get_datetime(query_date=date, hour=hour - 1)
+    for hour in range(24):
+        # PREV is hourly, repeated over the quarter-hour slots of each hour.
+        forecast = raw_data["PREV"][4 * hour]
+        if forecast is None or forecast < 0:
+            continue
 
         result.append(
             zoneKey=zone_key,
-            datetime=timestamp,
+            datetime=get_datetime(query_date=date, hour=hour),
             value=forecast,
             source=SOURCE,
             sourceType=EventSourceType.forecasted,
@@ -153,26 +126,35 @@ def parse_generation_forecast(
 
 
 def parser_production_breakdown(
-    zone_key: ZoneKey, date: datetime, raw_data: list[dict], logger: Logger
+    zone_key: ZoneKey,
+    date: datetime,
+    raw_data: dict[str, list[float | None]],
+    logger: Logger,
 ) -> ProductionBreakdownList:
     result = ProductionBreakdownList(logger)
     assert date.tzinfo == tz_bo
-    for hour_row in raw_data:
-        [hour, forecast, total, thermo, hydro, wind, solar, bagasse] = hour_row
-
-        # "hour" is one-indexed
-        timestamp = get_datetime(query_date=date, hour=hour - 1)
-        modes_extracted = [hydro, solar, wind, bagasse]
-
-        if total is None or None in modes_extracted:
+    codes = ("TOT", "TERMO", "HIDRO", "SOLAR", "EOL", "BAGAZO")
+    slots = list(zip(*(raw_data[code] for code in codes), strict=True))
+    for hour in range(24):
+        # Hour h (h:00 to h+1:00) is the mean of the readings in slots 4h..4h+3,
+        # skipping slots that have no data yet.
+        valid = [
+            slot
+            for slot in slots[4 * hour : 4 * hour + 4]
+            if all(v is not None and v >= 0 for v in slot)
+        ]
+        if not valid:
             continue
+        total, thermo, hydro, solar, wind, bagasse = (
+            round(sum(values) / len(valid), 3) for values in zip(*valid, strict=True)
+        )
 
         unknown_value = round(total - thermo - hydro - solar - wind - bagasse, 3)
         unknown_value = None if abs(unknown_value) < 0.05 else unknown_value
 
         result.append(
             zoneKey=zone_key,
-            datetime=timestamp,
+            datetime=get_datetime(query_date=date, hour=hour),
             production=ProductionMix(
                 hydro=hydro,
                 solar=solar,
