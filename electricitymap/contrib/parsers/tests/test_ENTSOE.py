@@ -100,6 +100,7 @@ def test_fetch_price_day_ahead_es(requests_mock, session, snapshot):
     [
         ("CH", DayAheadAuction.EPEX_CH_DA),
         ("IE", DayAheadAuction.SEMOPX_DA),
+        ("IE-SEM", DayAheadAuction.SEMOPX_DA),
         ("GB-NIR", DayAheadAuction.SEMOPX_DA),
         ("RS", DayAheadAuction.SEEPEX_DA),
         ("AL", DayAheadAuction.ALPEX_DA),
@@ -214,7 +215,7 @@ def test_fetch_with_negative_values(requests_mock, session, snapshot):
     )
 
 
-@pytest.mark.parametrize("zone", ["FI", "LU", "NO-NO5", "SE-SE4"])
+@pytest.mark.parametrize("zone", ["DK-DK2", "FI", "LU", "NO-NO5", "SE-SE4"])
 def test_production_with_snapshot(requests_mock, session, snapshot, zone):
     raw_data = base_path_to_mock / f"{zone}_production.xml"
     requests_mock.register_uri(
@@ -225,6 +226,39 @@ def test_production_with_snapshot(requests_mock, session, snapshot, zone):
     assert snapshot(
         extension_class=SingleFileAmberSnapshotExtension
     ) == ENTSOE.fetch_production(ZoneKey(zone), session)
+
+
+def test_production_keeps_types_omitted_by_entsoe(requests_mock, session):
+    """On 2026-03-10 ENTSO-E leaves DK2 solar out at night and hard coal out at midday."""
+    raw_data = base_path_to_mock / "DK-DK2_production.xml"
+    requests_mock.register_uri(GET, ANY, content=raw_data.read_bytes())
+
+    production_by_datetime = {
+        event["datetime"]: event["production"]
+        for event in fetch_production(ZoneKey("DK-DK2"), session)
+    }
+
+    night = production_by_datetime[datetime(2026, 3, 10, 2, tzinfo=UTC)]
+    assert night["solar"] == 0
+    assert night["coal"] is not None
+    midday = production_by_datetime[datetime(2026, 3, 10, 12, tzinfo=UTC)]
+    assert midday.get("coal") is None
+    assert midday["solar"] > 0
+
+
+def test_production_discards_outage_with_omitted_types(requests_mock, session):
+    """On 2026-03-14 at 03:15 and 03:30 DK1 misses wind among other types: a real gap."""
+    raw_data = base_path_to_mock / "DK-DK1_production_outage.xml"
+    requests_mock.register_uri(GET, ANY, content=raw_data.read_bytes())
+
+    datetimes = {
+        event["datetime"] for event in fetch_production(ZoneKey("DK-DK1"), session)
+    }
+
+    assert datetime(2026, 3, 14, 3, 15, tzinfo=UTC) not in datetimes
+    assert datetime(2026, 3, 14, 3, 30, tzinfo=UTC) not in datetimes
+    assert datetime(2026, 3, 14, 3, 0, tzinfo=UTC) in datetimes
+    assert datetime(2026, 3, 14, 3, 45, tzinfo=UTC) in datetimes
 
 
 def test_fetch_exchange(requests_mock, session, snapshot):
