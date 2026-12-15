@@ -3,6 +3,7 @@ from datetime import datetime
 from importlib import resources
 
 import pytest
+from freezegun import freeze_time
 from requests_mock import GET
 
 from electricitymap.contrib.parsers.CNDC import (
@@ -69,3 +70,13 @@ def test_fetch_production_raises_on_bad_payload(
         fetch_production(
             ZoneKey("BO"), session=session, target_datetime=target_datetime
         )
+
+
+@freeze_time("2026-12-16 04:10:00")  # 00:10 in La Paz, today has no data yet
+def test_fetch_production_live_after_midnight(session, requests_mock):
+    requests_mock.register_uri(GET, DATA_URL.format("2026-12-16"), json=[])
+    production = fetch_production(ZoneKey("BO"), session=session)
+    assert len(production) == 11
+    assert {event["datetime"].date().isoformat() for event in production} == {
+        "2026-12-15"
+    }

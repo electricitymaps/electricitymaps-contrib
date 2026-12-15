@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from logging import Logger, getLogger
 from zoneinfo import ZoneInfo
 
@@ -63,7 +63,9 @@ def _check_response(response, context: str = ""):
 
 
 def fetch_data(
-    session: Session | None = None, target_datetime: datetime | None = None
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    allow_empty: bool = False,
 ) -> tuple[dict[str, list[float | None]], datetime]:
     """Returns the 96 quarter-hourly values of each series for the target day.
     Slot i is the reading at (i + 1) * 15 minutes after midnight; -1 means no data yet.
@@ -87,6 +89,8 @@ def fetch_data(
 
     # The API returns 200 with [] for days without data.
     if not series:
+        if allow_empty:
+            return series, target_datetime
         raise ParserException("CNDC.py", f"No data for {formatted_dt}", "BO")
     for code in SERIES:
         values = series.get(code)
@@ -174,11 +178,23 @@ def fetch_production(
     logger: Logger = getLogger(__name__),
 ) -> list:
     """Requests the last known production mix (in MW) of a given country."""
-    production = ProductionBreakdownList(logger)
-    raw_data, query_date = fetch_data(session=session, target_datetime=target_datetime)
-    production = parser_production_breakdown(zone_key, query_date, raw_data, logger)
+    if target_datetime is not None:
+        raw_data, query_date = fetch_data(session, target_datetime)
+        return parser_production_breakdown(
+            zone_key, query_date, raw_data, logger
+        ).to_list()
 
-    return production.to_list()
+    # Live run: also fetch yesterday, as CA_ON.py does, since its last hour is only
+    # complete after midnight. Today may have no data yet right after midnight.
+    now = datetime.now(tz_bo)
+    production = []
+    for day, allow_empty in ((now - timedelta(days=1), False), (now, True)):
+        raw_data, query_date = fetch_data(session, day, allow_empty)
+        if raw_data:
+            production += parser_production_breakdown(
+                zone_key, query_date, raw_data, logger
+            ).to_list()
+    return production
 
 
 def fetch_generation_forecast(
