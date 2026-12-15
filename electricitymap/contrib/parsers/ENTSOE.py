@@ -142,7 +142,8 @@ ENTSOE_PARAMETER_BY_GROUP = {
 ENTSOE_STORAGE_PARAMETERS = list(
     chain.from_iterable(ENTSOE_PARAMETER_GROUPS["storage"].values())
 )
-
+# TODO: A longer term fix would be to fix the quality validation rather than inventing a fake
+# zero. Clean up once the quality validation can handle solar missing at night.
 # Production types that ENTSO-E leaves out instead of reporting a value close to
 # zero: solar at night, and DK2 hard coal while the plant is offline. A datapoint
 # missing one of them is kept instead of being discarded.
