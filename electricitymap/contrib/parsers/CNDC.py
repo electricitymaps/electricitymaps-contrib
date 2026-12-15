@@ -113,7 +113,7 @@ def parse_generation_forecast(
     result = TotalProductionList(logger)
     assert date.tzinfo == tz_bo
     for hour in range(24):
-        # PREV is hourly; the value of hour h starts at slot 4h - 1, so slot 4h always holds it.
+        # PREV is hourly; slot 4h always holds the value of hour h.
         forecast = raw_data["PREV"][4 * hour]
         if forecast is None or forecast < 0:
             continue

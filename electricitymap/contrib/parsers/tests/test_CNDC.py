@@ -83,17 +83,29 @@ def test_fetch_production_live_after_midnight(session, requests_mock):
     }
 
 
+FINAL = "2026-12-16 05:00:00"  # 01:00 the next day in La Paz, the day is final
+NOT_FINAL = "2026-12-16 03:50:00"  # 23:50 in La Paz, hour 23 is in progress
+
+
 @pytest.mark.parametrize(
-    "now, expected_hours",
+    "now, missing_slots, expected_hours",
     [
-        ("2026-12-16 05:00:00", 24),  # 01:00 the next day in La Paz, the day is final
-        ("2026-12-16 03:50:00", 23),  # 23:50 in La Paz, hour 23 is in progress
+        (FINAL, [95], 24),
+        (FINAL, [93, 95], 24),
+        (FINAL, [93, 94, 95], 23),
+        (NOT_FINAL, [95], 23),
     ],
 )
 def test_fetch_production_permanent_missing_slot(
-    session, requests_mock, target_datetime, now, expected_hours
+    session, requests_mock, target_datetime, now, missing_slots, expected_hours
 ):
-    payload = [{"codigo": code, "valores": [1] * 95 + [-1]} for code in SERIES]
+    series = {code: [1] * 96 for code in SERIES}
+    series["TOT"] = [100] * 96
+    series["HIDRO"][92:95] = [10, 20, 30]
+    for code in SERIES[1:]:
+        for slot in missing_slots:
+            series[code][slot] = -1
+    payload = [{"codigo": code, "valores": values} for code, values in series.items()]
     requests_mock.register_uri(
         GET, DATA_URL.format(target_datetime.strftime("%Y-%m-%d")), json=payload
     )
@@ -102,3 +114,6 @@ def test_fetch_production_permanent_missing_slot(
             ZoneKey("BO"), session=session, target_datetime=target_datetime
         )
     assert len(production) == expected_hours
+    if expected_hours == 24:
+        # Hour 23 is the mean of the valid readings: (10 + 20 + 30) / 3 or (10 + 30) / 2.
+        assert production[23]["production"]["hydro"] == 20
