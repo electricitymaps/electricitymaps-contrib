@@ -7,6 +7,7 @@ from requests_mock import GET
 
 from electricitymap.contrib.parsers.CNDC import (
     DATA_URL,
+    SERIES,
     fetch_generation_forecast,
     fetch_production,
     tz_bo,
@@ -49,11 +50,20 @@ def test_fetch_production(session, snapshot, target_datetime):
     )
 
 
-def test_fetch_production_raises_on_empty_response(
-    session, requests_mock, target_datetime
+@pytest.mark.parametrize(
+    "payload",
+    [
+        [],
+        [{"codigo": "TOT", "valores": [1] * 96}],
+        [{"codigo": code, "valores": [1] * 95} for code in SERIES],
+    ],
+    ids=["empty", "missing_series", "wrong_length"],
+)
+def test_fetch_production_raises_on_bad_payload(
+    session, requests_mock, target_datetime, payload
 ):
     requests_mock.register_uri(
-        GET, DATA_URL.format(target_datetime.strftime("%Y-%m-%d")), json=[]
+        GET, DATA_URL.format(target_datetime.strftime("%Y-%m-%d")), json=payload
     )
     with pytest.raises(ParserException):
         fetch_production(

@@ -109,7 +109,7 @@ def parse_generation_forecast(
     result = TotalProductionList(logger)
     assert date.tzinfo == tz_bo
     for hour in range(24):
-        # PREV is hourly, repeated over the quarter-hour slots of each hour.
+        # PREV is hourly; the value of hour h starts at slot 4h - 1, so slot 4h always holds it.
         forecast = raw_data["PREV"][4 * hour]
         if forecast is None or forecast < 0:
             continue
@@ -133,20 +133,16 @@ def parser_production_breakdown(
 ) -> ProductionBreakdownList:
     result = ProductionBreakdownList(logger)
     assert date.tzinfo == tz_bo
-    codes = ("TOT", "TERMO", "HIDRO", "SOLAR", "EOL", "BAGAZO")
-    slots = list(zip(*(raw_data[code] for code in codes), strict=True))
+    slots = list(zip(*(raw_data[code] for code in SERIES[1:]), strict=True))
     for hour in range(24):
-        # Hour h (h:00 to h+1:00) is the mean of the readings in slots 4h..4h+3,
-        # skipping slots that have no data yet.
-        valid = [
-            slot
-            for slot in slots[4 * hour : 4 * hour + 4]
-            if all(v is not None and v >= 0 for v in slot)
-        ]
-        if not valid:
+        # Hour h (h:00 to h+1:00) is the mean of the readings in slots 4h..4h+3.
+        # Skip the hour until all 4 readings are published, so the hour in progress
+        # is not reported.
+        hour_slots = slots[4 * hour : 4 * hour + 4]
+        if any(v is None or v < 0 for slot in hour_slots for v in slot):
             continue
         total, thermo, hydro, solar, wind, bagasse = (
-            round(sum(values) / len(valid), 3) for values in zip(*valid, strict=True)
+            round(sum(values) / 4, 3) for values in zip(*hour_slots, strict=True)
         )
 
         unknown_value = round(total - thermo - hydro - solar - wind - bagasse, 3)

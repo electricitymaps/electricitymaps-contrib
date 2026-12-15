@@ -417,25 +417,5 @@
       }),
       'zoneKey': 'BO',
     }),
-    dict({
-      'correctedModes': list([
-      ]),
-      'datetime': datetime.datetime(2026, 12, 15, 11, 0, tzinfo=zoneinfo.ZoneInfo(key='America/La_Paz')),
-      'end_datetime': None,
-      'production': dict({
-        'biomass': 2.64,
-        'gas': 965.073,
-        'hydro': 478.075,
-        'oil': 16.427,
-        'solar': 143.78,
-        'unknown': None,
-        'wind': 27.91,
-      }),
-      'source': 'cndc.bo',
-      'sourceType': <EventSourceType.measured: 'measured'>,
-      'storage': dict({
-      }),
-      'zoneKey': 'BO',
-    }),
   ])
 # ---
