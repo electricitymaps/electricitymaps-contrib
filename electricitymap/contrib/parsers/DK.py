@@ -3,6 +3,8 @@ from itertools import groupby
 from json import dumps
 from logging import Logger, getLogger
 from operator import itemgetter
+from threading import Lock
+from time import monotonic
 from typing import Any
 
 from requests import Response, Session
@@ -14,6 +16,7 @@ from electricitymap.contrib.lib.models.event_lists import (
 from electricitymap.contrib.lib.models.events import EventSourceType, ProductionMix
 from electricitymap.contrib.parsers.lib.config import refetch_frequency
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
+from electricitymap.contrib.parsers.lib.session import mount_retry
 from electricitymap.contrib.types import ZoneKey
 
 EXCHANGE_MAPPING = {
@@ -52,7 +55,15 @@ RESOLUTION = timedelta(minutes=5)
 # metered settlement data.
 PRODUCTION_URL = "https://api.energidataservice.dk/dataset/GenerationProdTypeExchange"
 PRODUCTION_LOOKBACK = timedelta(hours=72)
+PRODUCTION_REFETCH_WINDOW = timedelta(days=90)
 PRODUCTION_RESOLUTION = timedelta(hours=1)
+# Energinet accepts about one production request per IP every two minutes, and answers
+# 429 to the others, so both zones share one response. It is kept for several of these
+# periods, for a zone still to find it after other windows waited out the rate limit.
+PRODUCTION_CACHE_DURATION = timedelta(minutes=15)
+# Energinet usually answers in about a second, but can leave a request hanging, which
+# would block every call waiting for its response.
+PRODUCTION_TIMEOUT = timedelta(seconds=30)
 # Self-consumed solar (SolarPowerSelfCon) is left out, as it is behind the meter.
 PRODUCTION_MODE_MAPPING = {
     "OffshoreWindPower": "wind",
@@ -212,7 +223,49 @@ def fetch_wind_solar_forecasts(
     return forecast.to_list()
 
 
-@refetch_frequency(timedelta(days=3))
+# (start, end) -> (time of the request, records of both price areas)
+_production_cache: dict[tuple[str, str], tuple[float, list[dict[str, Any]]]] = {}
+_production_lock = Lock()
+
+
+def _fetch_production_records(
+    session: Session, zone_key: ZoneKey, start: str, end: str
+) -> list[dict[str, Any]]:
+    """
+    Returns the production records of both price areas between two dates, reusing a
+    response younger than PRODUCTION_CACHE_DURATION. Failures are not reused.
+
+    Requests are sent one at a time: while one waits out the rate limit, calls from
+    other threads wait with it.
+    """
+    with _production_lock:
+        now = monotonic()
+        for key, (requested_at, _) in list(_production_cache.items()):
+            if now - requested_at >= PRODUCTION_CACHE_DURATION.total_seconds():
+                del _production_cache[key]
+
+        if (start, end) not in _production_cache:
+            response = session.get(
+                PRODUCTION_URL,
+                params={
+                    "start": start,
+                    "end": end,
+                    "filter": dumps({"PriceArea": list(FORCAST_AREA_MAPPING.values())}),
+                    "limit": 0,
+                },
+                timeout=PRODUCTION_TIMEOUT.total_seconds(),
+            )
+            if not response.ok:
+                raise ParserException(
+                    "DK.py",
+                    f"Failed to fetch production from Energinet: [{response.status_code}] {response.text}",
+                    zone_key,
+                )
+            _production_cache[start, end] = (monotonic(), response.json()["records"])
+        return _production_cache[start, end][1]
+
+
+@refetch_frequency(PRODUCTION_REFETCH_WINDOW)
 def fetch_production(
     zone_key: ZoneKey,
     session: Session | None = None,
@@ -220,12 +273,14 @@ def fetch_production(
     logger: Logger = getLogger(__name__),
 ) -> list:
     """
-    Fetches hourly production per mode from Energinet for the PRODUCTION_LOOKBACK
-    window before `target_datetime`.
+    Fetches hourly production per mode from Energinet: the last PRODUCTION_LOOKBACK,
+    or the PRODUCTION_REFETCH_WINDOW before `target_datetime` when it is given.
 
     Energinet publishes it about two hours behind, then revises it weeks later
     once settled against meter readings: past PRODUCTION_LOOKBACK, only a backfill
     picks up those revisions.
+
+    Only calls with a `target_datetime` wait out the rate limit, which takes minutes.
     """
     if zone_key not in FORCAST_AREA_MAPPING:
         raise ParserException(
@@ -234,26 +289,27 @@ def fetch_production(
             zone_key,
         )
     session = session or Session()
-    target_datetime = (target_datetime or datetime.now(UTC)).astimezone(UTC)
-    window_start = target_datetime - PRODUCTION_LOOKBACK
+    if target_datetime is None:
+        target_datetime = datetime.now(UTC)
+        window_start = target_datetime - PRODUCTION_LOOKBACK
+    else:
+        mount_retry(session)
+        target_datetime = target_datetime.astimezone(UTC)
+        window_start = target_datetime - PRODUCTION_REFETCH_WINDOW
+
     # The API reads start and end as Danish local time: pad them by a day and
     # filter on TimeUTC instead.
-    params = {
-        "start": (window_start - timedelta(days=1)).strftime("%Y-%m-%d"),
-        "end": (target_datetime + timedelta(days=1)).strftime("%Y-%m-%d"),
-        "filter": dumps({"PriceArea": [FORCAST_AREA_MAPPING[zone_key]]}),
-        "limit": 0,
-    }
-    response = session.get(PRODUCTION_URL, params=params)
-    if not response.ok:
-        raise ParserException(
-            "DK.py",
-            f"Failed to fetch production from Energinet: [{response.status_code}] {response.text}",
-            zone_key,
-        )
+    records = _fetch_production_records(
+        session,
+        zone_key,
+        start=(window_start - timedelta(days=1)).strftime("%Y-%m-%d"),
+        end=(target_datetime + timedelta(days=1)).strftime("%Y-%m-%d"),
+    )
 
     production_breakdowns = ProductionBreakdownList(logger)
-    for record in response.json()["records"]:
+    for record in records:
+        if record["PriceArea"] != FORCAST_AREA_MAPPING[zone_key]:
+            continue
         hour = datetime.fromisoformat(record["TimeUTC"]).replace(tzinfo=UTC)
         if not window_start <= hour < target_datetime:
             continue
