@@ -84,3 +84,12 @@ def test_fetch_exchange_raises_exception_on_no_data(session, mock_no_data_respon
             session=session,
             target_datetime=TARGET_DATETIME,
         )
+
+
+def test_fetch_production_raises_exception_on_no_data(session, mock_no_data_response):
+    with pytest.raises(ParserException):
+        CZ.fetch_production(
+            zone_key=ZoneKey("CZ"),
+            session=session,
+            target_datetime=TARGET_DATETIME,
+        )
