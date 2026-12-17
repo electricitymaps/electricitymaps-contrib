@@ -1,13 +1,15 @@
 import time
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from enum import Enum
 from logging import Logger, getLogger
+from zoneinfo import ZoneInfo
 
 from requests import Response, Session
 from urllib3.util.retry import Retry
 
 from electricitymap.contrib.lib.models.event_lists import (
+    DayAheadPriceList,
     ExchangeAtcList,
     ExchangeList,
     IntradayContractStatisticsList,
@@ -17,11 +19,11 @@ from electricitymap.contrib.parsers.lib.nordpool_intraday_schemas import (
     STATS_AREAS,
     ContractStatisticsResponse,
 )
-from electricitymap.contrib.types import AtcType, ZoneKey
+from electricitymap.contrib.types import AtcType, DayAheadAuction, ZoneKey
 
 from .lib.config import refetch_frequency
 from .lib.session import mount_retry
-from .lib.utils import get_token
+from .lib.utils import get_token, to_utc
 
 """
 Parser for the Nordpool API.
@@ -29,6 +31,8 @@ API documentation: https://data-api.nordpoolgroup.com/index.html
 """
 
 NORDPOOL_BASE_URL = "https://data-api.nordpoolgroup.com/api/v2/"
+
+CET = ZoneInfo("Europe/Berlin")  # Nord Pool `date` params are CET delivery dates.
 
 
 @dataclass
@@ -38,7 +42,8 @@ class NordpoolToken:
 
     @property
     def is_expired(self) -> bool:
-        return datetime.now(tz=timezone.utc) > self.expiration + timedelta(minutes=5)
+        # Renew 5 minutes early so the token cannot expire before it is used.
+        return datetime.now(tz=UTC) > self.expiration - timedelta(minutes=5)
 
 
 CURRENT_TOKEN: NordpoolToken | None = None
@@ -67,6 +72,7 @@ class NORDPOOL_API_ENDPOINT(Enum):
 class MARKET_TYPE(Enum):
     DAY_AHEAD = "DayAhead"
     GB_DAY_AHEAD = "GbHalfHour_DayAhead"
+    N2EX_DAY_AHEAD = "N2EX_DayAhead"
 
 
 class CURRENCY(Enum):
@@ -107,6 +113,17 @@ ZONE_MAPPING = {
 }
 
 INVERTED_ZONE_MAPPING = {value: key for key, value in ZONE_MAPPING.items()}
+
+# Nord Pool market queried per zone by `fetch_price_day_ahead`, and the auction it clears.
+# Nord Pool's "DayAhead" market in coupled areas is the SDAC result.
+DAY_AHEAD_MARKETS: dict[ZoneKey, tuple[MARKET_TYPE, DayAheadAuction]] = {
+    **{
+        ZoneKey(zone_key): (MARKET_TYPE.DAY_AHEAD, DayAheadAuction.SDAC)
+        for zone_key in ZONE_MAPPING
+        if zone_key not in ("GB", "RU-1", "RU-KGD")
+    },
+    ZoneKey("GB"): (MARKET_TYPE.N2EX_DAY_AHEAD, DayAheadAuction.NORDPOOL_N2EX_DA),
+}
 
 
 # Sorted "A->B" → (query_area on zone1's side, counterpart on zone2's side).
@@ -154,8 +171,7 @@ def _generate_new_nordpool_token(session: Session) -> NordpoolToken:
     token_data = response.json()
     token = NordpoolToken(
         token=token_data["access_token"],
-        expiration=datetime.now(tz=timezone.utc)
-        + timedelta(seconds=token_data["expires_in"]),
+        expiration=datetime.now(tz=UTC) + timedelta(seconds=token_data["expires_in"]),
     )
 
     return token
@@ -256,6 +272,66 @@ def fetch_price(
     )
 
     return (price_data_target + price_data_target_day_ahead).to_list()
+
+
+def _parse_price_day_ahead(
+    response: Response, auction: DayAheadAuction, logger: Logger
+) -> DayAheadPriceList:
+    price_list = DayAheadPriceList(logger)
+    area = response.json()[0]
+    for price in area["prices"]:
+        price_list.append(
+            zoneKey=ZoneKey(INVERTED_ZONE_MAPPING[area["deliveryArea"]]),
+            price=price["price"],
+            datetime=datetime.fromisoformat(zulu_to_utc(price["deliveryStart"])),
+            end_datetime=datetime.fromisoformat(zulu_to_utc(price["deliveryEnd"])),
+            currency=area["currency"],
+            auction=auction,
+            source=SOURCE,
+        )
+    return price_list
+
+
+@refetch_frequency(timedelta(days=1))
+def fetch_price_day_ahead(
+    zone_key: ZoneKey,
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list:
+    """Day-ahead auction prices tagged with their auction.
+
+    Runs alongside `fetch_price`, feeding `parser_data_price_day_ahead`. Same request
+    pattern (target delivery day and the next one). `target_datetime` is UTC (naive values
+    are assumed UTC). It is converted to CET only for Nord Pool's `date` parameter.
+    """
+    if zone_key not in DAY_AHEAD_MARKETS:
+        raise NotImplementedError(
+            f"fetch_price_day_ahead has no Nord Pool auction configured for {zone_key}"
+        )
+    market, auction = DAY_AHEAD_MARKETS[zone_key]
+    session = mount_retry(session or Session(), retry=_NORDPOOL_RETRY)
+    delivery_date = to_utc(target_datetime).astimezone(CET).date()
+
+    params = {
+        "areas": ZONE_MAPPING[zone_key],
+        "currency": CURRENCY.GBP.value
+        if zone_key == ZoneKey("GB")
+        else CURRENCY.EUR.value,
+        "market": market.value,
+        "date": delivery_date.isoformat(),
+    }
+    response_target = _query_nordpool(
+        NORDPOOL_API_ENDPOINT.PRICE, params, logger, session
+    )
+    params["date"] = (delivery_date + timedelta(days=1)).isoformat()
+    response_target_day_ahead = _query_nordpool(
+        NORDPOOL_API_ENDPOINT.PRICE, params, logger, session
+    )
+    return (
+        _parse_price_day_ahead(response_target, auction, logger)
+        + _parse_price_day_ahead(response_target_day_ahead, auction, logger)
+    ).to_list()
 
 
 def _parse_exchange(response: Response, logger: Logger, target_zone) -> ExchangeList:
@@ -361,7 +437,7 @@ def fetch_intraday_contract_statistics(
     cet = ZoneInfo("Europe/Berlin")
 
     if target_datetime is None:
-        now_utc = datetime.now(tz=timezone.utc)
+        now_utc = datetime.now(tz=UTC)
         delivery_dates = [
             (now_utc + timedelta(days=offset)).astimezone(cet).date()
             for offset in range(-1, 3)
@@ -540,6 +616,6 @@ if __name__ == "__main__":
     print(
         fetch_intraday_contract_statistics(
             zone_key=ZoneKey("DE"),
-            target_datetime=datetime.now(tz=timezone.utc),
+            target_datetime=datetime.now(tz=UTC),
         )
     )

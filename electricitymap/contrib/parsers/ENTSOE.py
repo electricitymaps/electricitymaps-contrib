@@ -17,20 +17,22 @@ https://documenter.getpostman.com/view/7009892/2s93JtP3F6
 
 from collections.abc import Generator, Iterable
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
-from enum import Enum
+from datetime import UTC, datetime, timedelta
+from enum import StrEnum
 from functools import cache, lru_cache
 from itertools import chain, groupby, pairwise
 from logging import Logger, getLogger
 from operator import attrgetter, itemgetter
 from re import fullmatch
 from typing import Any, Literal, NamedTuple
+from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup, SoupStrainer
 from requests import Response, Session
 
 from electricitymap.contrib.config import ZoneKey
 from electricitymap.contrib.lib.models.event_lists import (
+    DayAheadPriceList,
     ExchangeList,
     ForecastTransferCapacityList,
     PriceList,
@@ -50,8 +52,8 @@ from electricitymap.contrib.parsers.lib.config import (
     refetch_frequency,
 )
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
-from electricitymap.contrib.parsers.lib.utils import get_token
-from electricitymap.contrib.types import MarketAgreementType
+from electricitymap.contrib.parsers.lib.utils import get_token, to_utc
+from electricitymap.contrib.types import DayAheadAuction, MarketAgreementType
 
 SOURCE = "entsoe.eu"
 
@@ -75,8 +77,7 @@ STRAINER_TIMESERIES = SoupStrainer("timeseries")
 STRAINER_TEXT = SoupStrainer("text")
 
 
-# TODO: Switch this to a string enum when we migrate to Python 3.11
-class EntsoeTypeEnum(str, Enum):
+class EntsoeTypeEnum(StrEnum):
     DAY_AHEAD = "A01"
     WEEK_AHEAD = "A02"
     MONTH_AHEAD = "A03"
@@ -85,11 +86,8 @@ class EntsoeTypeEnum(str, Enum):
     INTRADAY = "A40"
     CURRENT = "A18"
 
-    def __str__(self) -> str:
-        return self.value
 
-
-class EntsoeDocumentTypeEnum(str, Enum):
+class EntsoeDocumentTypeEnum(StrEnum):
     ESTIMATED_NET_TRANSFER_CAPACITY = "A61"
 
 
@@ -144,6 +142,23 @@ ENTSOE_PARAMETER_BY_GROUP = {
 ENTSOE_STORAGE_PARAMETERS = list(
     chain.from_iterable(ENTSOE_PARAMETER_GROUPS["storage"].values())
 )
+# TODO: A longer term fix would be to fix the quality validation rather than inventing a fake
+# zero. Clean up once the quality validation can handle solar missing at night.
+# Production types that ENTSO-E leaves out instead of reporting a value close to
+# zero: solar at night, and DK2 hard coal while the plant is offline. A datapoint
+# missing one of them is kept instead of being discarded.
+# Solar is reported as 0, as the quality validation expects a solar value for DK.
+ENTSOE_OMITTED_ZERO_TYPES: dict[ZoneKey, frozenset[str]] = {
+    ZoneKey("DK-DK1"): frozenset({"B16"}),
+    ZoneKey("DK-DK2"): frozenset({"B16"}),
+}
+# Coal is left null rather than set to 0, B05 being DK2's only coal type.
+ENTSOE_OMITTED_NULL_TYPES: dict[ZoneKey, frozenset[str]] = {
+    ZoneKey("DK-DK2"): frozenset({"B05"}),
+}
+# Above this value, a missing type is considered not published yet rather than zero.
+OMITTED_ZERO_THRESHOLD_MW = 5
+
 # Define all ENTSOE zone_key <-> domain mapping
 # see https://transparency.entsoe.eu/content/static_content/Static%20content/web%20api/Guide.html
 ENTSOE_DOMAIN_MAPPINGS: dict[str, str] = {
@@ -184,6 +199,7 @@ ENTSOE_DOMAIN_MAPPINGS: dict[str, str] = {
     "IT-FO": "10Y1001A1001A72K",
     "IT-NO": "10Y1001A1001A73I",
     "IT-PR": "10Y1001A1001A76C",
+    "IT-RO": "10Y1001A1001A77A",
     "IT-SACOAC": "10Y1001A1001A885",
     "IT-SACODC": "10Y1001A1001A893",
     "IT-SAR": "10Y1001A1001A74G",
@@ -222,11 +238,6 @@ ENTSOE_DOMAIN_MAPPINGS: dict[str, str] = {
     "XK": "10Y1001C--00100H",
 }
 
-# Define zone_keys to an array of zone_keys for aggregated production data
-ZONE_KEY_AGGREGATES: dict[str, list[str]] = {
-    "IT-SO": ["IT-CA", "IT-SO"],
-}
-
 # Some exchanges require specific domains
 ENTSOE_EXCHANGE_DOMAIN_OVERRIDE: dict[str, list[str]] = {
     "AT->IT-NO": [ENTSOE_DOMAIN_MAPPINGS["AT"], ENTSOE_DOMAIN_MAPPINGS["IT"]],
@@ -247,16 +258,62 @@ ENTSOE_EXCHANGE_DOMAIN_OVERRIDE: dict[str, list[str]] = {
     "GR->IT-SO": [ENTSOE_DOMAIN_MAPPINGS["GR"], ENTSOE_DOMAIN_MAPPINGS["IT-SO"]],
     "HU->UA": [ENTSOE_DOMAIN_MAPPINGS["HU"], ENTSOE_DOMAIN_MAPPINGS["UA-IPS"]],
     "IT-CSO->ME": [ENTSOE_DOMAIN_MAPPINGS["IT"], ENTSOE_DOMAIN_MAPPINGS["ME"]],
-    "IT-SIC->IT-SO": [
-        ENTSOE_DOMAIN_MAPPINGS["IT-SIC"],
-        ENTSOE_DOMAIN_MAPPINGS["IT-CA"],
-    ],
     "LV->RU-1": [ENTSOE_DOMAIN_MAPPINGS["LV"], ENTSOE_DOMAIN_MAPPINGS["RU"]],
     "MD->UA": [ENTSOE_DOMAIN_MAPPINGS["MD"], ENTSOE_DOMAIN_MAPPINGS["UA-IPS"]],
     "PL->UA": [ENTSOE_DOMAIN_MAPPINGS["PL"], ENTSOE_DOMAIN_MAPPINGS["UA-IPS"]],
     "RO->UA": [ENTSOE_DOMAIN_MAPPINGS["RO"], ENTSOE_DOMAIN_MAPPINGS["UA-IPS"]],
     "RU-1->UA": [ENTSOE_DOMAIN_MAPPINGS["RU"], ENTSOE_DOMAIN_MAPPINGS["UA-IPS"]],
     "SK->UA": [ENTSOE_DOMAIN_MAPPINGS["SK"], ENTSOE_DOMAIN_MAPPINGS["UA-IPS"]],
+}
+
+
+class ExchangeDomainPeriod(NamedTuple):
+    """ENTSO-E domain pair of a border, valid from `start` (inclusive) to `end`
+    (exclusive). `None` leaves that side open."""
+
+    start: datetime | None
+    end: datetime | None
+    domain_pair: list[str]
+
+
+# On 2021-01-01 Calabria became a bidding zone, replacing the Rossano virtual zone
+# as Sicily's mainland border. Until then Calabria was part of IT-SO.
+IT_CALABRIA_BIDDING_ZONE_START = datetime(2021, 1, 1, tzinfo=ZoneInfo("Europe/Rome"))
+
+# Borders whose ENTSO-E domains only apply over part of history. Outside every
+# period the border did not exist and has no data.
+# TODO: Remove this once zone and exchange configs can declare their own lifespans.
+ENTSOE_EXCHANGE_DOMAIN_PERIODS: dict[str, list[ExchangeDomainPeriod]] = {
+    "IT-SIC->IT-SO": [
+        ExchangeDomainPeriod(
+            start=None,
+            end=IT_CALABRIA_BIDDING_ZONE_START,
+            domain_pair=[
+                ENTSOE_DOMAIN_MAPPINGS["IT-SIC"],
+                ENTSOE_DOMAIN_MAPPINGS["IT-RO"],
+            ],
+        ),
+    ],
+    "IT-CA->IT-SIC": [
+        ExchangeDomainPeriod(
+            start=IT_CALABRIA_BIDDING_ZONE_START,
+            end=None,
+            domain_pair=[
+                ENTSOE_DOMAIN_MAPPINGS["IT-CA"],
+                ENTSOE_DOMAIN_MAPPINGS["IT-SIC"],
+            ],
+        ),
+    ],
+    "IT-CA->IT-SO": [
+        ExchangeDomainPeriod(
+            start=IT_CALABRIA_BIDDING_ZONE_START,
+            end=None,
+            domain_pair=[
+                ENTSOE_DOMAIN_MAPPINGS["IT-CA"],
+                ENTSOE_DOMAIN_MAPPINGS["IT-SO"],
+            ],
+        ),
+    ],
 }
 
 EXCHANGE_AGGREGATES: dict[str, list[list]] = {
@@ -275,6 +332,45 @@ ENTSOE_PRICE_DOMAIN_MAPPINGS: dict[str, str] = {
     "UA": ENTSOE_DOMAIN_MAPPINGS["UA-IPS"],
 }
 
+# Auction behind the ENTSO-E A44 price of each zone fetched by `fetch_price_day_ahead`.
+# Explicit allowlist: unmapped zones raise instead of being mislabelled.
+ENTSOE_DAY_AHEAD_AUCTIONS: dict[str, DayAheadAuction] = {
+    **dict.fromkeys(
+        (
+            "AX",
+            "BG",
+            "CZ",
+            "ES",
+            "GR",
+            "HR",
+            "HU",
+            "IT-CA",
+            "IT-CNO",
+            "IT-CSO",
+            "IT-NO",
+            "IT-SAR",
+            "IT-SIC",
+            "IT-SO",
+            "LU",
+            "PT",
+            "RO",
+            "SI",
+            "SK",
+        ),
+        DayAheadAuction.SDAC,
+    ),
+    "CH": DayAheadAuction.EPEX_CH_DA,
+    "IE": DayAheadAuction.SEMOPX_DA,
+    "IE-SEM": DayAheadAuction.SEMOPX_DA,
+    "GB-NIR": DayAheadAuction.SEMOPX_DA,
+    "RS": DayAheadAuction.SEEPEX_DA,
+    "AL": DayAheadAuction.ALPEX_DA,
+    "XK": DayAheadAuction.ALPEX_DA,
+    "ME": DayAheadAuction.BELEN_DA,
+    "MK": DayAheadAuction.MEMO_DA,
+    "UA": DayAheadAuction.UA_MO_DA,
+}
+
 
 def query_ENTSOE(
     session: Session,
@@ -289,7 +385,7 @@ def query_ENTSOE(
     Returns a request object.
     """
     if target_datetime is None:
-        target_datetime = datetime.now(timezone.utc)
+        target_datetime = datetime.now(UTC)
 
     if not isinstance(target_datetime, datetime):
         raise ParserException(
@@ -614,11 +710,12 @@ def parse_production(
     grouped_data = _group_production_data_by_datetime(list_of_raw_data)
 
     expected_length = _get_expected_production_group_length(grouped_data)
+    values_by_type = _group_production_values_by_type(list_of_raw_data)
 
     # Loop over the grouped data and create production and storage mixes for each datetime.
     for datetimes, values in grouped_data.items():
         production, storage = _create_production_and_storage_mixes(
-            zoneKey, datetimes.start, values, expected_length, logger
+            zoneKey, datetimes.start, values, expected_length, values_by_type, logger
         )
         # If production and storage are None, the datapoint is considered invalid and is skipped
         # in order to not crash the parser.
@@ -671,15 +768,32 @@ def _create_production_and_storage_mixes(
     dt: datetime,
     values: list[dict[str, Any]],
     expected_length: int,
+    values_by_type: dict[str, dict[datetime, float]],
     logger: Logger,
 ) -> tuple[ProductionMix, StorageMix] | tuple[None, None]:
     """
     Creates a populated ProductionMix and StorageMix object from a list of production values and ensures that the expected length is met.
     If the expected length is not met, the datapoint is discarded. And the function returns (None, None).
+
+    Zones listed in ENTSOE_OMITTED_ZERO_TYPES or ENTSOE_OMITTED_NULL_TYPES are checked
+    per type instead: a datapoint is kept when every missing type is one ENTSO-E is
+    known to leave out for that zone, see `_get_omitted_zero_types`.
     """
     value_length = len(values)
+    omitted_zero_types: frozenset[str] = frozenset()
+    if zoneKey in ENTSOE_OMITTED_ZERO_TYPES or zoneKey in ENTSOE_OMITTED_NULL_TYPES:
+        present_types = {value["fuel_code"] for value in values}
+        accepted_zero_types = _get_omitted_zero_types(
+            zoneKey, dt, present_types, values_by_type
+        )
+        if accepted_zero_types is None:
+            logger.warning(
+                f"Missing production types {sorted(values_by_type.keys() - present_types)} for {dt} are not known to be omitted by ENTSO-E for {zoneKey}. Discarding datapoint..."
+            )
+            return None, None
+        omitted_zero_types = accepted_zero_types
     # Checks that the number of values have the expected length and skips the datapoint if not.
-    if value_length < expected_length:
+    elif value_length < expected_length:
         if zoneKey == "BE" and value_length == expected_length - 1:
             logger.warning(
                 f"BE only has {value_length} production values for {dt}, but should have {expected_length}. BE doesn't report 0 values for storage so we will continue."
@@ -700,8 +814,58 @@ def _create_production_and_storage_mixes(
             production.add_value(
                 fuel_em_type, quantity, correct_negative_with_zero=True
             )
+    for fuel_code in omitted_zero_types:
+        production.add_value(ENTSOE_PARAMETER_BY_GROUP[fuel_code], 0)
 
     return production, storage
+
+
+def _get_omitted_zero_types(
+    zoneKey: ZoneKey,
+    dt: datetime,
+    present_types: set[str],
+    values_by_type: dict[str, dict[datetime, float]],
+) -> frozenset[str] | None:
+    """
+    Returns the production types to report as 0 at `dt`, or None if the datapoint
+    misses a type that ENTSO-E is not known to leave out for the zone.
+
+    The expected types are all the types reported in the response. A missing type
+    in ENTSOE_OMITTED_NULL_TYPES is accepted and left null. A missing type in
+    ENTSOE_OMITTED_ZERO_TYPES is accepted only if it is close to zero around `dt`,
+    so a type published later than the others is not mistaken for a zero.
+    """
+    missing_types = values_by_type.keys() - present_types
+    zero_types = missing_types & ENTSOE_OMITTED_ZERO_TYPES.get(zoneKey, frozenset())
+    null_types = missing_types & ENTSOE_OMITTED_NULL_TYPES.get(zoneKey, frozenset())
+    if missing_types - zero_types - null_types:
+        return None
+    if not all(_is_omitted_zero(values_by_type[t], dt) for t in zero_types):
+        return None
+    return frozenset(zero_types)
+
+
+def _is_omitted_zero(series: dict[datetime, float], dt: datetime) -> bool:
+    """
+    Tells whether a value missing at `dt` is a zero left out by ENTSO-E, i.e. the
+    closest earlier reported value is below OMITTED_ZERO_THRESHOLD_MW. The closest
+    later value is used when there is no earlier one, at the start of a response.
+    """
+    earlier = [t for t in series if t < dt]
+    closest = max(earlier) if earlier else min(series)
+    return series[closest] < OMITTED_ZERO_THRESHOLD_MW
+
+
+def _group_production_values_by_type(
+    list_of_raw_data: list[dict[str, Any]],
+) -> dict[str, dict[datetime, float]]:
+    """Returns the reported quantities keyed by ENTSO-E production type, then datetime."""
+    values_by_type: dict[str, dict[datetime, float]] = {}
+    for event in list_of_raw_data:
+        values_by_type.setdefault(event["fuel_code"], {})[event["datetime"]] = event[
+            "quantity"
+        ]
+    return values_by_type
 
 
 def _get_expected_production_group_length(
@@ -1090,6 +1254,34 @@ def parse_forecast_transfer_capacity(
         ) from e
 
 
+def _classification_sequence(timeseries: Any) -> int:
+    """The day-ahead auction an A44 price series belongs to.
+
+    Zones with several auctions label each series with a classification sequence
+    (in DE and AT, 1 is SDAC and 2 a second auction). Unlabelled series are the
+    zone's only auction, so they count as 1.
+    """
+    position = timeseries.find(
+        "classificationsequence_attributeinstancecomponent.position"
+    )
+    return int(position.text) if position else 1
+
+
+def _auction_timeseries(xml_text: str, sequence: int) -> list[Any]:
+    """The A44 price series of one day-ahead auction, by classification sequence.
+
+    A response lists the auctions in no fixed order, so they have to be told
+    apart here. Filtering the query on a sequence instead would return nothing
+    for zones whose series are unlabelled.
+    """
+    soup = BeautifulSoup(xml_text, "html.parser", parse_only=STRAINER_TIMESERIES)
+    return [
+        timeseries
+        for timeseries in soup.find_all("timeseries")
+        if _classification_sequence(timeseries) == sequence
+    ]
+
+
 def parse_prices(
     xml_text: str,
     zoneKey: ZoneKey,
@@ -1097,9 +1289,8 @@ def parse_prices(
 ) -> PriceList:
     if not xml_text:
         return PriceList(logger)
-    soup = BeautifulSoup(xml_text, "html.parser", parse_only=STRAINER_TIMESERIES)
     prices = PriceList(logger)
-    for timeseries in soup.find_all("timeseries"):
+    for timeseries in _auction_timeseries(xml_text, sequence=1):
         currency = str(timeseries.find("currency_unit.name").contents[0])
         points = _get_datetime_value_from_timeseries(timeseries, "price.amount")
         for dt, dt_end, value in points:
@@ -1115,6 +1306,31 @@ def parse_prices(
     return prices
 
 
+def parse_prices_day_ahead(
+    xml_text: str,
+    zoneKey: ZoneKey,
+    auction: DayAheadAuction,
+    logger: Logger,
+) -> DayAheadPriceList:
+    if not xml_text:
+        return DayAheadPriceList(logger)
+    prices = DayAheadPriceList(logger)
+    for timeseries in _auction_timeseries(xml_text, sequence=1):
+        currency = str(timeseries.find("currency_unit.name").contents[0])
+        points = _get_datetime_value_from_timeseries(timeseries, "price.amount")
+        for dt, dt_end, value in points:
+            prices.append(
+                zoneKey=zoneKey,
+                datetime=dt,
+                end_datetime=dt_end,
+                price=value,
+                source=SOURCE,
+                currency=currency,
+                auction=auction,
+            )
+    return prices
+
+
 @refetch_frequency(DEFAULT_LOOKBACK_HOURS_REALTIME)
 def fetch_production(
     zone_key: ZoneKey,
@@ -1126,47 +1342,53 @@ def fetch_production(
     Gets values and corresponding datetimes for all production types in the specified zone.
     Removes any values that are in the future or don't have a datetime associated with them.
     """
-    if not session:
-        session = Session()
-    non_aggregated_data: list[ProductionBreakdownList] = []
-    for _zone_key in ZONE_KEY_AGGREGATES.get(zone_key, [zone_key]):
-        domain = ENTSOE_DOMAIN_MAPPINGS[_zone_key]
-        try:
-            raw_production = query_production(
-                domain, session, target_datetime=target_datetime
-            )
-        except Exception as e:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"Failed to fetch production for {_zone_key}",
-                zone_key=zone_key,
-            ) from e
-        if raw_production is None:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"No production data found for {_zone_key}",
-                zone_key=zone_key,
-            )
-        # Aggregated data are regrouped unde the same zone key.
-        non_aggregated_data.append(parse_production(raw_production, logger, zone_key))
-
-    return ProductionBreakdownList.merge_production_breakdowns(
-        non_aggregated_data, logger
-    ).to_list()
+    session = session or Session()
+    try:
+        raw_production = query_production(
+            ENTSOE_DOMAIN_MAPPINGS[zone_key], session, target_datetime=target_datetime
+        )
+    except Exception as e:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"Failed to fetch production for {zone_key}",
+            zone_key=zone_key,
+        ) from e
+    if raw_production is None:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"No production data found for {zone_key}",
+            zone_key=zone_key,
+        )
+    return parse_production(raw_production, logger, zone_key).to_list()
 
 
 def _resolve_exchange_domain_pairs(
     zone_key1: ZoneKey,
     zone_key2: ZoneKey,
+    target_datetime: datetime | None,
 ) -> list[list[str]]:
     """Resolve an EM zone pair to ENTSO-E EIC domain pairs.
 
-    Walks the lookup chain `EXCHANGE_AGGREGATES` →
-    `ENTSOE_EXCHANGE_DOMAIN_OVERRIDE` → `ENTSOE_DOMAIN_MAPPINGS`. Returns a
-    list because aggregated borders (e.g. FR-COR↔IT-SAR via AC + DC) fan out
-    to multiple domain pairs that must be queried independently.
+    Walks the lookup chain `ENTSOE_EXCHANGE_DOMAIN_PERIODS` →
+    `EXCHANGE_AGGREGATES` → `ENTSOE_EXCHANGE_DOMAIN_OVERRIDE` →
+    `ENTSOE_DOMAIN_MAPPINGS`. Returns a list because aggregated borders (e.g.
+    FR-COR↔IT-SAR via AC + DC) fan out to multiple domain pairs that must be
+    queried independently.
+
+    Time-bounded borders are routed on `target_datetime` (now when `None`, UTC
+    when naive, matching how `query_ENTSOE` formats it), and resolve to no pairs
+    when it falls outside every period. A query window that straddles a period
+    boundary only gets the pairs valid at `target_datetime`.
     """
     sorted_zone_keys = ZoneKey("->".join(sorted([zone_key1, zone_key2])))
+    if sorted_zone_keys in ENTSOE_EXCHANGE_DOMAIN_PERIODS:
+        at = to_utc(target_datetime)
+        return [
+            period.domain_pair
+            for period in ENTSOE_EXCHANGE_DOMAIN_PERIODS[sorted_zone_keys]
+            if (period.start is None or period.start <= at)
+            and (period.end is None or at < period.end)
+        ]
     if sorted_zone_keys in EXCHANGE_AGGREGATES:
         return list(EXCHANGE_AGGREGATES[sorted_zone_keys])
     if sorted_zone_keys in ENTSOE_EXCHANGE_DOMAIN_OVERRIDE:
@@ -1229,7 +1451,7 @@ def get_physical_flows(
     if not session:
         session = Session()
     sorted_zone_keys = ZoneKey("->".join(sorted([zone_key1, zone_key2])))
-    domain_pairs = _resolve_exchange_domain_pairs(zone_key1, zone_key2)
+    domain_pairs = _resolve_exchange_domain_pairs(zone_key1, zone_key2, target_datetime)
 
     raw_exchange_lists: list[ExchangeList] = []
     for domain_pair in domain_pairs:
@@ -1298,7 +1520,7 @@ def get_raw_exchange_forecast(
     if not session:
         session = Session()
     sorted_zone_keys = ZoneKey("->".join(sorted([zone_key1, zone_key2])))
-    domain_pairs = _resolve_exchange_domain_pairs(zone_key1, zone_key2)
+    domain_pairs = _resolve_exchange_domain_pairs(zone_key1, zone_key2, target_datetime)
     xml_pairs = _fetch_a09_xml_for_pairs(
         domain_pairs, sorted_zone_keys, session, target_datetime
     )
@@ -1396,7 +1618,7 @@ def _get_scheduled_exchanges(
     if not session:
         session = Session()
     sorted_zone_keys = ZoneKey("->".join(sorted([zone_key1, zone_key2])))
-    domain_pairs = _resolve_exchange_domain_pairs(zone_key1, zone_key2)
+    domain_pairs = _resolve_exchange_domain_pairs(zone_key1, zone_key2, target_datetime)
     xml_pairs = _fetch_a09_xml_for_pairs(
         domain_pairs, sorted_zone_keys, session, target_datetime
     )
@@ -1515,6 +1737,63 @@ def fetch_price(
     return parse_prices(raw_price_data, zone_key, logger).to_list()
 
 
+def get_price_day_ahead(
+    zone_key: ZoneKey,
+    domain: str,
+    session: Session,
+    target_datetime: datetime | None,
+    logger: Logger,
+) -> list:
+    """Shared by `fetch_price_day_ahead` here and in `ENTSOE_price_overrides`."""
+    if zone_key not in ENTSOE_DAY_AHEAD_AUCTIONS:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"No day-ahead auction configured for {zone_key}",
+            zone_key=zone_key,
+        )
+    try:
+        # `query_ENTSOE` formats periodStart/periodEnd with strftime, which prints wall
+        # time, and ENTSO-E expects UTC. So pass an explicit UTC datetime.
+        raw_price_data = query_price(
+            domain, session, target_datetime=to_utc(target_datetime)
+        )
+    except Exception as e:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"Failed to fetch day-ahead price for {zone_key}",
+            zone_key=zone_key,
+        ) from e
+    if raw_price_data is None:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"No day-ahead price data found for {zone_key}",
+            zone_key=zone_key,
+        )
+    return parse_prices_day_ahead(
+        raw_price_data, zone_key, ENTSOE_DAY_AHEAD_AUCTIONS[zone_key], logger
+    ).to_list()
+
+
+@refetch_frequency(DEFAULT_LOOKBACK_HOURS_REALTIME)
+def fetch_price_day_ahead(
+    zone_key: ZoneKey,
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list:
+    """Day-ahead auction prices tagged with their auction, for `parser_data_price_day_ahead`.
+
+    Runs alongside `fetch_price`, with the same A44 query, window and parsing.
+    """
+    return get_price_day_ahead(
+        zone_key,
+        ENTSOE_PRICE_DOMAIN_MAPPINGS[zone_key],
+        session or Session(),
+        target_datetime,
+        logger,
+    )
+
+
 # ------------------- #
 #  Generation
 # ------------------- #
@@ -1529,51 +1808,41 @@ def fetch_generation_forecast(
 ) -> list:
     """Gets generation forecast for specified zone."""
     session = session or Session()
-    non_aggregated_data: list[TotalProductionList] = []
-    for _zone_key in ZONE_KEY_AGGREGATES.get(zone_key, [zone_key]):
-        generation_list = TotalProductionList(logger)
-        domain = ENTSOE_DOMAIN_MAPPINGS[_zone_key]
-        try:
-            raw_generation_forecast = query_generation_forecast(
-                domain, session, target_datetime=target_datetime
-            )
-        except Exception as e:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"Failed to fetch generation forecast for {_zone_key}",
-                zone_key=zone_key,
-            ) from e
-        if raw_generation_forecast is None:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"No generation forecast data found for {_zone_key}",
-                zone_key=zone_key,
-            )
-        parsed = parse_scalar(
-            raw_generation_forecast,
-            only_inBiddingZone_Domain=True,
+    try:
+        raw_generation_forecast = query_generation_forecast(
+            ENTSOE_DOMAIN_MAPPINGS[zone_key], session, target_datetime=target_datetime
         )
-        if parsed is None:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"No generation forecast data found for {_zone_key}",
-                zone_key=zone_key,
-            )
-        for dt, dt_end, value in parsed:
-            generation_list.append(
-                zoneKey=zone_key,
-                datetime=dt,
-                end_datetime=dt_end,
-                source=SOURCE,
-                value=value,
-                sourceType=EventSourceType.forecasted,
-            )
-        # Aggregated data are regrouped under the same zone key.
-        non_aggregated_data.append(generation_list)
+    except Exception as e:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"Failed to fetch generation forecast for {zone_key}",
+            zone_key=zone_key,
+        ) from e
+    if raw_generation_forecast is None:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"No generation forecast data found for {zone_key}",
+            zone_key=zone_key,
+        )
+    parsed = parse_scalar(raw_generation_forecast, only_inBiddingZone_Domain=True)
+    if parsed is None:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"No generation forecast data found for {zone_key}",
+            zone_key=zone_key,
+        )
 
-    return TotalProductionList.merge_total_production_lists(
-        non_aggregated_data, logger
-    ).to_list()
+    generation_list = TotalProductionList(logger)
+    for dt, dt_end, value in parsed:
+        generation_list.append(
+            zoneKey=zone_key,
+            datetime=dt,
+            end_datetime=dt_end,
+            source=SOURCE,
+            value=value,
+            sourceType=EventSourceType.forecasted,
+        )
+    return generation_list.to_list()
 
 
 # ------------------- #
@@ -1590,50 +1859,41 @@ def fetch_consumption(
 ):
     """Gets consumption for a specified zone."""
     session = session or Session()
-    non_aggregated_data: list[TotalConsumptionList] = []
-    for _zone_key in ZONE_KEY_AGGREGATES.get(zone_key, [zone_key]):
-        domain = ENTSOE_DOMAIN_MAPPINGS[_zone_key]
-        try:
-            raw_consumption = query_consumption(
-                domain, session, target_datetime=target_datetime
-            )
-        except Exception as e:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"Failed to fetch consumption for {_zone_key}",
-                zone_key=zone_key,
-            ) from e
-        if raw_consumption is None:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"No consumption data found for {_zone_key}",
-                zone_key=zone_key,
-            )
-        parsed = parse_scalar(raw_consumption, only_outBiddingZone_Domain=True)
-        if parsed is None:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"No consumption data found for {_zone_key}",
-                zone_key=zone_key,
-            )
+    try:
+        raw_consumption = query_consumption(
+            ENTSOE_DOMAIN_MAPPINGS[zone_key], session, target_datetime=target_datetime
+        )
+    except Exception as e:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"Failed to fetch consumption for {zone_key}",
+            zone_key=zone_key,
+        ) from e
+    if raw_consumption is None:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"No consumption data found for {zone_key}",
+            zone_key=zone_key,
+        )
+    parsed = parse_scalar(raw_consumption, only_outBiddingZone_Domain=True)
+    if parsed is None:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"No consumption data found for {zone_key}",
+            zone_key=zone_key,
+        )
 
-        consumption_list = TotalConsumptionList(logger)
-        for dt, dt_end, value in parsed:
-            consumption_list.append(
-                zoneKey=zone_key,
-                datetime=dt,
-                end_datetime=dt_end,
-                source=SOURCE,
-                consumption=value,
-                sourceType=EventSourceType.measured,
-            )
-
-        # Aggregated data are regrouped under the same zone key.
-        non_aggregated_data.append(consumption_list)
-
-    return TotalConsumptionList.merge_consumption_lists(
-        non_aggregated_data, logger
-    ).to_list()
+    consumption_list = TotalConsumptionList(logger)
+    for dt, dt_end, value in parsed:
+        consumption_list.append(
+            zoneKey=zone_key,
+            datetime=dt,
+            end_datetime=dt_end,
+            source=SOURCE,
+            consumption=value,
+            sourceType=EventSourceType.measured,
+        )
+    return consumption_list.to_list()
 
 
 @refetch_frequency(timedelta(days=1))
@@ -1645,49 +1905,41 @@ def fetch_consumption_forecast(
 ) -> list:
     """Gets consumption forecast for specified zone."""
     session = session or Session()
-    non_aggregated_data: list[TotalConsumptionList] = []
-    for _zone_key in ZONE_KEY_AGGREGATES.get(zone_key, [zone_key]):
-        domain = ENTSOE_DOMAIN_MAPPINGS[_zone_key]
-        try:
-            raw_consumption = query_consumption_forecast(
-                domain, session, target_datetime=target_datetime
-            )
-        except Exception as e:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"Failed to fetch consumption forecast for {_zone_key}",
-                zone_key=zone_key,
-            ) from e
-        if raw_consumption is None:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"No consumption forecast data found for {_zone_key}",
-                zone_key=zone_key,
-            )
-        parsed = parse_scalar(raw_consumption, only_outBiddingZone_Domain=True)
-        if parsed is None:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"No consumption forecast data found for {_zone_key}",
-                zone_key=zone_key,
-            )
+    try:
+        raw_consumption = query_consumption_forecast(
+            ENTSOE_DOMAIN_MAPPINGS[zone_key], session, target_datetime=target_datetime
+        )
+    except Exception as e:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"Failed to fetch consumption forecast for {zone_key}",
+            zone_key=zone_key,
+        ) from e
+    if raw_consumption is None:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"No consumption forecast data found for {zone_key}",
+            zone_key=zone_key,
+        )
+    parsed = parse_scalar(raw_consumption, only_outBiddingZone_Domain=True)
+    if parsed is None:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"No consumption forecast data found for {zone_key}",
+            zone_key=zone_key,
+        )
 
-        consumption_list = TotalConsumptionList(logger)
-        for dt, dt_end, value in parsed:
-            consumption_list.append(
-                zoneKey=zone_key,
-                datetime=dt,
-                end_datetime=dt_end,
-                source=SOURCE,
-                consumption=value,
-                sourceType=EventSourceType.forecasted,
-            )
-
-        # Aggregated data are regrouped under the same zone key.
-        non_aggregated_data.append(consumption_list)
-    return TotalConsumptionList.merge_consumption_lists(
-        non_aggregated_data, logger
-    ).to_list()
+    consumption_list = TotalConsumptionList(logger)
+    for dt, dt_end, value in parsed:
+        consumption_list.append(
+            zoneKey=zone_key,
+            datetime=dt,
+            end_datetime=dt_end,
+            source=SOURCE,
+            consumption=value,
+            sourceType=EventSourceType.forecasted,
+        )
+    return consumption_list.to_list()
 
 
 def _fetch_wind_solar_forecasts(
@@ -1699,34 +1951,26 @@ def _fetch_wind_solar_forecasts(
 ) -> ProductionBreakdownList:
     """Shared logic for the 3 type-specific wind/solar forecast fetchers."""
     label = forecast_type.name.lower().replace("_", "-")
-    non_aggregated_data: list[ProductionBreakdownList] = []
-    for _zone_key in ZONE_KEY_AGGREGATES.get(zone_key, [zone_key]):
-        domain = ENTSOE_DOMAIN_MAPPINGS[_zone_key]
-        try:
-            raw_forecast = query_wind_solar_production_forecast(
-                domain,
-                session,
-                forecast_type,
-                target_datetime=target_datetime,
-            )
-        except Exception as e:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"Failed to fetch {label} wind and solar forecast for {_zone_key}",
-                zone_key=zone_key,
-            ) from e
-        if raw_forecast is None:
-            raise ParserException(
-                parser="ENTSOE.py",
-                message=f"No {label} wind and solar forecast data found for {_zone_key}",
-                zone_key=zone_key,
-            )
-        parsed = parse_production(raw_forecast, logger, zone_key, forecasted=True)
-        # Aggregated data are regrouped under the same zone key.
-        non_aggregated_data.append(parsed)
-    return ProductionBreakdownList.merge_production_breakdowns(
-        non_aggregated_data, logger
-    )
+    try:
+        raw_forecast = query_wind_solar_production_forecast(
+            ENTSOE_DOMAIN_MAPPINGS[zone_key],
+            session,
+            forecast_type,
+            target_datetime=target_datetime,
+        )
+    except Exception as e:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"Failed to fetch {label} wind and solar forecast for {zone_key}",
+            zone_key=zone_key,
+        ) from e
+    if raw_forecast is None:
+        raise ParserException(
+            parser="ENTSOE.py",
+            message=f"No {label} wind and solar forecast data found for {zone_key}",
+            zone_key=zone_key,
+        )
+    return parse_production(raw_forecast, logger, zone_key, forecasted=True)
 
 
 @refetch_frequency(timedelta(days=1))
@@ -1965,7 +2209,7 @@ def _fetch_forecast_transfer_capacity(
     # chain instead of indexing ENTSOE_DOMAIN_MAPPINGS directly. Passing the
     # sorted zones keeps the returned pairs ordered (zone_a, zone_b), which the
     # export/import direction below depends on.
-    domain_pairs = _resolve_exchange_domain_pairs(zone_a, zone_b)
+    domain_pairs = _resolve_exchange_domain_pairs(zone_a, zone_b, target_datetime)
 
     # `EntsoeTypeEnum` values are ENTSOE wire codes (A01, A02) used in URL
     # params; `MarketAgreementType` values are the DB-friendly discriminator

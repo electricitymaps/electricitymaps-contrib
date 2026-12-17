@@ -30,6 +30,9 @@ capacity:
     - datetime: '2025-01-01'
       source: entsoe.eu
       value: 2315.0
+    - datetime: '2026-01-01'
+      source: entsoe.eu
+      value: 2313.3
   hydro storage:
     - datetime: '2021-01-01'
       source: entsoe.eu
@@ -52,6 +55,9 @@ capacity:
     - datetime: '2024-01-01'
       source: entsoe.eu
       value: 195.0
+    - datetime: '2026-01-01'
+      source: entsoe.eu
+      value: 570.0
   unknown:
     - datetime: '2021-01-01'
       source: entsoe.eu
@@ -73,7 +79,7 @@ contributors:
   - VIKTORVAV99
 country: AL
 country_name: Albania
-currency: ALL
+currency: EUR
 emissionFactors:
   lifecycle:
     hydro:
@@ -91,6 +97,7 @@ parsers:
   consumptionForecast: ENTSOE.fetch_consumption_forecast
   generationForecast: ENTSOE.fetch_generation_forecast
   price: ENTSOE.fetch_price
+  priceDayAhead: ENTSOE.fetch_price_day_ahead
   production: ENTSOE.fetch_production
   productionCapacity: ENTSOE.fetch_production_capacity
   productionPerModeForecast: ENTSOE.fetch_wind_solar_forecasts
