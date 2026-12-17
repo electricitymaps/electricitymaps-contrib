@@ -1,0 +1,2642 @@
+[
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 19248.44
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25555.37
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 266854.91
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25845.04
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 165917.9
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 17141.67
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32158.26
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 157868.5
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 629876.52
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 228997.94
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32129.81
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26472.44
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32136.23
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 166694.66
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 629954.28
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32149.01
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 635372.42
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 226248.33
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 633779.76
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 16502.57
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25445.41
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32161.85
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32137.26
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 168010.18
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 623802.94
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 306771.05
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26490.32
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 634281.44
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 27468.49
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 24508.68
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240227.86
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 624066.94
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 157862.8
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 252295.61
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240003.69
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26865.11
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 629000.02
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 227268.18
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 633237.03
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25630.71
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32135.75
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 659407.72
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25741.12
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 635190.16
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 1109944.52
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240177.8
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25662.86
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240560.71
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 624842.87
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26260.44
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 206771.05
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 27011.2
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 207031.01
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 623729.3
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26425.15
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 633556.36
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240508.96
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 626503.71
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 13363.96
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 227888.09
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32156.29
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 165550.22
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 164154.71
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 153535.86
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 166831.13
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32146.08
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 627465.98
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 239884.39
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 663921.08
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32138.95
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26422.02
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240168.59
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 205731.2
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 39772.31
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 24939.47
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25088.33
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 167120.65
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 633084.21
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32127.03
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 228428.01
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 18213.86
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 17862.29
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25649.47
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 1016564.52
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 19242.19
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26074.25
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 166175.71
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 206411.1
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 226088.34
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 165655.12
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 239995.98
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25244.36
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 165634.85
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 628871.14
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 284637.09
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 692663.88
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 19256.33
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 99801.9
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240439.31
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 229107.92
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 163054.68
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 769983.42
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 163108.18
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240136.45
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 157859.93
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 161956.3
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26982.65
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 207260.98
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 623975.01
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 628322.34
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 25950.07
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 19255.47
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25698.03
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 167097.16
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 239861.18
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 293067.22
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 15149.59
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 13320.41
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 226048.35
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 206501.08
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 1107832.13
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 160458.25
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32127.85
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25806.24
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 161305.71
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25603.03
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 205541.22
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32148.84
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 205705.07
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 635512.35
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26360.9
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 1007291.77
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 19252.73
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240130.33
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 25711.96
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26739.31
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 624197.31
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 239957.42
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 164433.23
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25169.84
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 186973.82
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 134832.42
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 166006.45
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 158397.41
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 165649.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 10425.56
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240354.56
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 229337.89
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32149.53
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32131.34
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 18471.55
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32134.7
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 624044.91
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 637386.48
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240745.03
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 625065.87
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 24815.88
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240181.64
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 15838.87
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 167157.88
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 18059.26
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32138.7
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240203.44
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26466.08
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26669.09
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 166149.97
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 166202.17
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25743.85
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25633.82
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 27235.38
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 96876.44
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25226.38
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25485.35
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 768871.41
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 239905.18
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 213430.12
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32128.17
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32122.81
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 25558.37
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26480.43
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 635180.77
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32151.2
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 846025.79
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 157866.07
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 19241.45
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 3639.21
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32139.44
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240686.1
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26916.76
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 221576.11
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 624103.68
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 161354.16
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 226698.26
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32134.65
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240459.63
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 5762.09
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26958.86
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 911467.85
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 26565.65
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 24458.58
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240122.45
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 629473.53
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 227508.15
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 166287.97
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 763912.59
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 177545.14
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 239905.09
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240290.01
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25799.67
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 18395.5
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 16709.17
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 633731.31
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 18076.15
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 215446.89
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 178235.05
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 755377.91
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ENDG",
+  "CodigoPlanta": "GYPO",
+  "Version": "TX1",
+  "Valor": 0.0
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 701413.24
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TBSG",
+  "CodigoPlanta": "TBST",
+  "Version": "TX1",
+  "Valor": 627526.81
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 624212.66
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 165531.13
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25799.12
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 1109916.28
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 8453.15
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "TMVG",
+  "CodigoPlanta": "TVL1",
+  "Version": "TX1",
+  "Valor": 225328.45
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 15107.42
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32129.05
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 924656.78
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 624145.11
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "GECG",
+  "CodigoPlanta": "GE32",
+  "Version": "TX1",
+  "Valor": 240121.8
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 25820.01
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 19251.33
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "CHVG",
+  "CodigoPlanta": "2SXQ",
+  "Version": "TX1",
+  "Valor": 25802.23
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 157838.93
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPSG",
+  "CodigoPlanta": "MRL1",
+  "Version": "TX1",
+  "Valor": 162174.04
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 166046.74
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "NTCG",
+  "CodigoPlanta": "CTG2",
+  "Version": "TX1",
+  "Valor": 32142.43
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 165652.72
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "PES1",
+  "Version": "TX1",
+  "Valor": 696860.2
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "ISGG",
+  "CodigoPlanta": "3EE4",
+  "Version": "TX1",
+  "Valor": 19167.91
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "EPMG",
+  "CodigoPlanta": "TSR1",
+  "Version": "TX1",
+  "Valor": 167814.87
+ },
+ {
+  "CodigoVariable": "GReal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "kWh",
+  "CodigoSICAgente": "RFVG",
+  "CodigoPlanta": "4YCN",
+  "Version": "TX1",
+  "Valor": 25902.86
+ }
+]
