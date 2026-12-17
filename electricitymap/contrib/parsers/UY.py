@@ -5,11 +5,12 @@ from datetime import datetime, timedelta
 from logging import Logger, getLogger
 from zoneinfo import ZoneInfo
 
+import openpyxl
 import pandas as pd
 
 # BeautifulSoup is used to parse HTML to get information
 from bs4 import BeautifulSoup
-from requests import Session
+from requests import RequestException, Session
 
 from electricitymap.contrib.config.constants import PRODUCTION_MODES
 from electricitymap.contrib.lib.models.event_lists import (
@@ -33,9 +34,17 @@ PRODUCTION_MODE_MAPPING = {
     "Palmar": "hydro",
     "Eólica": "wind",
     "Solar": "solar",
-    "Térmica": "oil",
     "Biomasa": "biomass",
 }
+# Thermal plants in the SCADA "Térmica" sheet are oil, except the Punta del Tigre
+# combined cycle and gas turbines, which burn natural gas or diesel. Their fuel comes
+# from ADME's executed dispatch, published about ten days after each month ends;
+# until then they count as oil. Keys are SCADA columns, values the dispatch unit names
+DUAL_FUEL_PLANTS = {
+    "PTB Ciclo Combinado": "Ciclo Combinado",
+    "Punta del Tigre": "Punta del Tigre",
+}
+DISPATCH_URL = "https://www.adme.com.uy/detalleejecucionhoraria/{month:%Y%m}_despachoEjecutado.xlsx"
 EXCHANGES_MAPPING = {
     "Exp_Intercon_ARG": "AR->UY",
     "Exp_Intercon_BR_MELO": "BR-S->UY",
@@ -115,6 +124,67 @@ def fix_solar_production(dt: datetime, value: float) -> int:
         return round(value, 3)
 
 
+def fetch_gas_shares(
+    session: Session, month_start: datetime, hour_ends: set[datetime]
+) -> pd.DataFrame:
+    """Returns the share of natural gas in the energy of each dual-fuel plant for the
+    given hours of one month, from ADME's executed dispatch. Hours are labelled by
+    their end, in local time. Empty if that month is not published yet or the file
+    cannot be fetched, so production falls back to oil instead of failing."""
+    try:
+        r = session.get(DISPATCH_URL.format(month=month_start))
+    except RequestException:
+        return pd.DataFrame()
+    if not r.ok or not r.content.startswith(b"PK"):
+        return pd.DataFrame()
+    workbook = openpyxl.load_workbook(io.BytesIO(r.content), read_only=True)
+    plants = {unit: column for column, unit in DUAL_FUEL_PLANTS.items()}
+    shares = {}
+    # After the monthly marginal cost, there is one sheet per hour, named after the
+    # day and the hour it ends ("01-04-2026 01" to "30-04-2026 24")
+    for name in workbook.sheetnames[1:]:
+        day, hour = name.split()
+        end = datetime.strptime(day, "%d-%m-%Y") + timedelta(hours=int(hour))
+        if end not in hour_ends:
+            continue
+        energy = {(column, gas): 0.0 for column in DUAL_FUEL_PLANTS for gas in (0, 1)}
+        # Columns B to I of the merit order table: unit, state, fuel, ..., energy
+        for unit, _, fuel, *_, mwh in workbook[name].iter_rows(
+            min_col=2, max_col=9, values_only=True
+        ):
+            column = plants.get(str(unit).split(" /")[0].strip())
+            if column and isinstance(mwh, int | float):
+                energy[column, int(fuel == "GNC")] += mwh
+        # A plant that did not run in that hour gets a share of 0
+        shares[end] = {
+            column: energy[column, 1] / (energy[column, 0] + energy[column, 1] or 1)
+            for column in DUAL_FUEL_PLANTS
+        }
+    return pd.DataFrame.from_dict(shares, orient="index")
+
+
+def split_thermal_by_fuel(session: Session, thermal: pd.DataFrame) -> pd.DataFrame:
+    """Splits the SCADA "Térmica" sheet into oil and gas production. Gas is left
+    empty for hours whose dispatch is not published yet."""
+    thermal = thermal.apply(pd.to_numeric, errors="coerce").fillna(0)
+    # Each reading belongs to the dispatch hour that ends after it
+    hour_ends = thermal.index.floor("h") + timedelta(hours=1)
+    months = sorted({(t.year, t.month) for t in thermal.index})
+    shares = pd.concat(
+        [
+            fetch_gas_shares(session, datetime(year, month, 1), set(hour_ends))
+            for year, month in months
+        ]
+    )
+    gas_share = shares.reindex(index=hour_ends, columns=list(DUAL_FUEL_PLANTS)).fillna(
+        0
+    )
+    dual_fuel = thermal.reindex(columns=list(DUAL_FUEL_PLANTS), fill_value=0)
+    gas = (dual_fuel * gas_share.to_numpy()).sum(axis=1)
+    oil = thermal.sum(axis=1) - gas
+    return pd.DataFrame({"gas": gas.where(hour_ends.isin(shares.index)), "oil": oil})
+
+
 @refetch_frequency(timedelta(days=1))
 def fetch_production(
     zone_key: str = "UY",
@@ -140,11 +210,20 @@ def fetch_production(
         numeric_only=True,
     )
     production = data[[col for col in data.columns if col in PRODUCTION_MODES]]
+    thermal = fetch_data(
+        session=session,
+        target_datetime=target_datetime,
+        sheet_name="Térmica",
+        logger=logger,
+    )
+    production = production.join(split_thermal_by_fuel(session, thermal))
 
     for dt, row in production.iterrows():
         production_mix = ProductionMix()
         if not row.eq(0).all() and not row.isna().all():
             for mode, value in row.items():
+                if pd.isna(value):
+                    continue
                 if mode == "solar":
                     value = fix_solar_production(dt, value)
                 production_mix.add_value(

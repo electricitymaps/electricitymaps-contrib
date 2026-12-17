@@ -27,6 +27,12 @@ def register_mock_uris(requests_mock):
         re.compile(r"https://pronos\.adme\.com\.uy.*cache.*"),
         content=data.read_bytes(),
     )
+    # The executed dispatch of the month in the mock data is not published yet
+    requests_mock.register_uri(
+        GET,
+        re.compile(r"https://www\.adme\.com\.uy/detalleejecucionhoraria/.*"),
+        status_code=404,
+    )
 
 
 def test_fetch_production(session, snapshot):
