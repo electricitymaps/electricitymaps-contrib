@@ -1,0 +1,55 @@
+{
+  "pagination": {
+    "pageSize": 100,
+    "currentPage": 1,
+    "totalItems": 4,
+    "totalPages": 1
+  },
+  "resourceBaseUri": "http://reports.semopx.com/documents",
+  "items": [
+    {
+      "_id": "6b23a4d4a7f005a6020c60ce",
+      "DPuG_ID": "EA-001",
+      "ReportName": "Market Results",
+      "Group": ["Market Data"],
+      "Dynamic": true,
+      "ResourceName": "MarketResult_SEM-IDA2_PWR-SEM-GB-D_20261217080000_20261217083001.csv",
+      "Date": "2026-12-17T08:00:00",
+      "DateRetention": "2026-12-17",
+      "PublishTime": "2026-12-18T01:00:04"
+    },
+    {
+      "_id": "6b2281030d52c828080c34bd",
+      "DPuG_ID": "EA-001",
+      "ReportName": "Market Results",
+      "Group": ["Market Data"],
+      "Dynamic": true,
+      "ResourceName": "MarketResult_SEM-DA_PWR-MRC-D+1_20261216110000_20261216115501.csv",
+      "Date": "2026-12-17T11:00:00",
+      "DateRetention": "2026-12-16",
+      "PublishTime": "2026-12-18T01:00:04"
+    },
+    {
+      "_id": "6b23d288c296779f03088f1d",
+      "DPuG_ID": "EA-001",
+      "ReportName": "Market Results",
+      "Group": ["Market Data"],
+      "Dynamic": true,
+      "ResourceName": "MarketResult_SEM-DA_PWR-MRC-D+1_20261217110000_20261217115501.csv",
+      "Date": "2026-12-18T11:00:00",
+      "DateRetention": "2026-12-17",
+      "PublishTime": "2026-12-17T11:55:01"
+    },
+    {
+      "_id": "6b23d03017c2a96f1b0a4e52",
+      "DPuG_ID": "EA-001",
+      "ReportName": "Market Results",
+      "Group": ["Market Data"],
+      "Dynamic": true,
+      "ResourceName": "MarketResult_SEM-DA_PWR-MRC-D+1_20261217110000_20261217114501.csv",
+      "Date": "2026-12-18T11:00:00",
+      "DateRetention": "2026-12-17",
+      "PublishTime": "2026-12-17T11:45:01"
+    }
+  ]
+}
