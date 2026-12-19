@@ -1,0 +1,9 @@
+capacity:
+  - -160
+  - 160
+lonlat:
+  - -5.3908
+  - 36.0137
+parsers:
+  exchange: ES.fetch_exchange
+rotation: 170

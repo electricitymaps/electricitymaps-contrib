@@ -2519,19 +2519,6 @@
     }),
   ])
 # ---
-# name: test_fetch_price_live
-  list([
-    dict({
-      'currency': 'MDL',
-      'datetime': FakeDatetime(2024, 4, 11, 6, 0, tzinfo=datetime.timezone.utc),
-      'end_datetime': None,
-      'price': 185.0,
-      'source': 'moldelectrica.md',
-      'sourceType': <EventSourceType.measured: 'measured'>,
-      'zoneKey': 'MD',
-    }),
-  ])
-# ---
 # name: test_fetch_production_historical
   list([
     dict({
