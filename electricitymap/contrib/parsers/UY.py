@@ -220,7 +220,8 @@ def fetch_production(
 
     for dt, row in production.iterrows():
         production_mix = ProductionMix()
-        if not row.eq(0).all() and not row.isna().all():
+        # Gas is empty until the dispatch is published, so it is left out of the check
+        if not row.dropna().eq(0).all():
             for mode, value in row.items():
                 if pd.isna(value):
                     continue

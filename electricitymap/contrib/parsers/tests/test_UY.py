@@ -1,10 +1,12 @@
 import re
+from datetime import datetime
 from pathlib import Path
 
 import pytest
 from requests_mock import GET
 from syrupy.extensions.single_file import SingleFileAmberSnapshotExtension
 
+from electricitymap.contrib.parsers import UY
 from electricitymap.contrib.parsers.UY import (
     fetch_consumption,
     fetch_exchange,
@@ -40,6 +42,21 @@ def test_fetch_production(session, snapshot):
         zone_key=ZoneKey("UY"),
         session=session,
     )
+
+
+def test_fetch_production_skips_blank_rows(session, monkeypatch):
+    fetch_data = UY.fetch_data
+
+    def fetch_data_with_blank_row(**kwargs):
+        data = fetch_data(**kwargs)
+        data.iloc[5] = None
+        return data
+
+    monkeypatch.setattr(UY, "fetch_data", fetch_data_with_blank_row)
+    production = fetch_production(zone_key=ZoneKey("UY"), session=session)
+    assert datetime(2025, 2, 5, 0, 50, tzinfo=UY.UY_TZ) not in [
+        event["datetime"] for event in production
+    ]
 
 
 def test_fetch_consumption(session, snapshot):
