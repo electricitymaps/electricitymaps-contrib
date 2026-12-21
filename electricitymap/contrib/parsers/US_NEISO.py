@@ -45,7 +45,14 @@ generation_mapping = {
     "Refuse": "biomass",
     "LandfillGas": "biomass",
     "Solar": "solar",
+    "Other": "unknown",  # Battery discharge before BATTERIES_KEY_SINCE
 }
+
+# ISO-NE reports batteries under their own "Batteries" key since 2026-05-14
+# (first row at 10:25 EDT). Until then battery discharge was part of "Other",
+# which now holds the remaining resources, including demand response:
+# https://isonewswire.com/2026/05/14/batteries-now-reflected-in-real-time-resource-mix-charts-on-iso-express/
+BATTERIES_KEY_SINCE = datetime(2026, 5, 14, 10, 25, tzinfo=ZoneInfo("America/New_York"))
 
 
 def get_json_data(
@@ -85,7 +92,7 @@ def production_data_processer(
     Separates datetime key and converts to a datetime object.
     """
 
-    other_keys = {"BeginDateMs", "Renewables", "BeginDate", "Other"}
+    other_keys = {"BeginDateMs", "Renewables", "BeginDate", "Batteries"}
     known_keys = generation_mapping.keys() | other_keys
 
     unmapped = set()
@@ -112,8 +119,11 @@ def production_data_processer(
             )
             continue
 
+        battery_discharge = datapoint.pop("Batteries", None)
+        if dt < BATTERIES_KEY_SINCE:
+            battery_discharge = datapoint.pop("Other", None)
         # neiso storage flow signs are opposite to EM
-        battery_storage = -1 * datapoint.pop("Other", 0.0)
+        battery_storage = -battery_discharge if battery_discharge else 0.0
         storage_mix = StorageMix(battery=battery_storage, hydro=None)
 
         production_mix = ProductionMix()
