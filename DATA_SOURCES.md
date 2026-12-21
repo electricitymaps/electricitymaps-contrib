@@ -542,6 +542,7 @@ A ⇉ B: unidirectional operation, only with power flow "from A to B"
 - Nicaragua: [CNDC](http://www.cndc.org.ni/)
 - Singapore: [EMC](https://www.emcsg.com)
 - Turkey: [EPIAS](https://seffaflik.epias.com.tr/transparency/piyasalar/gop/ptf.xhtml)
+- Uruguay: [ADME](https://www.adme.com.uy/controlpanel.php)
 - Other: [ENTSO-E](https://transparency.entsoe.eu/transmission-domain/r2/dayAheadPrices/show)
 
 ### Real-time weather data sources
