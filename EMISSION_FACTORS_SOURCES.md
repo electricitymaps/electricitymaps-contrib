@@ -8,3 +8,10 @@ For certain areas and zones (all of Europe and US, along with a few other countr
 The actual numbers used (as well as a link to the source) can be found in the [config/zones YAML file](https://github.com/electricitymaps/electricitymaps-contrib/tree/master/config/zones) for each specific zone.
 
 For Europe, the methodology for calculating emission factors is detailed in our [wiki page for EU emission factors](https://github.com/electricitymaps/electricitymaps-contrib/wiki/EU-emission-factors). The same applies for [US emission factors](https://github.com/electricitymaps/electricitymaps-contrib/wiki/US-emission-factors).
+
+For Turkey, the geothermal emission factors come from plant measurements:
+
+- 2015 onwards: the average of 12 geothermal power plants reported in Herrera Martinez, A., Groenenberg, H., Noothout, P., Koornneef, J., Baloğlu, T., Rencberoğlu, G., Ozbulak, O. and Akın, S. (2016), "Assessing the use of CO2 from natural sources for commercial purposes in Turkey", EBRD Report, as cited in the World Bank's [Live Wire 2021/118, "Understanding CO2 Emissions from Geothermal Power Generation in Turkey"](https://documents1.worldbank.org/curated/en/619321627632176391/pdf/Understanding-CO2-Emissions-from-Geothermal-Power-Generation-in-Turkey.pdf).
+- 2019 onwards: the capacity-weighted average of 14 plants measured in August 2019 in Akın, S., Orucu, Y. and Fridriksson, T. (2020), ["Characterizing the Declining CO2 Emissions from Turkish Geothermal Power Plants"](https://pangea.stanford.edu/ERE/db/GeoConf/papers/SGW/2020/Akin.pdf), Proceedings, 45th Workshop on Geothermal Reservoir Engineering, Stanford University.
+
+The lifecycle factors add the IPCC 2014 geothermal life-cycle median (38 gCO2eq/kWh) to these direct factors.
