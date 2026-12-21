@@ -1530,7 +1530,7 @@ def test_scheduled_exchange_rejects_negative_directions():
             ScheduledExchange.create(
                 logger=logging.getLogger(),
                 zoneKey=ZoneKey("AT->DE"),
-                datetime=datetime(2023, 1, 1, tzinfo=timezone.utc),
+                datetime=datetime(2023, 1, 1, tzinfo=UTC),
                 end_datetime=None,
                 source="trust.me",
                 scheduledExport=export,
