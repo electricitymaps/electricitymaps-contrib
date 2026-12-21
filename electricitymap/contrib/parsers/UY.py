@@ -16,6 +16,7 @@ from requests import RequestException, Session
 from electricitymap.contrib.config.constants import PRODUCTION_MODES
 from electricitymap.contrib.lib.models.event_lists import (
     ExchangeList,
+    PriceList,
     ProductionBreakdownList,
     TotalConsumptionList,
 )
@@ -42,6 +43,10 @@ VATES_LATEST_RUN_PATTERN = re.compile(r"ultimaCarpeta\s*=\s*(\d+)")
 # The page also lists every stored run, oldest first (since April 2026)
 VATES_RUNS_PATTERN = re.compile(r"nidCarpetas\s*=\s*\[([\d,\s]+)\]")
 VATES_SOURCE = "adme.com.uy"
+# Hourly "Precio Spot Sancionado", published by ADME once each month is closed
+SPOT_PRICE_URL = "https://www.adme.com.uy/panelControl/sancionado_excel.php"
+SPOT_PRICE_SOURCE = "adme.com.uy"
+XLSX_SIGNATURE = b"PK\x03\x04"
 PRODUCTION_MODE_MAPPING = {
     "Salto Grande": "hydro",
     "Bonete": "hydro",
@@ -377,7 +382,7 @@ def fetch_wind_solar_forecasts(
     session: Session | None = None,
     target_datetime: datetime | None = None,
     logger: Logger = getLogger(__name__),
-) -> list:
+):
     """Collects ADME's (PRONOS) hourly P50 forecast of total wind and solar
     production for the next 168 hours."""
     session = session or Session()
@@ -414,6 +419,78 @@ def fetch_wind_solar_forecasts(
         )
 
     return production_list.to_list()
+
+
+def previous_month(month_start: datetime) -> datetime:
+    return (month_start - timedelta(days=1)).replace(day=1)
+
+
+def fetch_spot_price_month(session: Session, month_start: datetime) -> pd.DataFrame:
+    """Returns ADME's hourly spot price in UYU for one month, or an empty
+    DataFrame when that month is not published yet."""
+    params = {
+        "anod": month_start.year,
+        "mesd": month_start.month,
+        "anoh": month_start.year,
+        "mesh": month_start.month,
+        "usd": 0,
+        "serie": 1,
+    }
+    r = session.get(SPOT_PRICE_URL, params=params)
+    # Unpublished months return an HTML page of PHP warnings instead of an XLSX
+    if not r.ok or not r.content.startswith(XLSX_SIGNATURE):
+        return pd.DataFrame()
+    return pd.read_excel(io.BytesIO(r.content))
+
+
+@refetch_frequency(timedelta(days=28))
+def fetch_price(
+    zone_key: ZoneKey = ZoneKey("UY"),
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list:
+    """Collects the hourly sanctioned spot price (marginal cost, capped) from ADME.
+    It is published with about one month of delay, so without a target_datetime
+    the most recent published month is returned."""
+    session = session or Session()
+    if target_datetime is None:
+        this_month = datetime.now(tz=UY_TZ).replace(
+            day=1, hour=0, minute=0, second=0, microsecond=0
+        )
+        last_month = previous_month(this_month)
+        months = [last_month, previous_month(last_month)]
+    else:
+        months = [
+            target_datetime.astimezone(UY_TZ).replace(
+                day=1, hour=0, minute=0, second=0, microsecond=0
+            )
+        ]
+
+    for month_start in months:
+        data = fetch_spot_price_month(session, month_start)
+        if not data.empty:
+            break
+    else:
+        raise ParserException(
+            parser="UY.py",
+            message=f"No spot price published for {months[-1]:%Y-%m}",
+            zone_key=zone_key,
+        )
+
+    price_list = PriceList(logger)
+    for label, price in data.itertuples(index=False):
+        # ADME labels each hour by its end
+        end = datetime.strptime(label, "%d-%m-%Y %H:%M").replace(tzinfo=UY_TZ)
+        price_list.append(
+            zoneKey=zone_key,
+            datetime=end - timedelta(hours=1),
+            source=SPOT_PRICE_SOURCE,
+            price=float(price),
+            currency="UYU",
+        )
+
+    return price_list.to_list()
 
 
 def read_vates_run(session: Session, run: str, sheet: str) -> pd.DataFrame:
