@@ -15,6 +15,8 @@ capacity:
         Energy from Waste plant at La Collette, up to 8 MW of which is supplied to Jersey
         Electricity. JE holds a 25-year power purchase agreement signed in 2008; the plant supplied
         5.3% of units in FY25.
+        https://www.jec.co.uk/the-energy-blog/la-collette-power-station/
+        https://www.jec.co.uk/media/bhtpjcjx/annual-report-2025.pdf
       datetime: '2025-01-01'
       source: jec.co.uk
       value: 8.0
@@ -24,6 +26,7 @@ capacity:
         diesels at La Collette (46 MW) and the 5.5 MW "Diesel 5" Sulzer black-start set commissioned
         in 2017, which brings the installed total to 127.5 MW. The redundant 45 MW steam turbine,
         now being demolished, is excluded.
+        https://www.jec.co.uk/the-energy-blog/la-collette-power-station/
       datetime: '2025-01-01'
       source: jec.co.uk
       value: 127.5
@@ -32,6 +35,8 @@ capacity:
         On-island solar PV. The 4.3 MWp Moulin a Vent farm in St Clement was commissioned in
         February 2025 and is stated by Jersey Electricity to have doubled the island's solar
         generating capacity, giving roughly 8.6 MWp; the target is 25 MWp by 2028.
+        https://www.jec.co.uk/the-energy-blog/jersey-s-first-community-ground-solar-farm-generating-full-power-for-the-island-and-doubling-local-solar-generation-capacity/
+        https://www.jec.co.uk/media/bhtpjcjx/annual-report-2025.pdf
       datetime: '2025-02-01'
       source: jec.co.uk
       value: 8.6
