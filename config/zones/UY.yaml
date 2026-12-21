@@ -228,6 +228,7 @@ parsers:
   consumption: UY.fetch_consumption
   production: UY.fetch_production
   productionCapacity: EMBER.fetch_production_capacity
+  productionPerModeForecast: UY.fetch_wind_solar_forecasts
 region: Americas
 timezone: America/Montevideo
 zone_name: Uruguay
