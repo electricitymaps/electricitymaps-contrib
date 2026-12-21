@@ -9,7 +9,8 @@ from requests import Session
 
 from electricitymap.contrib.lib.models.event_lists import ProductionBreakdownList
 from electricitymap.contrib.lib.models.events import ProductionMix
-from electricitymap.contrib.parsers.lib.config import refetch_frequency
+from electricitymap.contrib.parsers.lib.config import refetch_frequency, use_proxy
+from electricitymap.contrib.parsers.lib.session import mount_retry
 from electricitymap.contrib.types import ZoneKey
 
 # RU-1: European and Uralian Market Zone (Price Zone 1)
@@ -18,8 +19,8 @@ from electricitymap.contrib.types import ZoneKey
 # Handling of hours: data at t on API side corresponds to
 # production / consumption from t to t+1
 
-# http://br.so-ups.ru is not available outside Russia (sometimes?), use a reverse proxy in Russia
-HOST = "https://858127-cc16935.tmweb.ru"
+# Only reachable from Russia. Its certificate is from System Operator's own CA.
+HOST = "https://br.so-ups.ru"
 BASE_EXCHANGE_URL = f"{HOST}/webapi/api/flowDiagramm/GetData?"
 
 MAP_GENERATION_1 = {
@@ -76,6 +77,7 @@ TIMEZONE = ZoneInfo("Europe/Moscow")
 
 
 @refetch_frequency(timedelta(hours=24))
+@use_proxy(country_code="RU")
 def fetch_production(
     zone_key: ZoneKey,
     session: Session | None = None,
@@ -83,7 +85,8 @@ def fetch_production(
     logger: Logger = getLogger(__name__),
 ) -> list[dict] | dict:
     """Fetch production data for Russian zones (1st and 2nd synchronous zones)."""
-    session = session or Session()
+    # Some of the proxy's exit IPs fail now and then, and each retry gets another.
+    session = mount_retry(session or Session())
 
     # Zone configuration
     zone_key_price_zone_mapper = {
@@ -176,6 +179,7 @@ def response_checker(json_content) -> bool:
     return non_zero
 
 
+@use_proxy(country_code="RU")
 def fetch_exchange(
     zone_key1: str,
     zone_key2: str,
@@ -187,7 +191,7 @@ def fetch_exchange(
     today = target_datetime if target_datetime else datetime.now(UTC)
 
     date = today.date().isoformat()
-    r = session or Session()
+    r = mount_retry(session or Session())
     DATE = f"Date={date}"
 
     exchange_urls = []
