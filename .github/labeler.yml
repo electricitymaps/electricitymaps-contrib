@@ -9,7 +9,7 @@ dependencies:
 
 tests:
   - changed-files:
-      - any-glob-to-any-file: ['tests/**/*', 'parsers/test/**/*']
+      - any-glob-to-any-file: ['tests/**/*', 'electricitymap/**/tests/**/*']
 
 javascript:
   - changed-files:
@@ -20,14 +20,8 @@ python:
       - any-glob-to-any-file: '**/*.py'
 
 parser:
-  - all:
-      - changed-files:
-          - any-glob-to-any-file: 'parsers/**/*'
-          - all-globs-to-all-files: '!parsers/archive/**/*'
-
-archived parser:
   - changed-files:
-      - any-glob-to-any-file: 'parsers/archive/**/*'
+      - any-glob-to-any-file: 'electricitymap/contrib/parsers/**/*'
 
 capacity parser:
   - changed-files:
