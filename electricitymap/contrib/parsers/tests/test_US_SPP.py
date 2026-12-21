@@ -1,10 +1,10 @@
 import logging
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-from pandas import read_pickle
+from pandas import DataFrame, read_pickle
 from requests_mock import GET
 from testfixtures import LogCapture
 
@@ -111,3 +111,26 @@ def test_fetch_exchange_with_past_target_reads_historical_data():
             target_datetime=datetime(2024, 1, 1, tzinfo=UTC),
         )
     assert result == ["historical"]
+
+
+def test_fetch_exchange_within_last_day_reads_live_data():
+    with (
+        patch.object(US_SPP, "fetch_live_exchange", return_value=["live"]),
+        patch.object(US_SPP, "fetch_historical_exchange", return_value=["historical"]),
+    ):
+        result = US_SPP.fetch_exchange(
+            ZoneKey("US-CENT-SWPP"),
+            ZoneKey("US-SW-PNM"),
+            target_datetime=datetime.now(tz=UTC) - timedelta(hours=2),
+        )
+    assert result == ["live"]
+
+
+def test_fetch_historical_exchange_with_empty_file_returns_no_data():
+    with patch.object(US_SPP, "get_data", return_value=DataFrame()):
+        result = US_SPP.fetch_historical_exchange(
+            ZoneKey("US-CENT-SWPP"),
+            ZoneKey("US-SW-PNM"),
+            target_datetime=datetime(2026, 12, 1, tzinfo=UTC),
+        )
+    assert result == []

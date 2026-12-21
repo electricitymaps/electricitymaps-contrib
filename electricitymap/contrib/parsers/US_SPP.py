@@ -378,6 +378,9 @@ def fetch_historical_exchange(
     file_url = f"{US_PROXY}/file-browser-api/download/historical-tie-flow?{HOST_PARAMETER}&path={filename}"
 
     data = get_data(file_url, session)
+    # The monthly files for recent months can still be empty
+    if data.empty:
+        return []
 
     data["GMTTIME"] = pd.to_datetime(data["GMTTIME"], utc=True)
     data = data.loc[
@@ -431,6 +434,8 @@ def fetch_exchange(
     now = datetime.now(tz=UTC)
     if target_datetime is None or target_datetime > now:
         target_datetime = now
+    # The live file covers roughly the last 24 hours
+    if target_datetime > now - timedelta(days=1):
         exchanges = fetch_live_exchange(
             zone_key1, zone_key2, session, target_datetime, logger
         )
