@@ -13,6 +13,7 @@ from electricitymap.contrib.lib.models.event_lists import (
 )
 from electricitymap.contrib.lib.models.events import ProductionMix, StorageMix
 from electricitymap.contrib.parsers.lib.config import refetch_frequency
+from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.parsers.lib.utils import get_token
 from electricitymap.contrib.types import ZoneKey
 
@@ -39,17 +40,29 @@ DATASET_REAL_TIME = "eco2mix-national-tr"  # API called is Données éCO2mix nat
 DATASET_CONSOLIDATED = "eco2mix-national-cons-def"  # API called is Données éCO2mix nationales consolidées et définitives
 
 
-DELTA_15 = timedelta(minutes=15)
 TZ = ZoneInfo("Europe/Paris")
 SOURCE = "opendata.reseaux-energies.fr"
 
-# Fetch one extra quarter-hour on each side of the requested window so the 30-min
-# reindex buckets at the window edges always contain both of their quarter-hour
-# points. Without this a boundary bucket gets averaged from a single point on
-# some refetches and from two points on others, making the stored value flip
-# back and forth (data churn). The padding is trimmed off after reindexing.
-WINDOW_PADDING = DELTA_15
-# 24h + padding at 1/4h granularity is ~98 points; keep headroom so the response
+# éCO2mix stamps each value with the end of the interval it covers: real-time rows
+# every 15 minutes, consolidated and definitive rows every 30 minutes. Solar
+# production confirms it: read as interval ends, its daily centre of mass falls on
+# solar noon. Subtracting a row's interval gives the start of the interval, which
+# is the timestamp we store.
+INTERVAL_BY_NATURE = {
+    "Données temps réel": timedelta(minutes=15),
+    "Données consolidées": timedelta(minutes=30),
+    "Données définitives": timedelta(minutes=30),
+}
+# All datasets are stored at 30-min granularity, the step of the consolidated data.
+BUCKET = timedelta(minutes=30)
+
+# The values of the 30-min bucket starting at T are stamped up to T+30, so the
+# query reaches 30 minutes past the requested window. Without this the last bucket
+# would be averaged from one quarter-hour on some refetches and from two on others,
+# making its stored value flip back and forth (data churn). Buckets outside the
+# requested window are trimmed off after reindexing.
+QUERY_END_PADDING = BUCKET
+# 24h + padding at 1/4h granularity is ~99 points; keep headroom so the response
 # is never truncated (a truncated edge would itself cause churn).
 API_ROWS = 200
 
@@ -108,22 +121,25 @@ def request_data(
 
 
 def reindex_data(df_to_reindex: pd.DataFrame) -> pd.DataFrame:
-    """Reindex data to get averaged half-hourly values instead of quart-hourly values. This is done to ensure consistency between the historical set (1/2 hourly granularity) and the real-time set (1/4 hourly granularity)"""
-    df_to_reindex = df_to_reindex.copy()
-    # Round dates to the lower bound with 30 minutes granularity
-    df_to_reindex["datetime"] = pd.to_datetime(
-        df_to_reindex["date_heure"]
-    ).dt.tz_convert(TZ)
-    df_to_reindex["datetime_30"] = df_to_reindex["datetime"].apply(
-        lambda x: x if x.minute in [0, 30] else x - DELTA_15
-    )
+    """Average the rows into 30-min buckets indexed by the start of each bucket.
 
-    # Average data points corresponding to the same time with 30 min granularity
-    df_reindexed = (
-        df_to_reindex.groupby("datetime_30").mean(numeric_only=True).reset_index()
-    )
-    df_reindexed = df_reindexed.rename(columns={"datetime_30": "date_heure"})
-    return df_reindexed.set_index("date_heure")
+    A row's `date_heure` is the end of its interval (see INTERVAL_BY_NATURE). The
+    real-time quarter-hours ending at T+15 and T+30 make up the bucket starting at
+    T; a consolidated or definitive row ending at T+30 is that bucket on its own.
+    """
+    df_to_reindex = df_to_reindex.copy()
+    interval = df_to_reindex["nature"].map(INTERVAL_BY_NATURE)
+    if interval.isna().any():
+        unknown = sorted(set(df_to_reindex.loc[interval.isna(), "nature"]))
+        raise ParserException(
+            parser="FR.py",
+            message=f"Unknown éCO2mix data nature {unknown}, cannot tell its interval",
+        )
+    interval_end = pd.to_datetime(df_to_reindex["date_heure"], utc=True)
+    interval_start = interval_end - pd.to_timedelta(interval)
+    # Floor in UTC: flooring local time fails on the ambiguous hour at the end of DST.
+    df_to_reindex["date_heure"] = interval_start.dt.floor(BUCKET).dt.tz_convert(TZ)
+    return df_to_reindex.groupby("date_heure").mean(numeric_only=True)
 
 
 @refetch_frequency(timedelta(days=1))
@@ -134,9 +150,7 @@ def fetch_production(
     logger: Logger = getLogger(__name__),
 ) -> list:
     window_start, window_end = _window_bounds(target_datetime)
-    df_production = get_data(
-        window_start - WINDOW_PADDING, window_end + WINDOW_PADDING, session
-    )
+    df_production = get_data(window_start, window_end + QUERY_END_PADDING, session)
     # filter out desired columns and convert values to float
     value_columns = list(MAP_GENERATION.keys())
     missing_fuels = [v for v in value_columns if v not in df_production.columns]
@@ -148,13 +162,13 @@ def fetch_production(
         mf_str = ", ".join(missing_fuels)
         logger.warning(f"Fuels [{mf_str}] are not present in the API response")
 
-    df_production = df_production.loc[:, ["date_heure"] + present_fuels]
+    df_production = df_production.loc[:, ["date_heure", "nature"] + present_fuels]
     df_production[present_fuels] = df_production[present_fuels].astype(float)
 
     # reindex df_production to get 1/2 hourly values
     df_production_reindexed = reindex_data(df_production)
     df_production_reindexed = df_production_reindexed.dropna(how="any", axis=0)
-    # Trim the padding: keep only buckets inside the originally requested window.
+    # Trim the padding: keep only buckets that start inside the requested window.
     # The padding above guaranteed these boundary buckets were averaged from both
     # of their quarter-hour points, so the value no longer depends on where the
     # fetch window edge happened to fall.
@@ -196,10 +210,8 @@ def fetch_consumption(
     logger: Logger = getLogger(__name__),
 ) -> list:
     window_start, window_end = _window_bounds(target_datetime)
-    df_consumption = get_data(
-        window_start - WINDOW_PADDING, window_end + WINDOW_PADDING, session
-    )
-    df_consumption = df_consumption[["date_heure", "consommation"]].dropna()
+    df_consumption = get_data(window_start, window_end + QUERY_END_PADDING, session)
+    df_consumption = df_consumption[["date_heure", "nature", "consommation"]].dropna()
 
     # reindex df_consumption to get 1/2 hourly values
     df_consumption_reindexed = reindex_data(df_consumption)
