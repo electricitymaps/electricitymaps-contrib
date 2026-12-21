@@ -11,3 +11,10 @@ For Europe, the methodology for calculating emission factors is detailed in our 
 
 For Switzerland, the lifecycle emission factors for hydro, nuclear and wind are computed from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026, published by the Swiss Federal Office for the Environment (FOEN/BAFU) and available on [openLCA Nexus](https://nexus.openlca.org/database/BAFU) under its [Terms of Use](https://www.bafu.admin.ch/dam/en/sd-web/-9ZObeMCZy8A/BAFU-20XY%20Terms%20of%20Use_EN%201.pdf).
 Source: "Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026".
+
+For Turkey, the geothermal emission factors come from plant measurements:
+
+- 2015 onwards: the average of 12 geothermal power plants reported in Herrera Martinez, A., Groenenberg, H., Noothout, P., Koornneef, J., Baloğlu, T., Rencberoğlu, G., Ozbulak, O. and Akın, S. (2016), "Assessing the use of CO2 from natural sources for commercial purposes in Turkey", EBRD Report, as cited in the World Bank's [Live Wire 2021/118, "Understanding CO2 Emissions from Geothermal Power Generation in Turkey"](https://documents1.worldbank.org/curated/en/619321627632176391/pdf/Understanding-CO2-Emissions-from-Geothermal-Power-Generation-in-Turkey.pdf).
+- 2019 onwards: the capacity-weighted average of 14 plants measured in August 2019 in Akın, S., Orucu, Y. and Fridriksson, T. (2020), ["Characterizing the Declining CO2 Emissions from Turkish Geothermal Power Plants"](https://pangea.stanford.edu/ERE/db/GeoConf/papers/SGW/2020/Akin.pdf), Proceedings, 45th Workshop on Geothermal Reservoir Engineering, Stanford University.
+
+The lifecycle factors add the IPCC 2014 geothermal life-cycle median (38 gCO2eq/kWh) to these direct factors.
