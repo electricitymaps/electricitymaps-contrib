@@ -7,7 +7,6 @@ from electricitymap.contrib.parsers.KPX import (
     HISTORICAL_PRODUCTION_URL,
     REAL_TIME_URL,
     fetch_consumption,
-    fetch_price,
     fetch_production,
 )
 from electricitymap.contrib.types import ZoneKey
