@@ -16,11 +16,20 @@ from electricitymap.contrib.parsers.IN import (
 
 file_path = Path(__file__).parent / "mocks" / "IN" / "08.04.25_NLDC_PSP.xls"
 content = file_path.read_bytes()
+# Since the 2026-12-04 report, the generation table is titled "Source-wise Generation".
+content_source_wise = (
+    Path(__file__).parent / "mocks" / "IN" / "08.12.26_NLDC_PSP.xls"
+).read_bytes()
 
 
 def test_parse_daily_total_production_grid_india_report():
     result = parse_daily_total_production_grid_india_report(content)
     assert result == 5404120.0
+
+
+def test_parse_daily_total_production_grid_india_report_source_wise_title():
+    result = parse_daily_total_production_grid_india_report(content_source_wise)
+    assert result == 5166210.0
 
 
 def test_parse_total_production_15min_grid_india_report():

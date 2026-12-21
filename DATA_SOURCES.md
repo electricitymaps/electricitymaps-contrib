@@ -5,7 +5,7 @@
 Real-time electricity data is obtained using [parsers](https://github.com/electricitymaps/electricitymaps-contrib/tree/master/parsers).
 &nbsp;<details><summary>Click to see the full list of sources</summary>
 
-- Åland: [Kraftnät Åland](http://www.kraftnat.ax/text2.con?iPage=28&iLan=1)
+- Åland: [Kraftnät Åland](https://kraftnat.ax/driftcentralen/). The live chart shows wind and fossil generation. The previous-day and previous-month summaries also list categories for biomass generation and surplus solar energy fed into the grid.
 - Argentina: [Cammesa](http://portalweb.cammesa.com/Memnet1/default.aspx)
 - Armenia: [Armenian Energy Power System Operator](http://epso.am/poweren.htm)
 - Aruba: [WEB Aruba](https://www.webaruba.com/renewable-energy-dashboard/aruba) ([JSON](https://www.webaruba.com/renewable-energy-dashboard/app/rest/results.json))
@@ -144,7 +144,7 @@ Real-time electricity data is obtained using [parsers](https://github.com/electr
   - PJM (US-MIDA-PJM): [PJM](http://www.pjm.com/markets-and-operations.aspx)
   - Puerto Rico (PR): [AEEPR](https://aeepr.com/#/operacion)
   - Southwest Power Pool (US-CENT-SWPP): [SPP](https://portal.spp.org/integrated-marketplace)
-- Uruguay: [UTE](https://apps.ute.com.uy/SgePublico/ConsPotenciaGeneracionArbolXFuente.aspx)
+- Uruguay: [ADME](https://pronos.adme.com.uy/gpf.php)
 - Vietnam: [EVN](https://www.nldc.evn.vn/)
   &nbsp;</details>
 
@@ -470,13 +470,14 @@ Cross-border transmission capacities between the zones are centralized in the [c
 - Åland ⇄ Finland: ["Gustavskablen": 10 MW + "ÅL-Link": 100 MW](https://kraftnat.ax/stamnatet/)
 - Albania ⇄ Greece: [533 MW](https://ec.europa.eu/energy/sites/ener/files/documents/2nd_report_ic_with_neighbouring_countries_b5.pdf)
 - Andorra ⇄ Spain: [125 MW](https://www.ree.es/sites/default/files/publication/2022/05/downloadable/inf_sis_elec_ree_2020_0EN_0.pdf)
+- Argentina ⇄ Uruguay: ["Salto Grande": 2000 MW](https://portal.ute.com.uy/sites/default/files/noticias/Situaci%C3%B3n%20actual%20evoluci%C3%B3n%20reciente%20y%20perspectivas%20de%20UTE.pdf#page=7)
 - Australia (New South Wales) ⇄ Australia (Queensland) ["QNI": 700MW (NSW -> QLD) 1200MW (QLD -> NSW)](https://en.wikipedia.org/wiki/Queensland_%E2%80%93_New_South_Wales_Interconnector) and ["N-Q-MNSP1": 180MW](https://www.aemo.com.au/-/media/Files/Electricity/NEM/Security_and_Reliability/Congestion-Information/2017/Interconnector-Capabilities.pdf)
 - Australia (Victoria) ⇄ Australia (New South Wales) ["VIC1-NSW1": 1600MW (VIC -> NSW) 1350MW (NSW -> VIC)](https://www.aemo.com.au/-/media/Files/Electricity/NEM/Security_and_Reliability/Congestion-Information/2017/Interconnector-Capabilities.pdf) and ["VNI": 170MW](https://www.transgrid.com.au/what-we-do/projects/current-projects/Victoria%20to%20NSW%20Interconnector)
 - Australia (Victoria) ⇄ Australia (South Australia) ["Heywood interconnector": 650 MW](https://en.wikipedia.org/wiki/Heywood_interconnector) and ["Murraylink": 220MW](https://en.wikipedia.org/wiki/Murraylink)
 - Australia (Victoria) ⇄ Australia (Tasmania): ["Basslink": 500 MW (regular) or 630 MW (temporarily)](https://en.wikipedia.org/wiki/Basslink)
 - Belgium ⇄ Germany ["Alegro": 1000MW](https://www.elia.be/en/infrastructure-and-projects/infrastructure-projects/alegro?clang=en)
 - [Bosnia and Herzegovina ⇄ Croatia](https://op.europa.eu/en/publication-detail/-/publication/785f224b-93cd-11e9-9369-01aa75ed71a1/language-en?WT.mc_id=Searchresult&WT.ria_c=37085&WT.ria_f=3608&WT.ria_ev=sea)
-- [Brazil (South) ⇄ Uruguay](https://www.cigre.org/userfiles/files/Community/NC/2018_National-power-system_Brazil.pdf#page=4)
+- Brazil (South) ⇄ Uruguay: ["Melo": 500 MW + "Rivera": 70 MW](https://ute.com.uy/sites/default/files/generico/UTE%20en%20CIFRAS%202025.pdf#page=1)
 - Bulgaria ⇄ Greece: [700 MW](https://ibex.bg/markets/dam/cross-zonal-capacities/)
 - Bulgaria ⇄ North Macedonia [950 MW](https://ec.europa.eu/energy/sites/ener/files/documents/2nd_report_ic_with_neighbouring_countries_b5.pdf)
 - Bulgaria ⇄ Turkey [2485 MW](https://ec.europa.eu/energy/sites/ener/files/documents/2nd_report_ic_with_neighbouring_countries_b5.pdf)
@@ -541,6 +542,7 @@ A ⇉ B: unidirectional operation, only with power flow "from A to B"
 - Nicaragua: [CNDC](http://www.cndc.org.ni/)
 - Singapore: [EMC](https://www.emcsg.com)
 - Turkey: [EPIAS](https://seffaflik.epias.com.tr/transparency/piyasalar/gop/ptf.xhtml)
+- Uruguay: [ADME](https://www.adme.com.uy/controlpanel.php)
 - Other: [ENTSO-E](https://transparency.entsoe.eu/transmission-domain/r2/dayAheadPrices/show)
 
 ### Real-time weather data sources
