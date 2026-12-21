@@ -3,6 +3,7 @@ bounding_box:
     - 35.87135845199824
   - - -5.278463534102098
     - 35.92262502599443
+can_have_zero_production: true
 capacity:
   gas:
     - datetime: '2017-01-01'
