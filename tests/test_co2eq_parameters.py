@@ -414,12 +414,15 @@ class CO2eqParametersLifecycle(BaseClasses.CO2eqParametersDirectAndLifecycleBase
         # For lifecycle emissions, this should not be zero.
         # Geothermal upper bound accommodates Turkish fields with CO2-rich fluids
         # (TR 2015: 925).
+        # Hydro lower bound and nuclear/wind upper bounds accommodate the Swiss
+        # plant-level LCA factors (CH BAFU:2026: hydro 4.53, nuclear 14.58,
+        # wind 17.26).
         "geothermal": (30, 1000),
-        "hydro": (10, 25),
-        "nuclear": (4, 12),
+        "hydro": (4, 25),
+        "nuclear": (4, 15),
         "biomass": (0.4, 1300),
         "solar": (25, 45),
-        "wind": (10, 13),
+        "wind": (10, 18),
         # Storage: emissions are counted at discharge time, should always be zero.
         "battery charge": (0, 0),
         "hydro charge": (0, 0),
