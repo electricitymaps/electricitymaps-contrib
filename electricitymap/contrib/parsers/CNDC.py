@@ -2,6 +2,7 @@
 
 from datetime import datetime, timedelta
 from logging import Logger, getLogger
+from statistics import fmean
 from zoneinfo import ZoneInfo
 
 from requests import Session
@@ -151,8 +152,10 @@ def parser_production_breakdown(
         ]
         if len(valid) < (2 if final else 4):
             continue
+        # fmean sums exactly, so means on a rounding tie round the same way on
+        # every Python version; sum() changed its float summation in 3.12.
         total, thermo, hydro, solar, wind, bagasse = (
-            round(sum(values) / len(valid), 3) for values in zip(*valid, strict=True)
+            round(fmean(values), 3) for values in zip(*valid, strict=True)
         )
 
         unknown_value = round(total - thermo - hydro - solar - wind - bagasse, 3)
