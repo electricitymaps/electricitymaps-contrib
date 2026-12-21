@@ -6,7 +6,7 @@ from electricitymap.contrib.types import ZoneKey
 
 def test_production(requests_mock, session, snapshot):
     with open(
-        "electricitymap/contrib/parsers/tests/mocks/TAIPOWER/genary.json", "rb"
+        "electricitymap/contrib/parsers/tests/mocks/TAIPOWER/open_data.json", "rb"
     ) as mock_file:
         requests_mock.register_uri(
             GET,
