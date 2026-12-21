@@ -5,7 +5,7 @@
 Real-time electricity data is obtained using [parsers](https://github.com/electricitymaps/electricitymaps-contrib/tree/master/parsers).
 &nbsp;<details><summary>Click to see the full list of sources</summary>
 
-- Åland: [Kraftnät Åland](http://www.kraftnat.ax/text2.con?iPage=28&iLan=1)
+- Åland: [Kraftnät Åland](https://kraftnat.ax/driftcentralen/). The live chart shows wind and fossil generation. The previous-day and previous-month summaries also list categories for biomass generation and surplus solar energy fed into the grid.
 - Argentina: [Cammesa](http://portalweb.cammesa.com/Memnet1/default.aspx)
 - Armenia: [Armenian Energy Power System Operator](http://epso.am/poweren.htm)
 - Aruba: [WEB Aruba](https://www.webaruba.com/renewable-energy-dashboard/aruba) ([JSON](https://www.webaruba.com/renewable-energy-dashboard/app/rest/results.json))
@@ -127,7 +127,7 @@ Real-time electricity data is obtained using [parsers](https://github.com/electr
 - Spain (Melilla): [REE](https://demanda.ree.es/visiona/sistema/melilla5m/)
 - Sweden: [ENTSOE](https://transparency.entsoe.eu/content/static_content/Static%20content/web%20api/Guide.html)
 - Saudi Arabia: [GCCIA](https://www.gccia.com.sa/)
-- Sri Lanka: [Ceylon Electricity Board](https://cebcare.ceb.lk/gensum/details)
+- Sri Lanka: [National System Operator](https://edlcare.edl.lk/gensum/details)
 - Switzerland: [ENTSOE](https://transparency.entsoe.eu/content/static_content/Static%20content/web%20api/Guide.html)
 - Taiwan: [TAIPOWER](http://www.taipower.com.tw/d006/loadGraph/loadGraph/genshx_.html)
 - Thailand: [EGAT](https://www.sothailand.com/sysgen/egat/)
@@ -144,7 +144,7 @@ Real-time electricity data is obtained using [parsers](https://github.com/electr
   - PJM (US-MIDA-PJM): [PJM](http://www.pjm.com/markets-and-operations.aspx)
   - Puerto Rico (PR): [AEEPR](https://aeepr.com/#/operacion)
   - Southwest Power Pool (US-CENT-SWPP): [SPP](https://portal.spp.org/integrated-marketplace)
-- Uruguay: [UTE](https://apps.ute.com.uy/SgePublico/ConsPotenciaGeneracionArbolXFuente.aspx)
+- Uruguay: [ADME](https://pronos.adme.com.uy/gpf.php)
 - Vietnam: [EVN](https://www.nldc.evn.vn/)
   &nbsp;</details>
 
@@ -412,7 +412,10 @@ For many European countries, data is available from [ENTSO-E](https://transparen
   - Wind, Solar: [REE](http://www.ree.es/sites/default/files/11_PUBLICACIONES/Documentos/Renovables-2016-v3.pdf)
 - Spain (Ceuta): [REE](https://www.ree.es/es/datos/generacion/potencia-instalada)
 - Spain (Melilla): [REE](https://www.ree.es/es/datos/generacion/potencia-instalada)
-- Sri Lanka: [Ceylon Electricity Board](https://ceb.lk/front_img/img_reports/1636539187LTGEP_2022-2041_Web_compressed.pdf 'Renewable installed capacity taken from Figure 1.13 (private-owned) and Table 2.1 (government-owned hydro), except for biomass, where the higher figure mentioned in the section "5.4 Other Renewable Energy Development" was used. Together, these add up to within 1 MW of the stated total renewable capacity of 2,447 MW (which is mentioned in e.g. "1.4.2.1 Overview"). Solar includes rooftop solar.  Thermal capactity taken from "2.2 Thermal Generation". Thermal Electricity generation is only from coal and oil, see Figure 1.14. According to ["CEB - ANNUAL REPORT 2020" page 18 (20 in PDF)](https://ceb.lk/front_img/img_reports/164887150703-CEB-Annual_Report-2020-English.pdf), the 900MW Lakvijaya plant is the only coal plant in Sri Lanka, implying the others are oil-fired. Installed capacity figures do not add up exactly to the 2,168 MW mentioned in the opening paragraph; I went with the combined total nameplate capacity from Table 2.5 (government-owned) and Table 2.6 (private-owned), adding up to 2197.9 MW. Then I put 900MW under coal and categorized the remainder as oil.  Pumped hydro is mentioned as being planned/investigated in several places, but currently isn\'t deployed. The same goes for battery storage.  Sri Lanka has no nuclear power plants. A report has been commissioned to investigate the possibility, see 4.2 (v).')
+- Sri Lanka
+  - Battery storage: [BESS News](https://bessnews.com/projects/2026/09/28/storex-anuradhapura-sri-lanka-bess-10mw-40mwh-national-grid-2026)
+  - Biomass, Coal, Hydro, Solar, Wind: [PUCSL](https://www.pucsl.gov.lk/wp-content/uploads/2026/04/Renewable-Generation-Report-Q4-2025.pdf)
+  - Oil: [Ember](https://ember-energy.org/data/yearly-electricity-data/) (before 2026), [PUCSL Renewable Generation Report](https://www.pucsl.gov.lk/wp-content/uploads/2026/08/Renewable-Generation-Report-2026-1st-Quarter.pdf), [PUCSL LTPSDP](https://www.pucsl.gov.lk/wp-content/uploads/2026/08/LTPSDP-Interim-Report-2027_2029-V2.pdf)
 - Sweden: [SVK](https://www.svk.se/siteassets/om-oss/rapporter/2023/kraftbalansen-pa-den-svenska-elmarknaden-rapport-2023.pdf)
 - Switzerland
   - Hydro: [BEF](https://www.bfe.admin.ch/bfe/de/home/versorgung/statistik-und-geodaten/geoinformation/geodaten/wasser/statistik-der-wasserkraftanlagen.html)
@@ -467,13 +470,14 @@ Cross-border transmission capacities between the zones are centralized in the [c
 - Åland ⇄ Finland: ["Gustavskablen": 10 MW + "ÅL-Link": 100 MW](https://kraftnat.ax/stamnatet/)
 - Albania ⇄ Greece: [533 MW](https://ec.europa.eu/energy/sites/ener/files/documents/2nd_report_ic_with_neighbouring_countries_b5.pdf)
 - Andorra ⇄ Spain: [125 MW](https://www.ree.es/sites/default/files/publication/2022/05/downloadable/inf_sis_elec_ree_2020_0EN_0.pdf)
+- Argentina ⇄ Uruguay: ["Salto Grande": 2000 MW](https://portal.ute.com.uy/sites/default/files/noticias/Situaci%C3%B3n%20actual%20evoluci%C3%B3n%20reciente%20y%20perspectivas%20de%20UTE.pdf#page=7)
 - Australia (New South Wales) ⇄ Australia (Queensland) ["QNI": 700MW (NSW -> QLD) 1200MW (QLD -> NSW)](https://en.wikipedia.org/wiki/Queensland_%E2%80%93_New_South_Wales_Interconnector) and ["N-Q-MNSP1": 180MW](https://www.aemo.com.au/-/media/Files/Electricity/NEM/Security_and_Reliability/Congestion-Information/2017/Interconnector-Capabilities.pdf)
 - Australia (Victoria) ⇄ Australia (New South Wales) ["VIC1-NSW1": 1600MW (VIC -> NSW) 1350MW (NSW -> VIC)](https://www.aemo.com.au/-/media/Files/Electricity/NEM/Security_and_Reliability/Congestion-Information/2017/Interconnector-Capabilities.pdf) and ["VNI": 170MW](https://www.transgrid.com.au/what-we-do/projects/current-projects/Victoria%20to%20NSW%20Interconnector)
 - Australia (Victoria) ⇄ Australia (South Australia) ["Heywood interconnector": 650 MW](https://en.wikipedia.org/wiki/Heywood_interconnector) and ["Murraylink": 220MW](https://en.wikipedia.org/wiki/Murraylink)
 - Australia (Victoria) ⇄ Australia (Tasmania): ["Basslink": 500 MW (regular) or 630 MW (temporarily)](https://en.wikipedia.org/wiki/Basslink)
 - Belgium ⇄ Germany ["Alegro": 1000MW](https://www.elia.be/en/infrastructure-and-projects/infrastructure-projects/alegro?clang=en)
 - [Bosnia and Herzegovina ⇄ Croatia](https://op.europa.eu/en/publication-detail/-/publication/785f224b-93cd-11e9-9369-01aa75ed71a1/language-en?WT.mc_id=Searchresult&WT.ria_c=37085&WT.ria_f=3608&WT.ria_ev=sea)
-- [Brazil (South) ⇄ Uruguay](https://www.cigre.org/userfiles/files/Community/NC/2018_National-power-system_Brazil.pdf#page=4)
+- Brazil (South) ⇄ Uruguay: ["Melo": 500 MW + "Rivera": 70 MW](https://ute.com.uy/sites/default/files/generico/UTE%20en%20CIFRAS%202025.pdf#page=1)
 - Bulgaria ⇄ Greece: [700 MW](https://ibex.bg/markets/dam/cross-zonal-capacities/)
 - Bulgaria ⇄ North Macedonia [950 MW](https://ec.europa.eu/energy/sites/ener/files/documents/2nd_report_ic_with_neighbouring_countries_b5.pdf)
 - Bulgaria ⇄ Turkey [2485 MW](https://ec.europa.eu/energy/sites/ener/files/documents/2nd_report_ic_with_neighbouring_countries_b5.pdf)
@@ -538,6 +542,7 @@ A ⇉ B: unidirectional operation, only with power flow "from A to B"
 - Nicaragua: [CNDC](http://www.cndc.org.ni/)
 - Singapore: [EMC](https://www.emcsg.com)
 - Turkey: [EPIAS](https://seffaflik.epias.com.tr/transparency/piyasalar/gop/ptf.xhtml)
+- Uruguay: [ADME](https://www.adme.com.uy/controlpanel.php)
 - Other: [ENTSO-E](https://transparency.entsoe.eu/transmission-domain/r2/dayAheadPrices/show)
 
 ### Real-time weather data sources

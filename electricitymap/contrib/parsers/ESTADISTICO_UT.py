@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from logging import Logger, getLogger
 from zoneinfo import ZoneInfo
 
+import demjson3
 from bs4 import BeautifulSoup
 from requests import Session
 
@@ -12,7 +13,7 @@ from electricitymap.contrib.lib.models.event_lists import (
     ProductionBreakdownList,
     ProductionMix,
 )
-from electricitymap.contrib.parsers.lib.config import refetch_frequency
+from electricitymap.contrib.parsers.lib.config import refetch_frequency, use_proxy
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.types import ZoneKey
 
@@ -86,13 +87,14 @@ def _fetch_data(session: Session, target_datetime: datetime | None = None) -> di
     #
     # Note that:
     # - <content> is wrapped like 0|/*DX*/(<content>)
-    # - <content> is JSON like, but using single quotes instead of double quotes
+    # - <content> is a JavaScript object literal, with single-quoted strings that
+    #   can hold JavaScript escapes JSON doesn't have (e.g. "\-" in free-text
+    #   remarks), so it's decoded as JavaScript
     # - content data can include a result key, and possibly also an error key
     # - the result value is a JSON string
     #
     content_string = data_resp.text[len("0|/*DX*/(") : -len(")")]
-    content_json = content_string.replace('"', r"\"").replace("'", '"')
-    content_data = json.loads(content_json)
+    content_data = demjson3.decode(content_string)
     if content_data.get("error"):
         raise ParserException(
             parser="SV", message=f"Error response returned: {content_data['error']}"
@@ -176,6 +178,7 @@ def _process_data(
 
 
 @refetch_frequency(timedelta(days=1))
+@use_proxy(country_code="SV")
 def fetch_production(
     zone_key: ZoneKey = ZoneKey("SV"),
     session: Session | None = None,

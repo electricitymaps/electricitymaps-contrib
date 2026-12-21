@@ -1,0 +1,8 @@
+[{"data":[
+{"Wind":697.0,"Solar":73.0,"Wood":110.0,"LandfillGas":23.0,"BeginDateMs":1778756065000,"BeginDate":"2026-05-14T06:54:25.000-04:00","NaturalGas":5004.0,"Nuclear":2479.0,"Refuse":299.0,"Renewables":1202.0,"NetImports":2135.0,"Hydro":926.0,"Other":145.0},
+{"Wind":645.0,"Solar":318.0,"Wood":111.0,"LandfillGas":23.0,"BeginDateMs":1778768491000,"BeginDate":"2026-05-14T10:21:31.000-04:00","NaturalGas":4824.0,"Nuclear":2476.0,"Refuse":305.0,"Renewables":1402.0,"NetImports":2573.0,"Hydro":910.0,"Other":2.0},
+{"Wind":635.0,"Solar":308.0,"Wood":109.0,"LandfillGas":23.0,"BeginDateMs":1778768712000,"Batteries":39.0,"BeginDate":"2026-05-14T10:25:12.000-04:00","NaturalGas":4664.0,"Nuclear":2475.0,"Refuse":283.0,"Renewables":1358.0,"NetImports":2684.0,"Hydro":909.0,"Other":3.0},
+{"Wind":638.0,"Solar":293.0,"Wood":109.0,"LandfillGas":23.0,"BeginDateMs":1778770820000,"BeginDate":"2026-05-14T11:00:20.000-04:00","NaturalGas":4870.0,"Nuclear":2476.0,"Refuse":308.0,"Renewables":1371.0,"NetImports":2539.0,"Hydro":911.0,"Other":3.0},
+{"Wind":664.0,"Solar":0.0,"Wood":112.0,"LandfillGas":24.0,"BeginDateMs":1778803548000,"Batteries":484.0,"BeginDate":"2026-05-14T20:05:48.000-04:00","NaturalGas":5195.0,"Nuclear":2635.0,"Refuse":301.0,"Renewables":1101.0,"NetImports":2153.0,"Hydro":1806.0},
+{"NaturalGas":5081.0,"Wind":819.0,"Nuclear":2643.0,"Solar":0.0,"Wood":112.0,"Refuse":311.0,"LandfillGas":23.0,"BeginDateMs":1778810054000,"Renewables":1265.0,"NetImports":2217.0,"BeginDate":"2026-05-14T21:54:14.000-04:00","Hydro":1139.0}
+]}]

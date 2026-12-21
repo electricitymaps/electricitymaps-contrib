@@ -3,8 +3,8 @@ import datetime as dt
 import math
 from abc import ABC, abstractmethod
 from collections.abc import Set
-from datetime import datetime, timedelta, timezone
-from enum import Enum
+from datetime import datetime, timedelta
+from enum import StrEnum
 from logging import Logger
 from typing import Any
 
@@ -20,11 +20,12 @@ from electricitymap.contrib.lib.models.constants import VALID_CURRENCIES
 from electricitymap.contrib.parsers.lib.config import ProductionModes, StorageModes
 from electricitymap.contrib.types import (
     AtcType,
+    DayAheadAuction,
     MarketAgreementType,
     ZoneKey,
 )
 
-LOWER_DATETIME_BOUND = datetime(2000, 1, 1, tzinfo=timezone.utc)
+LOWER_DATETIME_BOUND = datetime(2000, 1, 1, tzinfo=dt.UTC)
 
 
 def _is_naive(t: dt.datetime) -> bool:
@@ -287,7 +288,7 @@ class StorageMix(Mix):
         return storage_mix
 
 
-class EventSourceType(str, Enum):
+class EventSourceType(StrEnum):
     measured = "measured"
     forecasted = "forecasted"
     estimated = "estimated"
@@ -332,8 +333,8 @@ class Event(BaseModel, ABC):
             raise ValueError(f"Date is before 2000, this is not plausible: {v}")
         source_type = values.get("sourceType", EventSourceType.measured)
         future_ok = {EventSourceType.forecasted, EventSourceType.published}
-        if source_type not in future_ok and v.astimezone(timezone.utc) > datetime.now(
-            timezone.utc
+        if source_type not in future_ok and v.astimezone(dt.UTC) > datetime.now(
+            dt.UTC
         ) + timedelta(days=1):
             raise ValueError(
                 f"Date is in the future and this is not a forecasted or published point: {v}"
@@ -600,6 +601,8 @@ class ScheduledExchange(Event):
             raise ValueError(f"Scheduled exchange direction cannot be None: {v}")
         if math.isnan(v):
             raise ValueError(f"Scheduled exchange direction cannot be NaN: {v}")
+        if v < 0:
+            raise ValueError(f"Scheduled exchange direction cannot be negative: {v}")
         # TODO in the future those checks should be performed in the data quality layer.
         if abs(v) > 100000:
             raise ValueError(
@@ -857,8 +860,13 @@ class ProductionBreakdown(AggregatableEvent):
             target_end_datetime,
         ) = ProductionBreakdown._aggregated_fields(df_view)
 
-        production_mix = ProductionMix.merge(
-            [event.production for event in events if event.production is not None]
+        # Events can carry storage only, merging no mixes would give an empty one.
+        production_mix = (
+            ProductionMix.merge(
+                [event.production for event in events if event.production is not None]
+            )
+            if any(event.production is not None for event in events)
+            else None
         )
         storage_mix = StorageMix.merge(
             [event.storage for event in events if event.storage is not None]
@@ -1145,7 +1153,70 @@ class LocationalMarginalPrice(Price):
         }
 
 
-class GridAlertType(str, Enum):
+class DayAheadPrice(Price):
+    """A cleared day-ahead auction price for one MTU.
+
+    auction: the auction that cleared the price. Part of the identity
+        (zone, auction, datetime), since several auctions can clear the same zone and MTU.
+    """
+
+    sourceType: EventSourceType = EventSourceType.published
+    auction: DayAheadAuction
+
+    @validator("datetime", "end_datetime")
+    def _to_utc(cls, v: datetime | None) -> datetime | None:
+        # Runs after the inherited validators, which reject naive values, so every
+        # row leaves the parser in UTC regardless of the source's local timezone.
+        return v.astimezone(dt.UTC) if v is not None else v
+
+    @staticmethod
+    def create(
+        logger: Logger,
+        zoneKey: ZoneKey,
+        auction: DayAheadAuction,
+        datetime: datetime,
+        end_datetime: datetime | None,
+        source: str,
+        price: float | None,
+        currency: str,
+        sourceType: EventSourceType = EventSourceType.published,
+    ) -> "DayAheadPrice | None":
+        try:
+            return DayAheadPrice(
+                zoneKey=zoneKey,
+                auction=auction,
+                datetime=datetime,
+                end_datetime=end_datetime,
+                source=source,
+                price=price,
+                currency=currency,
+                sourceType=sourceType,
+            )
+        except ValidationError as e:
+            logger.error(
+                f"Error(s) creating day-ahead price Event {datetime}: {e}",
+                extra={
+                    "zoneKey": zoneKey,
+                    "datetime": datetime.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "kind": "price day ahead",
+                },
+            )
+            return None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "zoneKey": self.zoneKey,
+            "auction": self.auction,
+            "datetime": self.datetime,
+            "end_datetime": self.end_datetime,
+            "currency": self.currency,
+            "price": self.price,
+            "source": self.source,
+            "sourceType": self.sourceType,
+        }
+
+
+class GridAlertType(StrEnum):
     informational = "informational"
     action = "action"
     undefined = "undefined"
