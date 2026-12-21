@@ -5,13 +5,11 @@ from requests_mock import GET, POST
 
 from electricitymap.contrib.parsers.KPX import (
     HISTORICAL_PRODUCTION_URL,
-    PRICE_URL,
     REAL_TIME_URL,
     fetch_consumption,
     fetch_price,
     fetch_production,
 )
-from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.types import ZoneKey
 
 
