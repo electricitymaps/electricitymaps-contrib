@@ -12,6 +12,51 @@ centroid:
 country: CA
 country_name: Canada
 currency: CAD
+fallbackZoneMixes:
+  _comment: Provincial utility generation in MWh. Combine hydro, wind and solar
+    from table 25-10-0020-01 with petroleum generation from table 25-10-0084-02.
+  _url:
+    - https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510002001
+    - https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510008402
+  powerOriginRatios:
+    - _source: Statistics Canada, 2020
+      datetime: '2020-01-01'
+      value:
+        hydro: 0.9680569
+        oil: 0.0274578
+        wind: 0.0044853
+    - _source: Statistics Canada, 2021
+      datetime: '2021-01-01'
+      value:
+        hydro: 0.9772366
+        oil: 0.0188587
+        wind: 0.0039047
+    - _source: Statistics Canada, 2022
+      datetime: '2022-01-01'
+      value:
+        hydro: 0.9758547
+        oil: 0.0197445
+        wind: 0.0044008
+    - _source: Statistics Canada, 2023
+      datetime: '2023-01-01'
+      value:
+        hydro: 0.9779216
+        oil: 0.0180838
+        wind: 0.0039946
+    - _source: Statistics Canada, 2024
+      datetime: '2024-01-01'
+      value:
+        hydro: 0.9771057
+        oil: 0.0187022
+        solar: 0.0000055
+        wind: 0.0041866
+    - _source: Statistics Canada, 2025 (preliminary)
+      datetime: '2025-01-01'
+      value:
+        hydro: 0.9714626
+        oil: 0.0236762
+        solar: 0.0000063
+        wind: 0.0048549
 has_day_ahead_price_license: False
 hide_day_ahead_price: False
 region: Americas
