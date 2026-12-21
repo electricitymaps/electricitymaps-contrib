@@ -4727,3 +4727,87 @@
     }),
   ])
 # ---
+# name: test_fetch_production
+  list([
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 11, 30, 20, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 11, 30, 21, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 832.893733,
+        'coal': 0.0,
+        'gas': 63.222139,
+        'hydro': 0.0,
+        'oil': 2.793015,
+        'solar': 0.479443,
+        'wind': 668.342113,
+      }),
+      'source': 'energidataservice.dk',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 11, 30, 21, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 11, 30, 22, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 835.23653,
+        'coal': 0.0,
+        'gas': 60.275769,
+        'hydro': 0.0,
+        'oil': 2.849884,
+        'solar': 0.292741,
+        'wind': 727.497911,
+      }),
+      'source': 'energidataservice.dk',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 11, 30, 22, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 11, 30, 23, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 842.836893,
+        'coal': 0.0,
+        'gas': 52.603027,
+        'hydro': 0.0,
+        'oil': 2.870458,
+        'solar': 0.127128,
+        'wind': 697.52373,
+      }),
+      'source': 'energidataservice.dk',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+    dict({
+      'correctedModes': list([
+      ]),
+      'datetime': datetime.datetime(2026, 11, 30, 23, 0, tzinfo=datetime.timezone.utc),
+      'end_datetime': datetime.datetime(2026, 12, 1, 0, 0, tzinfo=datetime.timezone.utc),
+      'production': dict({
+        'biomass': 832.872965,
+        'coal': 0.0,
+        'gas': 50.506173,
+        'hydro': 0.0,
+        'oil': 2.880522,
+        'solar': 0.465379,
+        'wind': 782.196328,
+      }),
+      'source': 'energidataservice.dk',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'storage': dict({
+      }),
+      'zoneKey': 'DK-DK2',
+    }),
+  ])
+# ---

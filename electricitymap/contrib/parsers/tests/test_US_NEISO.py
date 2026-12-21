@@ -1,4 +1,5 @@
 import re
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -8,11 +9,49 @@ from syrupy.extensions.single_file import SingleFileAmberSnapshotExtension
 from electricitymap.contrib.parsers.US_NEISO import (
     fetch_consumption_forecast,
     fetch_exchange,
+    fetch_production,
     fetch_wind_solar_forecasts,
 )
 from electricitymap.contrib.types import ZoneKey
 
 base_path_to_mock = Path("electricitymap/contrib/parsers/tests/mocks/US_NEISO")
+
+
+def test_fetch_production(requests_mock, session, caplog):
+    # Rows from 2026-05-14, the day ISO-NE moved batteries out of "Other" and
+    # into their own "Batteries" key (first row at 10:25 EDT)
+    data = Path(base_path_to_mock, "production_20260514.json")
+    requests_mock.register_uri(
+        POST,
+        "https://www.iso-ne.com/ws/wsclient",
+        text=data.read_text(),
+    )
+
+    production = fetch_production(
+        zone_key=ZoneKey("US-NE-ISNE"),
+        session=session,
+        target_datetime=datetime.fromisoformat("2026-05-14T12:00-04:00"),
+    )
+    battery_and_unknown = {
+        event["datetime"].strftime("%H:%M"): (
+            event["storage"]["battery"],
+            event["production"].get("unknown"),
+        )
+        for event in production
+    }
+
+    assert battery_and_unknown == {
+        # Before the switch, "Other" is battery discharge (negative in storage)
+        "06:54": (-145.0, None),
+        "10:21": (-2.0, None),
+        # From the switch, "Batteries" is battery discharge and "Other" is unknown
+        "10:25": (-39.0, 3.0),
+        # A row can come without "Batteries", without "Other" or without both
+        "11:00": (0.0, 3.0),
+        "20:05": (-484.0, None),
+        "21:54": (0.0, None),
+    }
+    assert "Batteries" not in caplog.text
 
 
 def test_fetch_consumption_forecast(requests_mock, session, snapshot):
