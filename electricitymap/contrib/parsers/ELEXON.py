@@ -14,6 +14,7 @@ import re
 from datetime import UTC, datetime, timedelta
 from logging import Logger, getLogger
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from requests import Response, Session
 
@@ -45,6 +46,15 @@ ELEXON_START_DATE = datetime(
 ELEXON_SOURCE = "elexon.co.uk"
 ESO_NATIONAL_GRID_ENDPOINT = "https://api.neso.energy/api/3/action/datastore_search_sql"
 ESO_SOURCE = "nationalgrideso.com"
+
+# The settlement dates and periods of the NESO Historic Demand Data are local UK
+# time, not UTC. The FAQ of the dataset says: "All times are UK time and for the
+# half hour beginning" and "All values are an average over the half hour":
+# https://www.neso.energy/data-portal/historic-demand-data
+# The files confirm it: the spring clock change day has 46 periods and the
+# autumn one has 50 (2023-03-26 and 2023-10-29 in demanddata_2023.csv).
+# FAQ: https://api.neso.energy/dataset/8f2fe0af-871c-488d-8bad-960426f24601/resource/243ca76a-eefe-419d-a4b5-397073deb100/download/faq-neso.docx
+GB_TIMEZONE = ZoneInfo("Europe/London")
 
 # A specific report to query most recent data (within 1 month time span + forecast ahead)
 ESO_DEMAND_DATA_UPDATE_ID = "177f6fa4-ae49-4182-81ea-0c6b35f26ca6"
@@ -133,14 +143,25 @@ def query_elexon(url: str, session: Session, params: dict) -> list | dict:
 def parse_datetime(
     settlementDate: str | None, settlementPeriod: int | None
 ) -> datetime:
+    """The start of a NESO settlement period, in UTC.
+
+    The settlement date and period are local UK time (see GB_TIMEZONE), and the
+    period is the half hour that begins at the timestamp. Convert the local
+    midnight to UTC first: adding a timedelta to an aware local datetime is wall
+    clock arithmetic, which resolves the periods around the autumn clock change
+    (the repeated hour) incorrectly.
+    """
     if settlementDate is None or settlementPeriod is None:
         raise ParserException(
             parser="ELEXON",
             message="Error fetching data: settlementDate or settlementPeriod is None",
         )
-    parsed_datetime = datetime.strptime(settlementDate, "%Y-%m-%d")
-    parsed_datetime += timedelta(hours=(settlementPeriod - 1) / 2)
-    return parsed_datetime.replace(tzinfo=UTC)
+    local_midnight = datetime.strptime(settlementDate, "%Y-%m-%d").replace(
+        tzinfo=GB_TIMEZONE
+    )
+    return local_midnight.astimezone(UTC) + timedelta(
+        minutes=30 * (settlementPeriod - 1)
+    )
 
 
 def query_IM_exchange(
@@ -244,8 +265,10 @@ def parse_production(
 def _create_eso_historical_demand_index(session: Session) -> dict[int, str]:
     """Get the ids of all historical_demand_data reports"""
     index = {}
+    # The nationalgrideso.com host no longer resolves. The NESO CKAN API serves
+    # the same datapackage, with the id and path of every per-year resource.
     response = session.get(
-        "https://data.nationalgrideso.com/demand/historic-demand-data/datapackage.json"
+        "https://api.neso.energy/api/3/action/datapackage_show?id=historic-demand-data"
     )
     data = response.json()
     pattern = re.compile(r"historic_demand_data_(?P<year>\d+)")
