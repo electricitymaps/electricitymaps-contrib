@@ -53,15 +53,16 @@ INTERVAL_BY_NATURE = {
     "Données consolidées": timedelta(minutes=30),
     "Données définitives": timedelta(minutes=30),
 }
-# All datasets are stored at 30-min granularity, the step of the consolidated data.
-BUCKET = timedelta(minutes=30)
+# The parser outputs one value per 30 minutes, the step of the consolidated data.
+# Real-time quarter-hours are averaged in pairs to reach it.
+OUTPUT_GRANULARITY = timedelta(minutes=30)
 
 # The values of the 30-min bucket starting at T are stamped up to T+30, so the
 # query reaches 30 minutes past the requested window. Without this the last bucket
 # would be averaged from one quarter-hour on some refetches and from two on others,
 # making its stored value flip back and forth (data churn). Buckets outside the
 # requested window are trimmed off after reindexing.
-QUERY_END_PADDING = BUCKET
+QUERY_END_PADDING = OUTPUT_GRANULARITY
 # 24h + padding at 1/4h granularity is ~99 points; keep headroom so the response
 # is never truncated (a truncated edge would itself cause churn).
 API_ROWS = 200
@@ -127,7 +128,6 @@ def reindex_data(df_to_reindex: pd.DataFrame) -> pd.DataFrame:
     real-time quarter-hours ending at T+15 and T+30 make up the bucket starting at
     T; a consolidated or definitive row ending at T+30 is that bucket on its own.
     """
-    df_to_reindex = df_to_reindex.copy()
     interval = df_to_reindex["nature"].map(INTERVAL_BY_NATURE)
     if interval.isna().any():
         unknown = sorted(set(df_to_reindex.loc[interval.isna(), "nature"]))
@@ -138,8 +138,12 @@ def reindex_data(df_to_reindex: pd.DataFrame) -> pd.DataFrame:
     interval_end = pd.to_datetime(df_to_reindex["date_heure"], utc=True)
     interval_start = interval_end - pd.to_timedelta(interval)
     # Floor in UTC: flooring local time fails on the ambiguous hour at the end of DST.
-    df_to_reindex["date_heure"] = interval_start.dt.floor(BUCKET).dt.tz_convert(TZ)
-    return df_to_reindex.groupby("date_heure").mean(numeric_only=True)
+    bucket_start = (
+        interval_start.dt.floor(OUTPUT_GRANULARITY)
+        .dt.tz_convert(TZ)
+        .rename("date_heure")
+    )
+    return df_to_reindex.groupby(bucket_start).mean(numeric_only=True)
 
 
 @refetch_frequency(timedelta(days=1))
