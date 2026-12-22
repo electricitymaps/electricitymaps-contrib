@@ -377,10 +377,10 @@ class CO2eqParametersDirect(BaseClasses.CO2eqParametersDirectAndLifecycleBase):
         "gas": (200, 700),
         "oil": (175, 1700),
         # Low-carbon: direct emissions are usually zero, with some possible exceptions.
-        "geothermal": (
-            0,
-            199,
-        ),  # 80% of geothermal plants emit less than 200 gCO2eq/kWhs
+        # Most geothermal plants emit less than 200 gCO2eq/kWh, but Turkish fields
+        # with CO2-rich fluids average far more (TR 2015: 887, Herrera Martinez
+        # et al. 2016).
+        "geothermal": (0, 1000),
         "hydro": (0, 0),
         "nuclear": (0, 0),
         "solar": (0, 0),
@@ -412,12 +412,17 @@ class CO2eqParametersLifecycle(BaseClasses.CO2eqParametersDirectAndLifecycleBase
         "gas": (350, 900),
         # Low-carbon: generally below 50 gCO2eq/kWh with some exceptions.
         # For lifecycle emissions, this should not be zero.
-        "geothermal": (30, 199),
-        "hydro": (10, 25),
-        "nuclear": (4, 12),
+        # Geothermal upper bound accommodates Turkish fields with CO2-rich fluids
+        # (TR 2015: 925).
+        # Hydro lower bound and nuclear/wind upper bounds accommodate the Swiss
+        # plant-level LCA factors (CH BAFU:2026: hydro 4.53, nuclear 14.58,
+        # wind 17.26).
+        "geothermal": (30, 1000),
+        "hydro": (4, 25),
+        "nuclear": (4, 15),
         "biomass": (0.4, 1300),
         "solar": (25, 45),
-        "wind": (10, 13),
+        "wind": (10, 18),
         # Storage: emissions are counted at discharge time, should always be zero.
         "battery charge": (0, 0),
         "hydro charge": (0, 0),
