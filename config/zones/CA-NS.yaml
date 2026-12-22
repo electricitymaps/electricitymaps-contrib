@@ -88,6 +88,8 @@ fallbackZoneMixes:
         wind: 0.18301042620050328
 has_day_ahead_price_license: False
 hide_day_ahead_price: False
+parsers:
+  consumption: CA_NS.fetch_consumption
 region: Americas
 timezone: America/Halifax
 zone_name: Nova Scotia

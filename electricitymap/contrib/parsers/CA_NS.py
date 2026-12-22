@@ -12,6 +12,7 @@ from electricitymap.contrib.config import ZoneKey
 from electricitymap.contrib.lib.models.event_lists import (
     ExchangeList,
     ProductionBreakdownList,
+    TotalConsumptionList,
 )
 from electricitymap.contrib.lib.models.events import ProductionMix
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
@@ -183,12 +184,78 @@ def fetch_exchange(
     return exchanges.to_list()
 
 
+def _fetch_current_report(
+    session: Session, zone_key: ZoneKey
+) -> tuple[BeautifulSoup, datetime]:
+    """
+    Fetches the OASIS current report and returns it parsed, together with the
+    "Last Updated" time of its "Current System Conditions" section. The report
+    only shows the latest values, so no historical data can be obtained from it.
+    """
+    response = session.get(EXCHANGE_URL)
+    if not response.ok:
+        raise ParserException(
+            PARSER,
+            f"Exception when fetching current report error code: "
+            f"{response.status_code}",
+            zone_key,
+        )
+    soup = BeautifulSoup(response.text, "html.parser")
+
+    try:
+        timestamp = datetime.strptime(
+            soup.find(string="Current System Conditions").find_next("i").string,
+            "%d-%b-%y %H:%M",
+        ).replace(tzinfo=ZoneInfo("America/Halifax"))
+    except (AttributeError, TypeError, ValueError) as error:
+        raise ParserException(
+            PARSER, "unable to extract timestamp", zone_key
+        ) from error
+
+    return soup, timestamp
+
+
+def fetch_consumption(
+    zone_key: ZoneKey = ZONE_KEY,
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list[dict[str, Any]]:
+    """
+    Requests the last known Nova Scotia system load (in MW), reported as "Net Load"
+    in the OASIS current report. The value is a 2-minute average and only the
+    latest one is available.
+    """
+    if target_datetime:
+        raise ParserException(PARSER, "Unable to fetch historical data", zone_key)
+
+    if zone_key != ZONE_KEY:
+        raise ParserException(PARSER, f"Cannot parse zone '{zone_key}'", zone_key)
+
+    soup, timestamp = _fetch_current_report(session or Session(), zone_key)
+    try:
+        load = _find_value(soup, "Net Load")
+    except (AttributeError, TypeError, ValueError) as error:
+        raise ParserException(PARSER, "unable to extract load", zone_key) from error
+
+    consumption = TotalConsumptionList(logger)
+    consumption.append(
+        zoneKey=zone_key,
+        datetime=timestamp,
+        consumption=load,
+        source=SOURCE,
+    )
+    return consumption.to_list()
+
+
 if __name__ == "__main__":
     # Never used by the Electricity Map backend, but handy for testing.
     from pprint import pprint
 
     print("fetch_production() ->")
     pprint(fetch_production())
+    print("fetch_consumption() ->")
+    pprint(fetch_consumption())
     print('fetch_exchange("CA-NS", "CA-NB") ->')
     pprint(fetch_exchange(ZoneKey("CA-NS"), ZoneKey("CA-NB")))
     print('fetch_exchange("CA-NL", "CA-NS") ->')
