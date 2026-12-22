@@ -7,6 +7,7 @@ from datetime import timedelta
 from requests import Session
 from requests.adapters import HTTPAdapter
 from urllib3 import BaseHTTPResponse
+from urllib3.exceptions import MaxRetryError
 from urllib3.util.retry import Retry
 
 # 3 retries on 429 + transient 5xx, 0/2/4 s exponential backoff. urllib3
@@ -58,7 +59,7 @@ class RateLimiter:
 class RateLimitedRetry(Retry):
     """A `Retry` whose retries also go through a `RateLimiter`.
 
-    `Retry-After` is followed up to `max_retry_after`.
+    A `Retry-After` longer than `max_retry_after` ends the retries.
     """
 
     def __init__(
@@ -79,11 +80,17 @@ class RateLimitedRetry(Retry):
             **kwargs,
         )
 
-    def get_retry_after(self, response: BaseHTTPResponse) -> float | None:
-        retry_after = super().get_retry_after(response)
-        if retry_after is None:
-            return None
-        return min(retry_after, self._max_retry_after.total_seconds())
+    def increment(
+        self, method=None, url=None, response=None, error=None, _pool=None, **kwargs
+    ) -> "RateLimitedRetry":
+        retry_after = self.get_retry_after(response) if response else None
+        if (
+            retry_after is not None
+            and retry_after > self._max_retry_after.total_seconds()
+        ):
+            # urllib3 returns the response if `raise_on_status` is False.
+            raise MaxRetryError(_pool, url, error)
+        return super().increment(method, url, response, error, _pool, **kwargs)
 
     def sleep(self, response: BaseHTTPResponse | None = None) -> None:
         super().sleep(response)

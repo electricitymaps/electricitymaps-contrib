@@ -395,7 +395,7 @@ EXCHANGE = f"{BASE_URL}/interchange-data/data/?data[]=value{{}}&frequency=hourly
 RATE_LIMITER = RateLimiter(min_interval=timedelta(hours=1) / 9_000)
 RETRY = RateLimitedRetry(
     RATE_LIMITER,
-    # EIA can ask to wait for hours.
+    # EIA can ask to wait for hours: fail at once instead.
     max_retry_after=timedelta(minutes=1),
     total=3,
     backoff_factor=2,
