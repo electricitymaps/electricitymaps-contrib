@@ -17,15 +17,23 @@ from electricitymap.contrib.types import ZoneKey
 base_path_to_mock = Path("electricitymap/contrib/parsers/tests/mocks/US_NEISO")
 
 
-def test_fetch_production(requests_mock, session, caplog):
-    # Rows from 2026-05-14, the day ISO-NE moved batteries out of "Other" and
-    # into their own "Batteries" key (first row at 10:25 EDT)
-    data = Path(base_path_to_mock, "production_20260514.json")
+def register_wsclient_mock(requests_mock, request_type: str, mock_file: str):
     requests_mock.register_uri(
         POST,
         "https://www.iso-ne.com/ws/wsclient",
-        text=data.read_text(),
+        text=Path(base_path_to_mock, mock_file).read_text(),
+        additional_matcher=lambda request: (
+            f"_nstmp_requestType={request_type}" in request.text
+        ),
     )
+
+
+def test_fetch_production(requests_mock, session, caplog):
+    # Rows from 2026-05-14, the day ISO-NE moved batteries out of "Other" and
+    # into their own "Batteries" key (first row at 10:25 EDT)
+    register_wsclient_mock(requests_mock, "genfuelmix", "production_20260514.json")
+    # Behind-the-meter solar slots for every row but the 21:54 one
+    register_wsclient_mock(requests_mock, "systemload", "systemload_20260514.json")
 
     production = fetch_production(
         zone_key=ZoneKey("US-NE-ISNE"),
@@ -52,6 +60,21 @@ def test_fetch_production(requests_mock, session, caplog):
         "21:54": (0.0, None),
     }
     assert "Batteries" not in caplog.text
+
+    solar = {
+        event["datetime"].strftime("%H:%M"): event["production"]["solar"]
+        for event in production
+    }
+    # Metered solar plus the behind-the-meter solar of the row's 5-minute slot
+    assert solar == {
+        "06:54": 73.0 + 344.0,
+        "10:21": 318.0 + 1743.0,
+        "10:25": 308.0 + 1749.0,
+        "11:00": 293.0 + 1835.0,
+        "20:05": 0.0,
+        "21:54": 0.0,
+    }
+    assert "1 US-NE-ISNE datapoints have no behind-the-meter solar" in caplog.text
 
 
 def test_fetch_consumption_forecast(requests_mock, session, snapshot):

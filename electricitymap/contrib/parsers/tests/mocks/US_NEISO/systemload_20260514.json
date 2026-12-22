@@ -1,0 +1,7 @@
+[{"data":{"actual":[
+{"SystemLoadBtmPv":12116.326,"NativeLoadBtmPv":12106.726,"PumpMw":9.6,"LoadMw":11772.326,"Mw":11762.726,"BeginDate":"2026-05-14T06:50:00.000-04:00"},
+{"SystemLoadBtmPv":13866.393,"NativeLoadBtmPv":13782.993,"PumpMw":83.4,"LoadMw":12123.393,"Mw":12039.993,"BeginDate":"2026-05-14T10:20:00.000-04:00"},
+{"SystemLoadBtmPv":13795.549,"NativeLoadBtmPv":13747.449,"PumpMw":48.1,"LoadMw":12046.549,"Mw":11998.449,"BeginDate":"2026-05-14T10:25:00.000-04:00"},
+{"SystemLoadBtmPv":14010.896,"NativeLoadBtmPv":13901.596,"PumpMw":109.3,"LoadMw":12175.896,"Mw":12066.596,"BeginDate":"2026-05-14T11:00:00.000-04:00"},
+{"SystemLoadBtmPv":13360.475,"NativeLoadBtmPv":13360.475,"PumpMw":0,"LoadMw":13360.475,"Mw":13360.475,"BeginDate":"2026-05-14T20:05:00.000-04:00"}
+]},"namespace":"_nstmp_"}]

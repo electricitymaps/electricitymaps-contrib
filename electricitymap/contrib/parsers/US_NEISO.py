@@ -54,6 +54,8 @@ generation_mapping = {
 # https://isonewswire.com/2026/05/14/batteries-now-reflected-in-real-time-resource-mix-charts-on-iso-express/
 BATTERIES_KEY_SINCE = datetime(2026, 5, 14, 10, 25, tzinfo=ZoneInfo("America/New_York"))
 
+BTM_SOLAR_SLOT = timedelta(minutes=5)
+
 
 def get_json_data(
     target_datetime: datetime | None, params, session: Session | None = None
@@ -84,12 +86,57 @@ def get_json_data(
     return raw_data
 
 
+def floor_to_btm_solar_slot(dt: datetime) -> datetime:
+    """Returns the UTC start of the 5-minute behind-the-meter solar slot containing dt."""
+    dt_utc = dt.astimezone(UTC)
+    slot_seconds = int(BTM_SOLAR_SLOT.total_seconds())
+    return datetime.fromtimestamp(
+        int(dt_utc.timestamp()) // slot_seconds * slot_seconds, tz=UTC
+    )
+
+
+def fetch_btm_solar(
+    target_datetime: datetime | None, session: Session | None = None
+) -> dict[datetime, float]:
+    """
+    Fetches ISO-NE's estimated behind-the-meter (BTM) solar output in MW, keyed by
+    the UTC start of each 5-minute slot of the New England day of target_datetime.
+
+    ISO-NE does not meter BTM solar (settlement-only generators and load reducers)
+    in real time, so it is absent from the fuel mix and only reduces the load seen
+    by the bulk grid. ISO-NE publishes an estimate of it through the system load,
+    which is reported both with (`SystemLoadBtmPv`) and without (`LoadMw`) it.
+    The series only goes back to mid-2024: earlier days return an empty mapping.
+    """
+    raw_data = get_json_data(
+        target_datetime, {"_nstmp_requestType": "systemload"}, session
+    )
+
+    btm_solar: dict[datetime, float] = {}
+    for datapoint in raw_data["actual"]:
+        load_including_btm_solar = datapoint.get("SystemLoadBtmPv")
+        grid_load = datapoint.get("LoadMw")
+        if load_including_btm_solar is None or grid_load is None:
+            continue
+        slot = floor_to_btm_solar_slot(datetime.fromisoformat(datapoint["BeginDate"]))
+        btm_solar[slot] = load_including_btm_solar - grid_load
+    return btm_solar
+
+
 def production_data_processer(
-    zone_key: ZoneKey, raw_data: dict | list, logger: Logger
+    zone_key: ZoneKey,
+    raw_data: dict | list,
+    btm_solar: dict[datetime, float],
+    logger: Logger,
 ) -> ProductionBreakdownList:
     """
     Takes raw json data and removes unnecessary keys.
     Separates datetime key and converts to a datetime object.
+
+    Fuel mix rows come at irregular times, so each one gets the behind-the-meter
+    solar of the 5-minute slot it falls in (see `fetch_btm_solar`) added to its
+    solar. Rows without a matching slot keep the metered solar only, so that days
+    older than the behind-the-meter series are still returned.
     """
 
     other_keys = {"BeginDateMs", "Renewables", "BeginDate", "Batteries"}
@@ -99,6 +146,7 @@ def production_data_processer(
 
     production_breakdowns = ProductionBreakdownList(logger)
     counter = 0
+    missing_btm_solar_counter = 0
     for datapoint in raw_data:
         current_keys = datapoint.keys() | set()
         unknown_keys = current_keys - known_keys
@@ -132,6 +180,14 @@ def production_data_processer(
                 mode=generation_mapping[k], value=v, correct_negative_with_zero=v > -5
             )
 
+        slot_btm_solar = btm_solar.get(floor_to_btm_solar_slot(dt))
+        if slot_btm_solar is None:
+            missing_btm_solar_counter += 1
+        else:
+            production_mix.add_value(
+                "solar", slot_btm_solar, correct_negative_with_zero=True
+            )
+
         production_breakdowns.append(
             zoneKey=zone_key,
             datetime=dt,
@@ -152,6 +208,13 @@ def production_data_processer(
             extra={"zone_key": zone_key},
         )
 
+    if missing_btm_solar_counter > 0:
+        logger.warning(
+            f"{missing_btm_solar_counter} {zone_key} datapoints have no behind-the-meter"
+            " solar estimate, their solar only includes metered production.",
+            extra={"zone_key": zone_key},
+        )
+
     return production_breakdowns
 
 
@@ -162,7 +225,10 @@ def fetch_production(
     target_datetime: datetime | None = None,
     logger: Logger = getLogger(__name__),
 ) -> list[dict[str, Any]]:
-    """Requests the last known production mix (in MW) of a given country."""
+    """
+    Requests the production mix (in MW) of the New England day of target_datetime.
+    Solar includes ISO-NE's estimate of behind-the-meter solar.
+    """
 
     postdata = {
         "_nstmp_chartTitle": "Fuel+Mix+Graph",
@@ -171,8 +237,12 @@ def fetch_production(
         "_nstmp_height": "250",
     }
 
+    session = session or Session()
     production_json = get_json_data(target_datetime, postdata, session)
-    production_breakdowns = production_data_processer(zone_key, production_json, logger)
+    btm_solar = fetch_btm_solar(target_datetime, session)
+    production_breakdowns = production_data_processer(
+        zone_key, production_json, btm_solar, logger
+    )
 
     return production_breakdowns.to_list()
 
