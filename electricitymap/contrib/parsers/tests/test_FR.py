@@ -8,7 +8,11 @@ import pytest
 from freezegun import freeze_time
 from requests_mock import GET
 
-from electricitymap.contrib.parsers.FR import API_ENDPOINT, fetch_production
+from electricitymap.contrib.parsers.FR import (
+    API_ENDPOINT,
+    fetch_consumption,
+    fetch_production,
+)
 from electricitymap.contrib.types import ZoneKey
 
 MOCK_RESPONSE_PATH = "electricitymap/contrib/parsers/tests/mocks/FR/response.json"
@@ -83,13 +87,14 @@ def test_production(requests_mock, session, snapshot):
 
 
 def test_padding_completes_boundary_bucket(requests_mock, session):
-    """The +15min end padding must complete the final 30-min boundary bucket.
+    """The +30min end padding must complete the final 30-min boundary bucket.
 
-    Target Paris window end is 2023-09-22 01:00. The reindex bucket at 01:00 is
-    {01:00, 01:15}, but 01:15 is *outside* the requested window (<= 01:00) — it
-    is only fetched because of WINDOW_PADDING. With a query-aware mock (which
-    returns a record only if the parser actually requested it), the 01:00 bucket
-    can only be averaged from both points if the padded fetch pulled in 01:15.
+    Target Paris window end is 2023-09-22 01:00. Source stamps mark interval ends,
+    so the bucket starting at 01:00 is made of the quarter-hours stamped 01:15 and
+    01:30. Both are *outside* the requested window (<= 01:00) and are only fetched
+    because of QUERY_END_PADDING. With a query-aware mock (which returns a record
+    only if the parser actually requested it), the 01:00 bucket can only be
+    averaged from both points if the padded fetch pulled in 01:15 and 01:30.
 
     Trim must then drop the padding so no datapoint with datetime > 01:00 leaks.
     """
@@ -109,14 +114,14 @@ def test_padding_completes_boundary_bucket(requests_mock, session):
     by_dt = {
         datetime.fromisoformat(r["fields"]["date_heure"]): r["fields"] for r in records
     }
-    gaz_at_0100 = by_dt[datetime(2023, 9, 22, 1, 0, tzinfo=TZ)]["gaz"]
     gaz_at_0115 = by_dt[datetime(2023, 9, 22, 1, 15, tzinfo=TZ)]["gaz"]
+    gaz_at_0130 = by_dt[datetime(2023, 9, 22, 1, 30, tzinfo=TZ)]["gaz"]
 
     # The two raw points must differ, otherwise the two-point average would be
-    # indistinguishable from the single 01:00-only value and would not prove the
-    # padded 01:15 point was pulled in.
-    assert gaz_at_0100 != gaz_at_0115
-    expected_gas_mean = (gaz_at_0100 + gaz_at_0115) / 2
+    # indistinguishable from the single 01:15-only value and would not prove the
+    # padded 01:30 point was pulled in.
+    assert gaz_at_0115 != gaz_at_0130
+    expected_gas_mean = (gaz_at_0115 + gaz_at_0130) / 2
 
     result = fetch_production(
         zone_key=ZoneKey("FR"),
@@ -128,33 +133,35 @@ def test_padding_completes_boundary_bucket(requests_mock, session):
 
     # --- Padding proof -----------------------------------------------------
     # gaz -> gas is a clean 1:1 mapping (no negation, no 3->1 hydro merge), so the
-    # stored "gas" value must equal the mean of the 01:00 and 01:15 readings.
+    # stored "gas" value must equal the mean of the 01:15 and 01:30 readings.
     assert boundary_dt in by_result_dt
     boundary_gas = by_result_dt[boundary_dt]["production"]["gas"]
     assert boundary_gas == pytest.approx(expected_gas_mean)
-    # And it must NOT equal the single 01:00-only value (would mean no padding).
-    assert boundary_gas != pytest.approx(gaz_at_0100)
+    # And it must NOT equal the single 01:15-only value (would mean +15min padding).
+    assert boundary_gas != pytest.approx(gaz_at_0115)
 
     # --- Trim proof --------------------------------------------------------
-    # The padded 01:15 point fed the 01:00 bucket but must not leak an extra
-    # output bucket (e.g. a 01:15 or 01:30 datapoint).
+    # The padded points fed the 01:00 bucket but must not leak an extra output
+    # bucket (e.g. a 01:30 datapoint).
     assert all(dp["datetime"] <= boundary_dt for dp in result)
 
 
 def test_no_churn_across_shifting_window_edges(requests_mock, session):
     """A timestamp's stored value must not depend on where the fetch edge fell.
 
-    This is the property the padding exists to guarantee. A 30-min bucket is the
-    mean of its two quarter-hour points (T and T+15); if the fetch window edge
-    lands *between* them, the bucket is averaged from one point on one refetch
-    and from two on the next, so its stored value flips back and forth (churn).
+    This is the property the padding exists to guarantee. The 30-min bucket
+    starting at T is the mean of the two quarter-hours stamped T+15 and T+30; if
+    the fetch window edge lands *between* them, the bucket is averaged from one
+    point on one refetch and from two on the next, so its stored value flips back
+    and forth (churn).
 
     We refetch the same data at five window ends that all fall in the 01:00
     bucket's half-hour but at different sub-30-min offsets (:00, :07, :15, :22,
     :29 past 01:00 Paris == 23:00Z + those minutes). With a query-aware mock, an
-    edge only pulls in 01:15 if the parser actually requested it — so without the
-    padding the 01:00 bucket would be single-point for the :00 edge and two-point
-    for the later ones. Every timestamp shared across refetches must be identical.
+    edge only pulls in 01:15 and 01:30 if the parser actually requested them — so
+    without the padding the 01:00 bucket would be missing or single-point for some
+    edges and two-point for others. Every timestamp shared across refetches must be
+    identical.
     """
     os.environ["RESEAUX_ENERGIES_TOKEN"] = "test_token"
     records = _load_records()
@@ -200,14 +207,16 @@ def test_window_advances_in_15min_steps_without_churn(requests_mock, session, sn
     datetime, the recorded diffs read as a clean, reviewable progression:
 
     * +15 (01:15) -> *empty* diff: advancing into the middle of the 01:00 bucket
-      changes nothing — the padding already gave it the two-point mean (906).
-    * +30 (01:30) -> single addition (+01:30): the bucket completed, one new point.
-    * +45 (01:45) -> same diff as 01:30: another mid-bucket no-op.
-    * +60 (02:00) -> adds +02:00.
+      changes nothing — the padding already gave it the two-point mean (592).
+    * +30 (01:30) -> single addition (+01:30): the window now reaches that bucket.
+    * +45 (01:45) -> the same addition, and the first bucket (21 Sep 01:30) drops
+      out as the window start moves past it.
+    * +60 (02:00) -> same diff as 01:45: the mock ends at 02:00, so the 02:00
+      bucket (stamps 02:15 and 02:30) has no data.
 
     The base pins every bucket's value; the diffs pin the *relationship* between
     windows. A padding regression turns an empty mid-bucket diff into a
-    *modification* of an already-emitted bucket (e.g. 01:00 flipping 906 -> 1100),
+    *modification* of an already-emitted bucket (e.g. 01:00 flipping 592 -> 712),
     visible in the .ambr git diff and failing this test until regenerated.
 
     Regenerate with ``pytest --snapshot-update`` after an intentional mock change;
@@ -239,3 +248,43 @@ def test_window_advances_in_15min_steps_without_churn(requests_mock, session, sn
     assert fetch_by_dt(30) == snapshot(name="end_0130", diff="end_0100")
     assert fetch_by_dt(45) == snapshot(name="end_0145", diff="end_0100")
     assert fetch_by_dt(60) == snapshot(name="end_0200", diff="end_0100")
+
+
+def test_consolidated_rows_are_stored_at_the_start_of_their_half_hour(
+    requests_mock, session
+):
+    """A consolidated row stamped T+30 is the 30-min average starting at T."""
+    os.environ["RESEAUX_ENERGIES_TOKEN"] = "test_token"
+    stamps = [
+        datetime(2023, 1, 10, 12, 0, tzinfo=TZ) + timedelta(minutes=15 * i)
+        for i in range(9)
+    ]
+    # Like the real dataset, consolidated values sit on :00 and :30 only.
+    records = [
+        {
+            "fields": {
+                "date_heure": stamp.isoformat(),
+                "nature": "Données consolidées",
+                "consommation": stamp.hour * 100 + stamp.minute
+                if stamp.minute in (0, 30)
+                else None,
+            }
+        }
+        for stamp in stamps
+    ]
+    requests_mock.register_uri(
+        GET, API_ENDPOINT, json=_make_query_aware_callback(records)
+    )
+
+    result = fetch_consumption(
+        zone_key=ZoneKey("FR"),
+        session=session,
+        target_datetime=datetime(2023, 1, 10, 13, 0, tzinfo=TZ),
+    )
+
+    assert {dp["datetime"]: dp["consumption"] for dp in result} == {
+        datetime(2023, 1, 10, 11, 30, tzinfo=TZ): 1200,
+        datetime(2023, 1, 10, 12, 0, tzinfo=TZ): 1230,
+        datetime(2023, 1, 10, 12, 30, tzinfo=TZ): 1300,
+        datetime(2023, 1, 10, 13, 0, tzinfo=TZ): 1330,
+    }
