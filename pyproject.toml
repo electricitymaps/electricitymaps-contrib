@@ -60,6 +60,7 @@ parsers = [
     "odfpy>=1.4.1,<2",
     "pdfplumber>=0.11,<0.12",
     "pillow>=13.0.0,<14",
+    "tenacity>=9,<10",
 ]
 
 [dependency-groups]

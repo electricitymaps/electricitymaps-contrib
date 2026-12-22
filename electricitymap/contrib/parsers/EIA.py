@@ -9,13 +9,25 @@ Requires an API key, set in the EIA_KEY environment variable. Get one here:
 https://www.eia.gov/opendata/register.php
 """
 
+import threading
+import time
 from collections import defaultdict
 from datetime import UTC, datetime, timedelta
 from logging import Logger, getLogger
 from typing import Any
 
 from dateutil import parser
-from requests import Session
+from requests import ConnectionError as RequestsConnectionError
+from requests import Response, Session, Timeout
+from tenacity import (
+    RetryCallState,
+    retry,
+    retry_if_exception_type,
+    retry_if_result,
+    stop_after_attempt,
+    wait_exponential,
+)
+from urllib3.util.retry import Retry
 
 from electricitymap.contrib.lib.models.event_lists import (
     ExchangeList,
@@ -29,11 +41,6 @@ from electricitymap.contrib.lib.models.events import (
 )
 from electricitymap.contrib.parsers.lib.config import refetch_frequency
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
-from electricitymap.contrib.parsers.lib.session import (
-    RateLimitedRetry,
-    RateLimiter,
-    mount_retry,
-)
 from electricitymap.contrib.parsers.lib.utils import get_token
 from electricitymap.contrib.types import ZoneKey
 
@@ -390,20 +397,32 @@ CONSUMPTION_FORECAST = (
 PRODUCTION_MIX = f"{BASE_URL}/fuel-type-data/data/?data[]=value{{}}&frequency=hourly"
 EXCHANGE = f"{BASE_URL}/interchange-data/data/?data[]=value{{}}&frequency=hourly"
 
+
+class RateLimiter:
+    """Space out requests to EIA, across all the threads of the process."""
+
+    def __init__(self, min_interval: timedelta):
+        self._min_interval = min_interval.total_seconds()
+        self._lock = threading.Lock()
+        self._next_slot = 0.0
+
+    def wait(self) -> None:
+        """Block until the caller may send its request."""
+        with self._lock:
+            now = time.monotonic()
+            slot = max(now, self._next_slot)
+            self._next_slot = slot + self._min_interval
+        time.sleep(slot - now)
+
+
 # EIA asks for fewer than 9,000 requests per hour and 5 per second:
 # https://www.eia.gov/opendata/faqs.php
 RATE_LIMITER = RateLimiter(min_interval=timedelta(hours=1) / 9_000)
-RETRY = RateLimitedRetry(
-    RATE_LIMITER,
-    # EIA can ask to wait for hours: fail at once instead.
-    max_retry_after=timedelta(minutes=1),
-    total=3,
-    backoff_factor=2,
-    status_forcelist=[429, 500, 502, 503, 504],
-    allowed_methods=["GET"],
-    # Return the last response, so that its error can be reported.
-    raise_on_status=False,
-)
+MAX_ATTEMPTS = 4
+RETRIED_STATUSES = {429, 500, 502, 503, 504}
+# EIA can ask to wait for hours: fail at once instead.
+MAX_RETRY_AFTER = timedelta(minutes=1)
+REQUEST_TIMEOUT = timedelta(seconds=30)
 
 # EIA cuts longer responses at this number of rows.
 MAX_ROWS = 5_000
@@ -711,6 +730,45 @@ def _fetch_points_by_respondent_and_fuel(
     return points
 
 
+def _retry_after(response: Response) -> float:
+    """Seconds EIA asks to wait before the next request, 0 if it does not say."""
+    header = response.headers.get("Retry-After")
+    return Retry().parse_retry_after(header) if header else 0
+
+
+def _is_worth_retrying(response: Response) -> bool:
+    return (
+        response.status_code in RETRIED_STATUSES
+        and _retry_after(response) <= MAX_RETRY_AFTER.total_seconds()
+    )
+
+
+def _wait_before_retry(state: RetryCallState) -> float:
+    backoff = wait_exponential(multiplier=2)(state)
+    if state.outcome.failed:
+        return backoff
+    return _retry_after(state.outcome.result()) or backoff
+
+
+@retry(
+    retry=retry_if_result(_is_worth_retrying)
+    | retry_if_exception_type((RequestsConnectionError, Timeout)),
+    wait=_wait_before_retry,
+    stop=stop_after_attempt(MAX_ATTEMPTS),
+    # Return the last response, so that its error can be reported.
+    retry_error_callback=lambda state: state.outcome.result(),
+)
+def _get(session: Session, url: str) -> Response:
+    """Send one rate limited request, and retry it on transient errors."""
+    RATE_LIMITER.wait()
+    return session.get(
+        url,
+        # The key goes in a header to keep it out of logged URLs.
+        headers={"X-Api-Key": get_token("EIA_KEY")},
+        timeout=REQUEST_TIMEOUT.total_seconds(),
+    )
+
+
 def _fetch_rows(
     zone_key: ZoneKey,
     url_prefix: str,
@@ -725,10 +783,7 @@ def _fetch_rows(
     eia_ts_format = "%Y-%m-%dT%H"
     url = f"{url_prefix}&start={start_datetime.strftime(eia_ts_format)}&end={end_datetime.strftime(eia_ts_format)}"
 
-    s = mount_retry(session or Session(), RETRY)
-    RATE_LIMITER.wait()
-    # The key goes in a header to keep it out of logged URLs.
-    response = s.get(url, headers={"X-Api-Key": get_token("EIA_KEY")})
+    response = _get(session or Session(), url)
     try:
         body = response.json()
     except ValueError:

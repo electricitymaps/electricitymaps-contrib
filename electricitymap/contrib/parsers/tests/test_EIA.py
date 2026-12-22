@@ -1,22 +1,32 @@
 import json
 from datetime import UTC, datetime, timedelta
 from importlib import resources
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
 import pytest
+from requests import ConnectionError as RequestsConnectionError
+from requests import Timeout
 from requests_mock import ANY, GET
 
 from electricitymap.contrib.lib.models.events import EventSourceType
 from electricitymap.contrib.parsers import EIA
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
-from electricitymap.contrib.parsers.lib.session import RateLimiter
 from electricitymap.contrib.types import ZoneKey
 
 
 @pytest.fixture(autouse=True)
 def eia_env(monkeypatch):
     monkeypatch.setenv("EIA_KEY", "token")
-    monkeypatch.setattr(EIA, "RATE_LIMITER", RateLimiter(timedelta(0)))
+    monkeypatch.setattr(EIA, "RATE_LIMITER", EIA.RateLimiter(timedelta(0)))
+
+
+@pytest.fixture(autouse=True)
+def retry_waits(monkeypatch):
+    """The waits between attempts, recorded instead of slept."""
+    waits = []
+    monkeypatch.setattr(EIA._get.retry, "sleep", waits.append)
+    return waits
 
 
 def mock_production_mix(requests_mock, files=None, default=None):
@@ -353,6 +363,41 @@ def test_raises_when_eia_does_not_return_data(requests_mock, session, response):
         EIA.fetch_production_mix(ZoneKey("US-CAL-BANC"), session)
 
 
+@pytest.mark.parametrize(
+    "failure, expected_wait",
+    [
+        ({"status_code": 429, "headers": {"Retry-After": "5"}}, 5),
+        ({"status_code": 503}, 2),
+        ({"exc": RequestsConnectionError}, 2),
+        ({"exc": Timeout}, 2),
+    ],
+)
+def test_recovers_from_a_transient_error(
+    requests_mock, session, retry_waits, failure, expected_wait
+):
+    requests_mock.get(ANY, [failure, {"json": {"response": {"data": []}}}])
+
+    assert EIA.fetch_production_mix(ZoneKey("US-CAL-BANC"), session) == []
+    assert retry_waits == [expected_wait]
+
+
+def test_gives_up_after_the_last_attempt(requests_mock, session, retry_waits):
+    requests_mock.get(ANY, status_code=503)
+
+    with pytest.raises(ParserException, match="status=503"):
+        EIA.fetch_production_mix(ZoneKey("US-CAL-BANC"), session)
+    assert requests_mock.call_count == EIA.MAX_ATTEMPTS
+    assert retry_waits == [2, 4, 8]
+
+
+def test_gives_up_at_once_on_a_long_retry_after(requests_mock, session):
+    requests_mock.get(ANY, status_code=429, headers={"Retry-After": "52717"})
+
+    with pytest.raises(ParserException, match="retry-after=52717"):
+        EIA.fetch_production_mix(ZoneKey("US-CAL-BANC"), session)
+    assert requests_mock.call_count == 1
+
+
 def test_no_data_is_not_an_error(requests_mock, session):
     requests_mock.get(ANY, json={"response": {"data": []}})
 
@@ -373,3 +418,15 @@ def test_api_key_is_not_in_the_url(requests_mock, session):
 
     assert requests_mock.last_request.headers["X-Api-Key"] == "token"
     assert "token" not in requests_mock.last_request.url
+
+
+def test_rate_limiter_spaces_out_calls():
+    limiter = EIA.RateLimiter(timedelta(seconds=2))
+    with (
+        patch("time.sleep") as sleep,
+        patch("time.monotonic", return_value=100.0),
+    ):
+        for _ in range(3):
+            limiter.wait()
+
+    assert [call.args[0] for call in sleep.call_args_list] == [0, 2, 4]
