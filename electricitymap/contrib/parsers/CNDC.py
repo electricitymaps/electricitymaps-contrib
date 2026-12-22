@@ -173,6 +173,7 @@ def parser_production_breakdown(
         unknown_value = round(total - thermo - hydro - solar - wind - bagasse, 3)
         unknown_value = None if abs(unknown_value) < 0.05 else unknown_value
 
+        gas, oil = split_thermal(thermo)
         result.append(
             zoneKey=zone_key,
             datetime=get_datetime(query_date=date, hour=hour),
@@ -181,8 +182,8 @@ def parser_production_breakdown(
                 solar=solar,
                 wind=wind,
                 biomass=bagasse,
-                gas=round(thermo * gas_oil_ratio, 3),
-                oil=round(thermo * (1 - gas_oil_ratio), 3),
+                gas=gas,
+                oil=oil,
                 unknown=unknown_value,
             ),
             source=SOURCE,
