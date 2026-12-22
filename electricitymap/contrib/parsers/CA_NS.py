@@ -141,26 +141,7 @@ def fetch_exchange(
     if sorted_zone_keys not in (ZoneKey("CA-NB->CA-NS"), ZoneKey("CA-NL->CA-NS")):
         raise ParserException(PARSER, "Unimplemented exchange pair", sorted_zone_keys)
 
-    session = session or Session()
-    response = session.get(EXCHANGE_URL)
-    if not response.ok:
-        raise ParserException(
-            PARSER,
-            f"Exception when fetching exchange error code: {response.status_code}",
-            sorted_zone_keys,
-        )
-    soup = BeautifulSoup(response.text, "html.parser")
-
-    # Extract the timestamp from the "Last Updated" line below the section header.
-    try:
-        timestamp = datetime.strptime(
-            soup.find(string="Current System Conditions").find_next("i").string,
-            "%d-%b-%y %H:%M",
-        ).replace(tzinfo=ZoneInfo("America/Halifax"))
-    except (AttributeError, TypeError, ValueError) as error:
-        raise ParserException(
-            PARSER, "unable to extract timestamp", sorted_zone_keys
-        ) from error
+    soup, timestamp = _fetch_current_report(session or Session(), sorted_zone_keys)
 
     # Choose the appropriate exchange figure for the requested zone pair.
     try:
