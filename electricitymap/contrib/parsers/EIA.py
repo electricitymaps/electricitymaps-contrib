@@ -9,6 +9,7 @@ Requires an API key, set in the EIA_KEY environment variable. Get one here:
 https://www.eia.gov/opendata/register.php
 """
 
+from collections import defaultdict
 from datetime import UTC, datetime, timedelta
 from logging import Logger, getLogger
 from typing import Any
@@ -27,6 +28,12 @@ from electricitymap.contrib.lib.models.events import (
     StorageMix,
 )
 from electricitymap.contrib.parsers.lib.config import refetch_frequency
+from electricitymap.contrib.parsers.lib.exceptions import ParserException
+from electricitymap.contrib.parsers.lib.session import (
+    RateLimitedRetry,
+    RateLimiter,
+    mount_retry,
+)
 from electricitymap.contrib.parsers.lib.utils import get_token
 from electricitymap.contrib.types import ZoneKey
 
@@ -380,11 +387,26 @@ CONSUMPTION_FORECAST = (
     f"{BASE_URL}/region-data/data/"
     "?data[]=value&facets[respondent][]={}&facets[type][]=DF&frequency=hourly"
 )
-PRODUCTION_MIX = (
-    f"{BASE_URL}/fuel-type-data/data/"
-    "?data[]=value&facets[respondent][]={}&facets[fueltype][]={}&frequency=hourly"
-)
+PRODUCTION_MIX = f"{BASE_URL}/fuel-type-data/data/?data[]=value{{}}&frequency=hourly"
 EXCHANGE = f"{BASE_URL}/interchange-data/data/?data[]=value{{}}&frequency=hourly"
+
+# EIA asks for fewer than 9,000 requests per hour and 5 per second:
+# https://www.eia.gov/opendata/faqs.php
+RATE_LIMITER = RateLimiter(min_interval=timedelta(hours=1) / 9_000)
+RETRY = RateLimitedRetry(
+    RATE_LIMITER,
+    # EIA can ask to wait for hours.
+    max_retry_after=timedelta(minutes=1),
+    total=3,
+    backoff_factor=2,
+    status_forcelist=[429, 500, 502, 503, 504],
+    allowed_methods=["GET"],
+    # Return the last response, so that its error can be reported.
+    raise_on_status=False,
+)
+
+# EIA cuts longer responses at this number of rows.
+MAX_ROWS = 5_000
 
 
 @refetch_frequency(timedelta(days=1))
@@ -501,20 +523,15 @@ def fetch_production_mix(
     logger: Logger = getLogger(__name__),
 ):
     all_production_breakdowns: list[ProductionBreakdownList] = []
-    # TODO: We could be smarter in the future and only fetch the expected production types.
+    points = _fetch_points_by_respondent_and_fuel(
+        zone_key, session=session, target_datetime=target_datetime
+    )
     for production_mode, code in TYPES.items():
         negative_threshold = NEGATIVE_PRODUCTION_THRESHOLDS_TYPE.get(
             production_mode, NEGATIVE_PRODUCTION_THRESHOLDS_TYPE["default"]
         )
         production_breakdown = ProductionBreakdownList(logger)
-        url_prefix = PRODUCTION_MIX.format(REGIONS[zone_key], code)
-        production_and_storage_values = _fetch_historical(
-            zone_key,
-            url_prefix,
-            session=session,
-            target_datetime=target_datetime,
-            logger=logger,
-        )
+        production_and_storage_values = points[REGIONS[zone_key], code]
         # EIA does not currently split production from the Virgil Summer C
         # plant across the two owning/ utilizing BAs:
         # US-CAR-SCEG and US-CAR-SC,
@@ -574,16 +591,8 @@ def fetch_production_mix(
             **supplying_zones.get(production_mode, {}),
         }
         for zone, percentage in zones_to_integrate.items():
-            url_prefix = PRODUCTION_MIX.format(REGIONS[zone], code)
             additional_breakdown = ProductionBreakdownList(logger)
-            additional_production = _fetch_historical(
-                ZoneKey(zone),
-                url_prefix,
-                session=session,
-                target_datetime=target_datetime,
-                logger=logger,
-            )
-            for point in additional_production:
+            for point in points[REGIONS[zone], code]:
                 point.update({"value": point["value"] * percentage})
                 production_mix, storage_mix = create_production_storage(
                     production_mode, point, negative_threshold
@@ -682,34 +691,83 @@ def fetch_exchange(
     return exchange_list.to_list()
 
 
-def _fetch_any(
+def _fetch_points_by_respondent_and_fuel(
+    zone_key: ZoneKey,
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    """Fetch every fuel of a zone, and of the zones supplying it, in one request."""
+    zones = [zone_key]
+    for supplying_zones in PRODUCTION_ZONES_TRANSFERS.get(zone_key, {}).values():
+        zones.extend(supplying_zones)
+    facets = "".join(f"&facets[respondent][]={REGIONS[zone]}" for zone in zones)
+
+    start, end = _historical_window(target_datetime)
+    points = defaultdict(list)
+    for row in _fetch_rows(
+        zone_key, PRODUCTION_MIX.format(facets), start, end, session
+    ):
+        points[row["respondent"], row["fueltype"]].append(_to_point(zone_key, row))
+    return points
+
+
+def _fetch_rows(
     zone_key: ZoneKey,
     url_prefix: str,
     start_datetime: datetime,
     end_datetime: datetime,
     session: Session | None = None,
-    logger: Logger = getLogger(__name__),
 ) -> list[dict[str, Any]]:
-    # get EIA API key
-    API_KEY = get_token("EIA_KEY")
+    """Fetch the rows EIA has, and raise if it did not answer with data.
 
+    An empty list means that EIA has no data for the request.
+    """
     eia_ts_format = "%Y-%m-%dT%H"
-    url = f"{url_prefix}&api_key={API_KEY}&start={start_datetime.strftime(eia_ts_format)}&end={end_datetime.strftime(eia_ts_format)}"
+    url = f"{url_prefix}&start={start_datetime.strftime(eia_ts_format)}&end={end_datetime.strftime(eia_ts_format)}"
 
-    s = session or Session()
-    req = s.get(url)
-    raw_data = req.json()
-    if raw_data.get("response", {}).get("data", None) is None:
-        return []
-    return [
-        {
-            "zoneKey": zone_key,
-            "datetime": _parse_hourly_interval(datapoint["period"]),
-            "value": float(datapoint["value"]) if datapoint["value"] else None,
-            "source": "eia.gov",
-        }
-        for datapoint in raw_data["response"]["data"]
-    ]
+    s = mount_retry(session or Session(), RETRY)
+    RATE_LIMITER.wait()
+    # The key goes in a header to keep it out of logged URLs.
+    response = s.get(url, headers={"X-Api-Key": get_token("EIA_KEY")})
+    try:
+        body = response.json()
+    except ValueError:
+        body = {}
+
+    rows = body.get("response", {}).get("data")
+    if not response.ok or rows is None:
+        raise ParserException(
+            "EIA",
+            f"no data in response: status={response.status_code}, "
+            f"error={body.get('error')}, "
+            f"retry-after={response.headers.get('Retry-After')}, "
+            f"rate limit={response.headers.get('X-RateLimit-Limit')}",
+            zone_key,
+        )
+    if len(rows) >= MAX_ROWS:
+        raise ParserException(
+            "EIA", f"response cut at {MAX_ROWS} rows, request less data", zone_key
+        )
+    return rows
+
+
+def _to_point(zone_key: ZoneKey, row: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "zoneKey": zone_key,
+        "datetime": _parse_hourly_interval(row["period"]),
+        "value": float(row["value"]) if row["value"] else None,
+        "source": "eia.gov",
+    }
+
+
+def _historical_window(target_datetime: datetime | None) -> tuple[datetime, datetime]:
+    if target_datetime:
+        end = target_datetime.astimezone(UTC) + timedelta(hours=1)
+        return end - timedelta(days=1), end
+    end = datetime.now(UTC).replace(minute=0, second=0, microsecond=0) + timedelta(
+        hours=1
+    )
+    return end - timedelta(hours=72), end
 
 
 def _fetch_historical(
@@ -719,17 +777,9 @@ def _fetch_historical(
     target_datetime: datetime | None = None,
     logger: Logger = getLogger(__name__),
 ) -> list[dict[str, Any]]:
-    start, end = None, None
-    if target_datetime:
-        end = target_datetime.astimezone(UTC) + timedelta(hours=1)
-        start = end - timedelta(days=1)
-    else:
-        end = datetime.now(UTC).replace(minute=0, second=0, microsecond=0) + timedelta(
-            hours=1
-        )
-        start = end - timedelta(hours=72)
-
-    return _fetch_any(zone_key, url_prefix, start, end, session, logger)
+    start, end = _historical_window(target_datetime)
+    rows = _fetch_rows(zone_key, url_prefix, start, end, session)
+    return [_to_point(zone_key, row) for row in rows]
 
 
 def _fetch_forecast(
@@ -751,7 +801,8 @@ def _fetch_forecast(
         start = datetime.now(UTC).replace(minute=0, second=0, microsecond=0)
         end = start + LOOKAHEAD
 
-    return _fetch_any(zone_key, url_prefix, start, end, session, logger)
+    rows = _fetch_rows(zone_key, url_prefix, start, end, session)
+    return [_to_point(zone_key, row) for row in rows]
 
 
 def _parse_hourly_interval(period: str):
