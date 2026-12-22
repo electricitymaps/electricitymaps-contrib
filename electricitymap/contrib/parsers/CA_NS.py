@@ -18,7 +18,7 @@ from electricitymap.contrib.parsers.lib.exceptions import ParserException
 # The table shown on the "Daily Report" page
 # (https://www.nspower.ca/oasis/system-reports-messages/daily-report) is inside
 # an iframe which refers to the following URL.
-EXCHANGE_URL = (
+CURRENT_REPORT_URL = (
     "https://resourcesprd-nspower.aws.silvertech.net/oasis/current_report.shtml"
 )
 PARSER = "CA_NS.py"
@@ -84,7 +84,7 @@ def _fetch_current_report(
     "Last Updated" time of its "Current System Conditions" section. The report
     only shows the latest values, so no historical data can be obtained from it.
     """
-    response = session.get(EXCHANGE_URL)
+    response = session.get(CURRENT_REPORT_URL)
     if not response.ok:
         raise ParserException(
             PARSER,

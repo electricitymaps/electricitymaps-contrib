@@ -4,7 +4,7 @@ import pytest
 from requests_mock import GET
 
 from electricitymap.contrib.parsers.CA_NS import (
-    EXCHANGE_URL,
+    CURRENT_REPORT_URL,
     fetch_consumption,
     fetch_exchange,
 )
@@ -21,7 +21,7 @@ MOCKS = Path(__file__).parent / "mocks" / "CA_NS"
 def test_fetch_exchange(requests_mock, session, snapshot, zone_key1, zone_key2):
     requests_mock.register_uri(
         GET,
-        EXCHANGE_URL,
+        CURRENT_REPORT_URL,
         content=MOCKS.joinpath("current_report.html").read_bytes(),
     )
 
@@ -31,7 +31,7 @@ def test_fetch_exchange(requests_mock, session, snapshot, zone_key1, zone_key2):
 
 
 def test_fetch_exchange_raises_on_http_error(requests_mock, session):
-    requests_mock.register_uri(GET, EXCHANGE_URL, status_code=404, text="")
+    requests_mock.register_uri(GET, CURRENT_REPORT_URL, status_code=404, text="")
 
     with pytest.raises(ParserException, match="404"):
         fetch_exchange(ZoneKey("CA-NL"), ZoneKey("CA-NS"), session=session)
@@ -40,7 +40,7 @@ def test_fetch_exchange_raises_on_http_error(requests_mock, session):
 def test_fetch_consumption(requests_mock, session, snapshot):
     requests_mock.register_uri(
         GET,
-        EXCHANGE_URL,
+        CURRENT_REPORT_URL,
         content=MOCKS.joinpath("current_report.html").read_bytes(),
     )
 
