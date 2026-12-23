@@ -6,7 +6,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1422.99,
+      'value': 1327.11,
       'zoneKey': 'BO',
     }),
     dict({
@@ -14,7 +14,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1327.11,
+      'value': 1265.93,
       'zoneKey': 'BO',
     }),
     dict({
@@ -22,7 +22,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1265.93,
+      'value': 1225.52,
       'zoneKey': 'BO',
     }),
     dict({
@@ -30,7 +30,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1225.52,
+      'value': 1224.17,
       'zoneKey': 'BO',
     }),
     dict({
@@ -38,7 +38,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1224.17,
+      'value': 1239.19,
       'zoneKey': 'BO',
     }),
     dict({
@@ -46,7 +46,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1239.19,
+      'value': 1219.26,
       'zoneKey': 'BO',
     }),
     dict({
@@ -54,7 +54,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1219.26,
+      'value': 1353.71,
       'zoneKey': 'BO',
     }),
     dict({
@@ -62,7 +62,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1353.71,
+      'value': 1464.57,
       'zoneKey': 'BO',
     }),
     dict({
@@ -70,7 +70,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1464.57,
+      'value': 1618.2,
       'zoneKey': 'BO',
     }),
     dict({
@@ -78,7 +78,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1618.2,
+      'value': 1667.26,
       'zoneKey': 'BO',
     }),
     dict({
@@ -86,7 +86,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1667.26,
+      'value': 1722.63,
       'zoneKey': 'BO',
     }),
     dict({
@@ -94,7 +94,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1722.63,
+      'value': 1728.62,
       'zoneKey': 'BO',
     }),
     dict({
@@ -102,7 +102,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1728.62,
+      'value': 1653.93,
       'zoneKey': 'BO',
     }),
     dict({
@@ -110,7 +110,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1653.93,
+      'value': 1731.87,
       'zoneKey': 'BO',
     }),
     dict({
@@ -118,7 +118,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1731.87,
+      'value': 1749.75,
       'zoneKey': 'BO',
     }),
     dict({
@@ -126,7 +126,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1749.75,
+      'value': 1749.2,
       'zoneKey': 'BO',
     }),
     dict({
@@ -134,7 +134,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1749.2,
+      'value': 1731.28,
       'zoneKey': 'BO',
     }),
     dict({
@@ -142,7 +142,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1731.28,
+      'value': 1617.88,
       'zoneKey': 'BO',
     }),
     dict({
@@ -150,7 +150,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1617.88,
+      'value': 1734.13,
       'zoneKey': 'BO',
     }),
     dict({
@@ -158,7 +158,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1734.13,
+      'value': 1781.54,
       'zoneKey': 'BO',
     }),
     dict({
@@ -166,7 +166,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1781.54,
+      'value': 1751.05,
       'zoneKey': 'BO',
     }),
     dict({
@@ -174,7 +174,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1751.05,
+      'value': 1665.28,
       'zoneKey': 'BO',
     }),
     dict({
@@ -182,7 +182,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1665.28,
+      'value': 1551.12,
       'zoneKey': 'BO',
     }),
     dict({
@@ -190,7 +190,7 @@
       'end_datetime': None,
       'source': 'cndc.bo',
       'sourceType': <EventSourceType.forecasted: 'forecasted'>,
-      'value': 1551.12,
+      'value': 1428.17,
       'zoneKey': 'BO',
     }),
   ])
