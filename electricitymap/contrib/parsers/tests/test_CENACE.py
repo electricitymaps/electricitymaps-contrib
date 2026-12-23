@@ -11,8 +11,10 @@ from electricitymap.contrib.lib.models.events import EventSourceType
 from electricitymap.contrib.parsers.CENACE import (
     MX_EXCHANGE_URL,
     MX_GENERATION_FORECAST_URL,
+    MX_PRODUCTION_URL,
     fetch_consumption,
     fetch_generation_forecast,
+    fetch_production,
 )
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.types import ZoneKey
@@ -165,3 +167,32 @@ def test_fetch_generation_forecast_rejects_past_dates(session):
             session,
             target_datetime=datetime(2026, 8, 1, tzinfo=TIMEZONE),
         )
+
+
+def test_fetch_production_uses_start_of_hour(session, requests_mock, monkeypatch):
+    """Hour N of the CSV starts at N-1. An extra hour 25 is dropped."""
+    monkeypatch.setattr("electricitymap.contrib.parsers.CENACE.DATA_CACHE", {})
+    requests_mock.register_uri(
+        GET,
+        MX_PRODUCTION_URL,
+        text='<input name="__VIEWSTATE" value="a"/>'
+        '<input name="__EVENTVALIDATION" value="b"/>',
+    )
+    rows = "".join(f"SIN,12/08/2026,{hour},{hour}\n" for hour in (1, 24, 25))
+    requests_mock.register_uri(
+        POST,
+        MX_PRODUCTION_URL,
+        text="\n" * 7 + "Sistema, Dia, Hora, Eolica\n" + rows,
+        headers={"Content-Type": "application/octet-stream"},
+    )
+
+    data = fetch_production(
+        ZoneKey("MX"),
+        session,
+        target_datetime=datetime(2026, 8, 12, tzinfo=TIMEZONE),
+    )
+
+    assert [(event["datetime"], event["production"]) for event in data] == [
+        (datetime(2026, 8, 12, 0, tzinfo=TIMEZONE), {"wind": 1.0}),
+        (datetime(2026, 8, 12, 23, tzinfo=TIMEZONE), {"wind": 24.0}),
+    ]
