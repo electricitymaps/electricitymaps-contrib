@@ -1,0 +1,578 @@
+[
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1160.7066
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1153.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1136.7776
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1150.0
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1150.0
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1156.7776
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1191.042
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1160.7066
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1156.7776
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1153.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1160.7066
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T01:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T14:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T23:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T17:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1153.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1156.7776
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1150.0
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T15:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T21:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T19:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1153.929
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T10:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1150.0
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T02:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1191.042
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T11:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1153.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1130.0
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T12:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1130.0
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T07:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1153.929
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1153.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T00:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T06:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T16:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1160.7066
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T04:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T09:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1150.0
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T03:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T05:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Int",
+  "FechaHora": "2026-12-05T13:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1152.929
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T20:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1153.929
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T22:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1159.7066
+ },
+ {
+  "CodigoVariable": "PB_Nal",
+  "FechaHora": "2026-12-05T18:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1197.8196
+ },
+ {
+  "CodigoVariable": "PB_Tie",
+  "FechaHora": "2026-12-05T08:00:00",
+  "CodigoDuracion": "PT1H",
+  "UnidadMedida": "COP/kWh",
+  "Version": "TX1",
+  "Valor": 1150.0
+ }
+]

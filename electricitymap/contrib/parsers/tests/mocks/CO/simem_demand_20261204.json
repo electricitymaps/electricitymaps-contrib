@@ -1,0 +1,1442 @@
+[
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T03:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 405792.04,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T06:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1229175.55,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T01:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 886973.69,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T21:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 91798.02,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T07:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 417898.75,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T19:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 440374.52,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T20:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1553410.75,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T15:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 103017.95,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T09:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 95104.2,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T14:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 649978.52,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T22:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 955879.45,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T10:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1129908.89,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T11:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1634496.68,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T15:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1262137.61,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T18:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 440086.07,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T05:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1090224.42,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T09:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1530714.65,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T12:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1201872.6,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T08:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1464859.01,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T06:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 405597.04,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T20:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 637185.86,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T23:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 866907.89,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T17:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 102346.26,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T15:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1588947.85,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T13:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1606654.97,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T22:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 417291.45,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T21:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1334250.2,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T02:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1224819.66,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T05:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 393302.39,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T14:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 424083.31,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T05:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 85590.56,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T19:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 640699.27,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T13:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1197749.05,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T17:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 441893.26,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T13:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 641979.32,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T23:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 84998.52,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T13:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 96629.97,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T02:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 856164.12,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T23:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1111653.34,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T19:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1642624.84,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T03:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1180050.54,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T19:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1179628.12,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T04:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 951566.79,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T22:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1265330.79,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T07:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 628886.45,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T04:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 733490.34,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T02:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 699680.33,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T16:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1220028.71,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T15:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 659399.17,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T17:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1149557.14,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T11:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 95165.22,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T02:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 418424.37,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T00:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 82845.5,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T05:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1086209.08,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T10:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1582826.69,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T07:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 965838.0,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T15:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 430345.46,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T22:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1361116.91,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T16:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1546184.14,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T06:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 590789.72,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T06:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 891581.83,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T18:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 111023.63,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T11:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1178171.77,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T14:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1608928.46,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T12:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1182773.21,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T12:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 624826.57,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T07:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1353642.68,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T04:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1140989.99,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T04:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 83810.83,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T23:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 424413.65,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T08:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1053581.28,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T14:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 100265.52,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T00:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 437832.5,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T14:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1272721.52,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T10:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 94907.47,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T23:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1354949.09,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T02:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 81214.07,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T00:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 957477.69,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T18:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1232403.96,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T23:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 609314.62,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T21:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1046997.05,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T16:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 442071.54,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T12:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 91232.86,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T08:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 96010.14,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T19:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1250357.33,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T10:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 415686.35,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T18:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1205175.06,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T21:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 608354.41,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T05:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 600193.65,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T00:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 583127.11,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T04:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 588976.85,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T05:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 804685.58,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T07:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 90778.75,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T01:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1273358.69,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T09:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1074110.52,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T09:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 620337.69,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T10:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1107637.31,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T20:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 104003.22,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T01:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 436603.74,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T16:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 659214.78,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T01:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 729526.29,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T20:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 433737.14,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T09:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 409761.18,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T11:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 613097.28,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T01:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 594587.3,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T08:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 419005.54,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T04:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 397594.35,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T03:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 693366.04,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T08:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1026241.91,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T07:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1014524.28,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T22:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 589869.47,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T20:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1121602.02,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T21:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 422875.14,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T02:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 593140.62,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T11:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1153037.83,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T14:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1209235.75,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T17:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 648916.32,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T06:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 80693.03,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T01:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 82421.83,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T18:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 643771.91,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T08:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 619617.73,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T03:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 584263.06,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T16:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1154582.24,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T17:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1202181.87,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T00:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 777725.63,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T12:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1638471.62,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T20:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1276494.62,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T13:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1235462.84,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T22:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 86808.56,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T13:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 426349.21,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T12:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 426244.14,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T18:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1669490.48,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T19:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 110743.57,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T06:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1024231.44,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T11:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 423021.95,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T00:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1327088.38,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T03:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 862696.7,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T09:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1085429.11,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T15:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1191398.91,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T17:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1550244.92,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T16:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 104284.89,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T03:00:00",
+  "CodigoSICAgente": "CSIC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 80393.41,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T21:00:00",
+  "CodigoSICAgente": "ENDC",
+  "TipoMercado": "Regulado",
+  "Version": "TX2",
+  "Valor": 1431866.94,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ },
+ {
+  "CodigoVariable": "DdaReal",
+  "FechaHora": "2026-12-04T10:00:00",
+  "CodigoSICAgente": "EPMC",
+  "TipoMercado": "No Regulado",
+  "Version": "TX2",
+  "Valor": 621470.31,
+  "UnidadMedida": "kWh",
+  "CodigoDuracion": "PT1H"
+ }
+]
