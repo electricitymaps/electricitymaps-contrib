@@ -166,7 +166,7 @@ def correct_solar_production(production: pd.DataFrame) -> pd.DataFrame:
         idx for idx in null_production_index if idx < max_non_null_solar_idx
     ]
     # Replace all NaN values with 0 up to the first non-null value
-    production.loc[indices_to_set_to_zero] = 0
+    production.loc[indices_to_set_to_zero, "solar"] = 0
     return production
 
 
