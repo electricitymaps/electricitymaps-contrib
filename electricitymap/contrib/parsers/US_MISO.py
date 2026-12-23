@@ -3,14 +3,14 @@
 """Parser for the MISO area of the United States."""
 
 import io
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from logging import Logger, getLogger
 from typing import Any
 from zoneinfo import ZoneInfo
 
 import pandas as pd
 from bs4 import BeautifulSoup
-from dateutil import parser, tz
+from dateutil import parser
 from requests import Session
 
 from electricitymap.contrib.config import ZoneKey
@@ -28,6 +28,9 @@ from electricitymap.contrib.lib.models.events import (
 SOURCE = "misoenergy.org"
 ZONE = "US-MIDW-MISO"
 TIMEZONE = ZoneInfo("America/New_York")
+# MISO market and real-time data are stamped in Eastern Standard Time all year,
+# without daylight saving time.
+MISO_TIMEZONE = timezone(timedelta(hours=-5), name="EST")
 
 mix_url = (
     "https://api.misoenergy.org/MISORTWDDataBroker/DataBrokerServices.asmx?messageType"
@@ -94,7 +97,7 @@ def data_processer(json_data, logger: Logger) -> tuple[datetime, ProductionMix]:
         raise ValueError("Timezone reported for US-MISO has changed.")
 
     time_data = " ".join(useful_time_parts)
-    tzinfos = {"EST": tz.gettz("America/New_York")}
+    tzinfos = {"EST": MISO_TIMEZONE}
     dt = parser.parse(time_data, tzinfos=tzinfos)
 
     return dt, mix
@@ -135,10 +138,10 @@ def fetch_consumption_forecast(
 
     # Datetime
     if target_datetime is None:
-        target_datetime = datetime.now(tz=TIMEZONE)
+        target_datetime = datetime.now(tz=MISO_TIMEZONE)
     else:
         # assume passed in correct timezone
-        target_datetime = target_datetime.replace(tzinfo=TIMEZONE)
+        target_datetime = target_datetime.replace(tzinfo=MISO_TIMEZONE)
 
     # Request data
     url = f"https://docs.misoenergy.org/marketreports/{target_datetime.strftime('%Y%m%d')}_df_al.xls"
@@ -163,7 +166,9 @@ def fetch_consumption_forecast(
     consumption_list = TotalConsumptionList(logger)
     for _, event in all_consumption_events.iterrows():
         event_datetime = event["Interval Start"].strftime("%Y-%m-%d %H:%M:%S")
-        event_datetime = datetime.fromisoformat(event_datetime).replace(tzinfo=TIMEZONE)
+        event_datetime = datetime.fromisoformat(event_datetime).replace(
+            tzinfo=MISO_TIMEZONE
+        )
         consumption_list.append(
             zoneKey=zone_key,
             datetime=event_datetime,
@@ -202,7 +207,7 @@ def fetch_wind_solar_forecasts(
     for wind_event, solar_event in zip(raw_data_wind, raw_data_solar, strict=True):
         # Check that we loop over same dates
         if wind_event["DateTimeEST"] == solar_event["DateTimeEST"]:
-            dt = parser.parse(wind_event["DateTimeEST"]).replace(tzinfo=TIMEZONE)
+            dt = parser.parse(wind_event["DateTimeEST"]).replace(tzinfo=MISO_TIMEZONE)
 
             production_mix = ProductionMix()
             production_mix.add_value(
