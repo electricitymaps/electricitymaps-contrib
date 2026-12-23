@@ -8,9 +8,11 @@ from requests_mock import GET
 
 from electricitymap.contrib.parsers.CNDC import (
     DATA_URL,
+    FORECAST_URL,
     SERIES,
     fetch_generation_forecast,
     fetch_production,
+    fetch_production_forecast,
     tz_bo,
 )
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
@@ -33,6 +35,22 @@ def mock_response(requests_mock, target_datetime):
             .read_text()
         ),
     )
+
+
+@pytest.fixture()
+def mock_forecast_response(requests_mock, target_datetime):
+    requests_mock.register_uri(
+        GET,
+        FORECAST_URL.format(target_datetime.strftime("%Y-%m-%d")),
+        json=json.loads(
+            resources.files("electricitymap.contrib.parsers.tests.mocks.CNDC")
+            .joinpath("precmp.json")
+            .read_text()
+        ),
+    )
+
+
+NO_FORECAST = {"sin_datos": True, "fecha": "2026-12-16", "fechas_disponibles": []}
 
 
 def test_fetch_generation_forecast(session, snapshot, target_datetime):
@@ -117,3 +135,34 @@ def test_fetch_production_permanent_missing_slot(
     if expected_hours == 24:
         # Hour 23 is the mean of the valid readings: (10 + 20 + 30) / 3 or (10 + 30) / 2.
         assert production[23]["production"]["hydro"] == 20
+
+
+@pytest.mark.usefixtures("mock_forecast_response")
+def test_fetch_production_forecast(session, snapshot, target_datetime):
+    assert snapshot == fetch_production_forecast(
+        ZoneKey("BO"),
+        session=session,
+        target_datetime=target_datetime,
+    )
+
+
+@pytest.mark.usefixtures("mock_forecast_response")
+@freeze_time("2026-12-15 16:00:00")  # 12:00 in La Paz
+def test_fetch_production_forecast_live_before_tomorrow_is_published(
+    session, requests_mock
+):
+    requests_mock.register_uri(GET, FORECAST_URL.format("2026-12-16"), json=NO_FORECAST)
+    forecast = fetch_production_forecast(ZoneKey("BO"), session=session)
+    assert {event["datetime"].date().isoformat() for event in forecast} == {
+        "2026-12-15"
+    }
+
+
+def test_fetch_production_forecast_raises_when_not_published(session, requests_mock):
+    requests_mock.register_uri(GET, FORECAST_URL.format("2026-12-16"), json=NO_FORECAST)
+    with pytest.raises(ParserException):
+        fetch_production_forecast(
+            ZoneKey("BO"),
+            session=session,
+            target_datetime=datetime(2026, 12, 16, tzinfo=tz_bo),
+        )
