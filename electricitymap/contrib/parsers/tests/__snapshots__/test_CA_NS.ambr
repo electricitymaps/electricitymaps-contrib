@@ -1,4 +1,16 @@
 # serializer version: 1
+# name: test_fetch_consumption
+  list([
+    dict({
+      'consumption': 1208.8,
+      'datetime': datetime.datetime(2026, 9, 30, 10, 41, tzinfo=zoneinfo.ZoneInfo(key='America/Halifax')),
+      'end_datetime': None,
+      'source': 'nspower.ca',
+      'sourceType': <EventSourceType.measured: 'measured'>,
+      'zoneKey': 'CA-NS',
+    }),
+  ])
+# ---
 # name: test_fetch_exchange[CA-NB-CA-NS]
   list([
     dict({
