@@ -379,6 +379,7 @@ parsers = [
     { name = "pydataxm" },
     { name = "requests" },
     { name = "signalr-client-threads" },
+    { name = "tenacity" },
     { name = "xlrd" },
 ]
 
@@ -415,6 +416,7 @@ requires-dist = [
     { name = "requests", marker = "extra == 'parsers'", specifier = "~=2.33.0" },
     { name = "ruamel-yaml", specifier = ">=0.17.24,<0.18" },
     { name = "signalr-client-threads", marker = "extra == 'parsers'", specifier = "~=0.0.12" },
+    { name = "tenacity", marker = "extra == 'parsers'", specifier = ">=9,<10" },
     { name = "tzdata", specifier = ">=2025.2" },
     { name = "xlrd", marker = "extra == 'parsers'", specifier = ">=2.0.1,<3" },
 ]
@@ -1313,6 +1315,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/2e/b0/24bca682d6a6337854be37f242d116cceeda9942571d5804c44bc1bdd427/syrupy-5.1.0.tar.gz", hash = "sha256:df543c7aa50d3cf1246e83d58fe490afe5f7dab7b41e74ecc0d8d23ae19bd4b8", size = 50495, upload-time = "2026-01-25T14:53:06.2Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/de/70/cf880c3b95a6034ef673e74b369941b42315c01f1554a5637a4f8b911009/syrupy-5.1.0-py3-none-any.whl", hash = "sha256:95162d2b05e61ed3e13f117b88dfab7c58bd6f90e66ebbf918e8a77114ad51c5", size = 51658, upload-time = "2026-01-25T14:53:05.105Z" },
+]
+
+[[package]]
+name = "tenacity"
+version = "9.2.1"
+source = { registry = "https://pypi.org/simple/" }
+sdist = { url = "https://files.pythonhosted.org/packages/82/9e/497c1c8ebe5a5b5d1d4a7511aea22c0bb1a97e3170d98abdef0e1b34265a/tenacity-9.2.1.tar.gz", hash = "sha256:a606b5c808d0cded4a359d5b9932d867ff2a6a6b64d37350260fd01bbdf83839", size = 58261, upload-time = "2026-10-07T12:13:01.633Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d6/26/1ff2b0721ac66a3ec5b1402b333110b352ab0a8724052ac279a7b82d40c4/tenacity-9.2.1-py3-none-any.whl", hash = "sha256:9e56f17539296baab7beabb08b92f6ee3d7be92d8be72d763360677c2ad6580e", size = 32310, upload-time = "2026-10-07T12:13:00.102Z" },
 ]
 
 [[package]]

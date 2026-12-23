@@ -27,10 +27,13 @@ gas_oil_ratio = ZONES_CONFIG["BO"]["capacity"]["gas"][-1]["value"] / (
     + ZONES_CONFIG["BO"]["capacity"]["oil"][-1]["value"]
 )
 DATA_URL = "https://www.cndc.bo/wp-json/cndc/v1/rt/generacion?fecha={0}"
+FORECAST_URL = "https://www.cndc.bo/wp-json/cndc/v1/precmp?fecha={0}"
 SOURCE = "cndc.bo"
 REQUEST_TIMEOUT = 30  # seconds
 SERIES = ("PREV", "TOT", "TERMO", "HIDRO", "SOLAR", "EOL", "BAGAZO")
 SLOTS_PER_DAY = 96
+FORECAST_GROUPS = ("HIDRO", "EOLICO", "SOLAR", "TERMO")
+HOURS_PER_DAY = 24
 
 
 def get_datetime(query_date: datetime, hour: int) -> datetime:
@@ -41,6 +44,15 @@ def get_datetime(query_date: datetime, hour: int) -> datetime:
         hour=hour,
         tzinfo=tz_bo,
     )
+
+
+def split_thermal(thermo: float) -> tuple[float, float]:
+    """Splits thermal generation into (gas, oil) by installed capacity.
+
+    CNDC doesn't publish the fuel of thermal generation, so the split is the same
+    every hour and doesn't follow the actual dispatch of gas and oil units.
+    """
+    return round(thermo * gas_oil_ratio, 3), round(thermo * (1 - gas_oil_ratio), 3)
 
 
 def _check_response(response, context: str = ""):
@@ -162,6 +174,7 @@ def parser_production_breakdown(
         unknown_value = round(total - thermo - hydro - solar - wind - bagasse, 3)
         unknown_value = None if abs(unknown_value) < 0.05 else unknown_value
 
+        gas, oil = split_thermal(thermo)
         result.append(
             zoneKey=zone_key,
             datetime=get_datetime(query_date=date, hour=hour),
@@ -170,8 +183,8 @@ def parser_production_breakdown(
                 solar=solar,
                 wind=wind,
                 biomass=bagasse,
-                gas=round(thermo * gas_oil_ratio, 3),
-                oil=round(thermo * (1 - gas_oil_ratio), 3),
+                gas=gas,
+                oil=oil,
                 unknown=unknown_value,
             ),
             source=SOURCE,
@@ -220,6 +233,132 @@ def fetch_generation_forecast(
     return generation_forecast.to_list()
 
 
+def fetch_forecast_data(
+    session: Session, query_date: datetime
+) -> dict[str, list[float | None]] | None:
+    """Returns the hourly subtotal (MW) of each technology group of CNDC's day-ahead
+    dispatch program (precmp) for the local day of `query_date`, or None if the
+    program for that day isn't published yet.
+
+    Index i is the hour ending at (i + 1):00, i.e. hour i of the day. The last hour
+    is usually null. Units in the TERMO group don't add up to its subtotal, so only
+    the published subtotals are used.
+    """
+    formatted_dt = query_date.strftime("%Y-%m-%d")
+    try:
+        response = session.get(
+            FORECAST_URL.format(formatted_dt), timeout=REQUEST_TIMEOUT
+        )
+        _check_response(response, " when fetching the forecast")
+        data = response.json()
+    except ParserException:
+        raise
+    except Exception as e:
+        raise ParserException(
+            "CNDC.py",
+            f"Unexpected error: {type(e).__name__}: {e}",
+            "BO",
+        ) from e
+
+    if data.get("sin_datos"):
+        return None
+    if data.get("fecha") != formatted_dt:
+        raise ParserException(
+            "CNDC.py",
+            f"Forecast for {formatted_dt} returned the day {data.get('fecha')}",
+            "BO",
+        )
+
+    subtotals = {
+        group["tecnologia"]: row["horas"]
+        for group in data.get("grupos", [])
+        for row in group["filas"]
+        if row["es_subtotal"]
+    }
+    for code in FORECAST_GROUPS:
+        values = subtotals.get(code)
+        if not isinstance(values, list) or len(values) != HOURS_PER_DAY:
+            raise ParserException(
+                "CNDC.py",
+                f"Forecast group {code} for {formatted_dt} is missing or doesn't have {HOURS_PER_DAY} values",
+                "BO",
+            )
+    return subtotals
+
+
+def parse_production_forecast(
+    zone_key: ZoneKey,
+    date: datetime,
+    subtotals: dict[str, list[float | None]],
+    logger: Logger,
+) -> ProductionBreakdownList:
+    """Maps the precmp group subtotals of one day to hourly production forecasts.
+
+    TERMO is split into gas and oil by capacity, as in the measured production. It
+    also holds the sugar mill units burning bagasse, which are therefore counted as
+    gas and oil rather than biomass. EXCEDENTES (surplus sold by self-generators,
+    under 1 MW) is left out, as it isn't part of the forecast's system total.
+    """
+    result = ProductionBreakdownList(logger)
+    assert date.tzinfo == tz_bo
+    for hour, (hydro, wind, solar, thermo) in enumerate(
+        zip(*(subtotals[code] for code in FORECAST_GROUPS), strict=True)
+    ):
+        if hydro is None or wind is None or solar is None or thermo is None:
+            continue
+        gas, oil = split_thermal(thermo)
+        result.append(
+            zoneKey=zone_key,
+            datetime=get_datetime(query_date=date, hour=hour),
+            production=ProductionMix(
+                hydro=round(hydro, 3),
+                wind=round(wind, 3),
+                solar=round(solar, 3),
+                gas=gas,
+                oil=oil,
+            ),
+            source=SOURCE,
+            sourceType=EventSourceType.forecasted,
+        )
+    return result
+
+
+def fetch_production_forecast(
+    zone_key: ZoneKey = ZoneKey("BO"),
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list:
+    """Requests the hourly production forecast by type (in MW) from CNDC's day-ahead
+    dispatch program.
+
+    Without a target datetime, returns today and, once published, tomorrow.
+    """
+    session = session or Session()
+    if target_datetime is not None:
+        query_date = target_datetime.astimezone(tz_bo)
+        subtotals = fetch_forecast_data(session, query_date)
+        if subtotals is None:
+            raise ParserException(
+                "CNDC.py",
+                f"No forecast for {query_date.strftime('%Y-%m-%d')}",
+                "BO",
+            )
+        return parse_production_forecast(
+            zone_key, query_date, subtotals, logger
+        ).to_list()
+
+    now = datetime.now(tz_bo)
+    forecast = []
+    for day in (now, now + timedelta(days=1)):
+        subtotals = fetch_forecast_data(session, day)
+        if subtotals is not None:
+            forecast += parse_production_forecast(
+                zone_key, day, subtotals, logger
+            ).to_list()
+    return forecast
+
+
 if __name__ == "__main__":
     """Main method, never used by the Electricity Map backend, but handy for testing."""
     print(fetch_production())
@@ -227,3 +366,6 @@ if __name__ == "__main__":
 
     # print("fetch_generation_forecast() ->")
     # print(fetch_generation_forecast())
+
+    print("fetch_production_forecast() ->")
+    print(fetch_production_forecast())
