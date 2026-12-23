@@ -227,7 +227,7 @@ def fetch_consumption(
     latest one is available.
 
     Net Load is the TSO definition here, production + imports - exports, it maps to
-    the consumption signal definition at ElectricityMaps, not to ElectricityMaps' 
+    the consumption signal definition at ElectricityMaps, not to ElectricityMaps'
     definition of Net Load which is the load - the dispatchable share.
     It tracks the hourly "in-province load" that NS Power publishes, which sums to
     the province's whole annual net system requirement (about 11 TWh):
