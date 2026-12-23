@@ -1,0 +1,242 @@
+[
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-11-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TVL1",
+  "TipoCombustible": "ACPM",
+  "Version": "TXR",
+  "Valor": 6.991
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-11-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "CTG2",
+  "TipoCombustible": "GAS",
+  "Version": "TXR",
+  "Valor": 12.2342
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-11-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "CTG2",
+  "TipoCombustible": "COMBUSTOLEO",
+  "Version": "TXR",
+  "Valor": 9.1
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-11-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "GE32",
+  "TipoCombustible": "CARBON",
+  "Version": "TXR",
+  "Valor": 10.2485
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-11-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TSR1",
+  "TipoCombustible": "ACPM",
+  "Version": "TXR",
+  "Valor": 7.2258
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-11-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TSR1",
+  "TipoCombustible": "GAS",
+  "Version": "TXR",
+  "Valor": 6.7852
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-11-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TBST",
+  "TipoCombustible": "GAS NI",
+  "Version": "TXR",
+  "Valor": 7.1898
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-11-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "MRL1",
+  "TipoCombustible": "GAS",
+  "Version": "TXR",
+  "Valor": 9.0003
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TSR1",
+  "TipoCombustible": "GAS",
+  "Version": "TXF",
+  "Valor": 6.7852
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "CTG2",
+  "TipoCombustible": "COMBUSTOLEO",
+  "Version": "TXF",
+  "Valor": 9.1
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TBST",
+  "TipoCombustible": "GAS NI",
+  "Version": "TXF",
+  "Valor": 7.1898
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "MRL1",
+  "TipoCombustible": "GAS",
+  "Version": "TXF",
+  "Valor": 9.0003
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TVL1",
+  "TipoCombustible": "ACPM",
+  "Version": "TXF",
+  "Valor": 6.991
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TSR1",
+  "TipoCombustible": "ACPM",
+  "Version": "TXF",
+  "Valor": 7.2258
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "GE32",
+  "TipoCombustible": "CARBON",
+  "Version": "TXF",
+  "Valor": 10.2485
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "CTG2",
+  "TipoCombustible": "GAS",
+  "Version": "TXF",
+  "Valor": 12.2342
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TSR1",
+  "TipoCombustible": "GAS",
+  "Version": "TXR",
+  "Valor": 6.7852
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "CTG2",
+  "TipoCombustible": "COMBUSTOLEO",
+  "Version": "TXR",
+  "Valor": 9.1
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "MRL1",
+  "TipoCombustible": "GAS",
+  "Version": "TXR",
+  "Valor": 9.0003
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TBST",
+  "TipoCombustible": "GAS NI",
+  "Version": "TXR",
+  "Valor": 7.1898
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "CTG2",
+  "TipoCombustible": "GAS",
+  "Version": "TXR",
+  "Valor": 12.2342
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TSR1",
+  "TipoCombustible": "ACPM",
+  "Version": "TXR",
+  "Valor": 7.2258
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "TVL1",
+  "TipoCombustible": "ACPM",
+  "Version": "TXR",
+  "Valor": 6.991
+ },
+ {
+  "CodigoVariable": "HeatRate",
+  "FechaInicio": "2026-10-01",
+  "CodigoDuracion": "P1M",
+  "UnidadMedida": "MBTU/MWh",
+  "CodigoPlanta": "GE32",
+  "TipoCombustible": "CARBON",
+  "Version": "TXR",
+  "Valor": 10.2485
+ }
+]
