@@ -225,6 +225,13 @@ def fetch_consumption(
     Requests the last known Nova Scotia system load (in MW), reported as "Net Load"
     in the OASIS current report. The value is a 2-minute average and only the
     latest one is available.
+
+    Net Load is the TSO definition here, production + imports - exports, it maps to
+    the consumption signal definition at ElectricityMaps, not to ElectricityMaps' 
+    definition of Net Load which is the load - the dispatchable share.
+    It tracks the hourly "in-province load" that NS Power publishes, which sums to
+    the province's whole annual net system requirement (about 11 TWh):
+    https://www.nspower.ca/oasis/monthly-reports/hourly-total-net-nova-scotia-load
     """
     if target_datetime:
         raise ParserException(PARSER, "Unable to fetch historical data", zone_key)
