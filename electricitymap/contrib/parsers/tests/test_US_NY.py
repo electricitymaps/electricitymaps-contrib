@@ -4,8 +4,11 @@
 
 import datetime as dt
 from pathlib import Path
+from unittest.mock import patch
 
+import pytest
 from freezegun import freeze_time
+from requests.exceptions import HTTPError
 
 from electricitymap.contrib.parsers import US_NY
 from electricitymap.contrib.types import ZoneKey
@@ -76,3 +79,23 @@ def test_fetch_exchange_ca_qc_includes_chpe(requests_mock, session):
         (dt.datetime(2026, 12, 8, 18, 30, tzinfo=US_NY.TIMEZONE), 923.0),
     ]
     assert {e["sortedZoneKeys"] for e in result} == {"CA-QC->US-NY-NYIS"}
+
+
+@pytest.mark.parametrize(
+    "target, local_date",
+    [
+        (dt.datetime(2025, 1, 1, 4, 30, tzinfo=dt.UTC), "20241231"),
+        (dt.datetime(2025, 7, 1, 3, 30, tzinfo=dt.UTC), "20250630"),
+        (dt.datetime(2025, 7, 1, 4, 30, tzinfo=dt.UTC), "20250701"),
+        (dt.datetime(2025, 1, 1, 0, 30), "20250101"),
+    ],
+)
+def test_production_archive_uses_new_york_date(session, target, local_date):
+    with patch.object(US_NY, "read_zip_data", side_effect=HTTPError) as read_zip:
+        US_NY.fetch_production(session=session, target_datetime=target)
+
+    read_zip.assert_called_once_with(
+        session,
+        f"http://mis.nyiso.com/public/csv/rtfuelmix/{local_date[:6]}01rtfuelmix_csv.zip",
+        f"{local_date}rtfuelmix.csv",
+    )
