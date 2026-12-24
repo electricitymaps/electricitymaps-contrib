@@ -60,9 +60,13 @@ def make_request(session, payload, zone_key):
     }
 
     res: Response = session.post(url, headers=headers, data=payload)
-    assert res.status_code == 200, (
-        f"Exception when fetching production for {zone_key}: error when calling {url}"
-    )
+    if res.status_code != 200:
+        raise ParserException(
+            "CZ.py",
+            f"Exception when fetching data for {zone_key}: error when calling {url} "
+            f"(HTTP {res.status_code}): {res.text[:500]}",
+            zone_key,
+        )
 
     return res
 
@@ -130,7 +134,7 @@ def get_pumping_by_datetime(
                 pumping_by_datetime[datetime.fromisoformat(values["date"])] = pumping
             return pumping_by_datetime
         failure = "no Load series in the response"
-    except (AssertionError, RequestException, KeyError, ValueError) as error:
+    except (ParserException, RequestException, KeyError, ValueError) as error:
         failure = str(error)
 
     logger.warning(

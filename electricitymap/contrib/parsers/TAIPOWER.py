@@ -1,163 +1,135 @@
 #!/usr/bin/env python3
+import json
+from collections import defaultdict
 from datetime import datetime, timedelta
 from logging import Logger, getLogger
 from zoneinfo import ZoneInfo
 
-import pandas as pd
 from requests import Session
 
 from electricitymap.contrib.lib.models.event_lists import ProductionBreakdownList
 from electricitymap.contrib.lib.models.events import ProductionMix, StorageMix
 from electricitymap.contrib.parsers.lib.config import refetch_frequency
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
+from electricitymap.contrib.types import ZoneKey
 
 SOURCE = "taipower.com.tw"
 TIMEZONE = ZoneInfo("Asia/Taipei")
+# Open-data copy of the per-unit generation table shown on taipower.com.tw, which
+# unlike the website's own JSON is not behind the AWS WAF bot challenge.
 PRODUCTION_URL = (
-    "http://www.taipower.com.tw/d006/loadGraph/loadGraph/data/genary_eng.json"
+    "https://service.taipower.com.tw/data/opendata/apply/file/d006001/001.json"
 )
+
+PRODUCTION_MODES = {
+    "核能": "nuclear",
+    "燃煤": "coal",
+    "民營電廠-燃煤": "coal",
+    "燃氣": "gas",
+    "民營電廠-燃氣": "gas",
+    "燃料油": "oil",
+    "燃油": "oil",
+    "輕油": "oil",
+    "水力": "hydro",
+    "風力": "wind",
+    "太陽能": "solar",
+    "汽電共生": "unknown",
+}
+OTHER_RENEWABLES = "其它再生能源"
+OTHER_RENEWABLE_MODES = {"地熱": "geothermal", "生質": "biomass"}
+REPORTED_MODES = {*PRODUCTION_MODES.values(), *OTHER_RENEWABLE_MODES.values()}
+STORAGE_DISCHARGE = "儲能"
+# The load type is published with a stray HTML suffix:
+# "儲能負載(Energy Storage System Load)</b>"
+STORAGE_LOAD_PREFIX = "儲能負載"
+BATTERY = "電池"
+SUBTOTAL_PREFIX = "小計"
+
+
+def _parse_mw(value: str) -> float | None:
+    """Parse a MW cell, returning None for the "-" and "N/A" placeholders."""
+    try:
+        return float(value)
+    except ValueError:
+        return None
+
+
+def _production_mode(unit_type: str, unit_name: str) -> str | None:
+    if unit_type == OTHER_RENEWABLES:
+        return next(
+            (
+                mode
+                for keyword, mode in OTHER_RENEWABLE_MODES.items()
+                if keyword in unit_name
+            ),
+            None,
+        )
+    return PRODUCTION_MODES.get(unit_type)
+
+
+def _is_storage(unit_type: str) -> bool:
+    return unit_type == STORAGE_DISCHARGE or unit_type.startswith(STORAGE_LOAD_PREFIX)
 
 
 @refetch_frequency(timedelta(days=1))
 def fetch_production(
-    zone_key: str = "TW",
+    zone_key: ZoneKey = ZoneKey("TW"),
     session: Session = Session(),
     target_datetime: datetime | None = None,
     logger: Logger = getLogger(__name__),
 ) -> list[dict]:
+    """
+    Fetch the latest production, storage and capacity per mode from Taipower's
+    per-unit generation table, refreshed every 10 minutes.
+
+    Storage units report discharge as positive output and load (charging) as
+    negative output, battery units are told apart from pumped hydro by name.
+    """
     if target_datetime:
         raise NotImplementedError("This parser is not yet able to parse past dates")
 
     response = session.get(PRODUCTION_URL)
-    if not response.status_code == 200:
+    if response.status_code != 200:
         raise ParserException(
-            "TW",
+            "TAIPOWER.py",
             f"Query failed with status code {response.status_code} and {response.content}",
+            zone_key,
         )
+    data = json.loads(response.content.decode("utf-8-sig"))
+    dt = datetime.fromisoformat(data["DateTime"]).replace(tzinfo=TIMEZONE)
 
-    data = response.json()
+    # The table only lists unit types that exist, so modes such as nuclear since the
+    # 2025 phase-out are reported as 0 rather than missing.
+    production_mix = ProductionMix(**dict.fromkeys(REPORTED_MODES, 0.0))
+    storage_mix = StorageMix()
+    capacity: dict[str, float] = defaultdict(float)
+    for unit in data["aaData"]:
+        unit_type, unit_name = unit["機組類型"], unit["機組名稱"]
+        if unit_name.startswith(SUBTOTAL_PREFIX):
+            continue
+        output = _parse_mw(unit["淨發電量(MW)"])
 
-    dt = data[""]
-    prodData = data["dataset"]
+        if _is_storage(unit_type):
+            storage_mode = "battery" if BATTERY in unit_name else "hydro"
+            if output is not None:
+                storage_mix.add_value(storage_mode, -output)
+            continue
 
-    dt = datetime.strptime(dt, "%Y-%m-%d %H:%M").replace(tzinfo=TIMEZONE)
+        mode = _production_mode(unit_type, unit_name)
+        if mode is None:
+            logger.warning(f"Skipping unknown unit {unit_type} / {unit_name}")
+            continue
+        if output is not None:
+            production_mix.add_value(mode, output)
+        unit_capacity = _parse_mw(unit["裝置容量(MW)"])
+        if unit_capacity is not None:
+            capacity[mode] += unit_capacity
 
-    objData = pd.DataFrame(prodData)
-
-    columns = [
-        "fueltype",
-        "additional_1",
-        "name",
-        "capacity",
-        "output",
-        "percentage",
-        "additional_2",
-        "additional_3",
-    ]
-    assert len(objData.iloc[0]) == len(columns), "number of input columns changed"
-    objData.columns = columns
-    objData["fueltype"] = objData.fueltype.str.split("<b>").str[1]
-    objData["fueltype"] = objData.fueltype.str.split("</b>").str[0]
-    objData.loc[:, ["capacity", "output"]] = objData[["capacity", "output"]].apply(
-        pd.to_numeric, errors="coerce"
-    )
-    if objData["fueltype"].str.contains("OTHERRENEWABLEENERGY").any():
-        if objData["name"].str.contains("Geothermal").any():
-            objData.loc[objData["name"].str.contains("Geothermal"), "fueltype"] = (
-                "Geothermal"
-            )
-        if objData["name"].str.contains("Biofuel").any():
-            objData.loc[objData["name"].str.contains("Biofuel"), "fueltype"] = "Biofuel"
-    if objData["fueltype"].str.contains("ENERGYSTORAGESYSTEM").any():
-        if objData["additional_1"].str.contains("Pumped Hydro").any():
-            objData.loc[
-                objData["additional_1"].str.contains("Pumped Hydro"), "fueltype"
-            ] = "HYDRO_DISCHARGE"
-        if objData["additional_1"].str.contains("Battery").any():
-            objData.loc[objData["additional_1"].str.contains("Battery"), "fueltype"] = (
-                "BATTERY_DISCHARGE"
-            )
-
-    # For the load we need to invert the sign
-    # to be consistent with the rest of the parsers
-    if objData["fueltype"].str.contains("ENERGYSTORAGESYSTEMLOAD").any():
-        if objData["additional_1"].str.contains("Pumped Hydro").any():
-            pumped_hydro_mask = objData["additional_1"].str.contains("Pumped Hydro")
-            objData.loc[pumped_hydro_mask, "fueltype"] = "HYDRO_PUMPING"
-            # Invert the sign for pumped hydro load
-            objData.loc[pumped_hydro_mask, "output"] = -objData.loc[
-                pumped_hydro_mask, "output"
-            ]
-        if objData["additional_1"].str.contains("Battery").any():
-            battery_mask = objData["additional_1"].str.contains("Battery")
-            objData.loc[battery_mask, "fueltype"] = "BATTERY_CHARGING"
-
-            objData.loc[battery_mask, "output"] = -objData.loc[battery_mask, "output"]
-
-    assert not objData.capacity.isna().all(), (
-        "capacity data is entirely NaN - input column order may have changed"
-    )
-    assert not objData.output.isna().all(), (
-        "output data is entirely NaN - input column order may have changed"
-    )
-
-    objData.drop(
-        columns=["additional_1", "name", "additional_2", "percentage", "additional_3"],
-        axis=1,
-        inplace=True,
-    )
-    # summing because items in returned object are for each power plant and operational units
-    production = pd.DataFrame(objData.groupby("fueltype").sum())
-    production.columns = ["capacity", "output"]
-
-    # check output values coincide with total capacity by fuel type
-    check_values = production.output <= production.capacity
-    modes_with_capacity_exceeded = production[~check_values].index.tolist()
-    for mode in modes_with_capacity_exceeded:
-        logger.warning(f"Capacity exceeded for {mode} in {zone_key} at {dt}")
-
-    # For storage, note that load will be negative, and generation positive.
-    # We require the opposite
-    PRODUCTION_MODE_MAPPING = {
-        "biomass": ["Biofuel"],
-        "coal": ["COAL", "IPPCOAL"],
-        "gas": ["LNG", "IPPLNG"],
-        "geothermal": ["Geothermal"],
-        "oil": ["OIL", "DIESEL"],
-        "hydro": ["HYDRO"],
-        "nuclear": ["NUCLEAR"],
-        "solar": ["SOLAR"],
-        "wind": ["WIND"],
-        "unknown": ["COGEN"],
-    }
-    STORAGE_MODE_MAPPING = {
-        "hydro": ["HYDRO_PUMPING", "HYDRO_DISCHARGE"],
-        "battery": ["BATTERY_CHARGING", "BATTERY_DISCHARGE"],
-    }
+    for mode, mode_capacity in capacity.items():
+        if (getattr(production_mix, mode) or 0) > mode_capacity:
+            logger.warning(f"Capacity exceeded for {mode} in {zone_key} at {dt}")
 
     production_breakdown = ProductionBreakdownList(logger)
-    production_mix = ProductionMix()
-    for mode, parser_modes in PRODUCTION_MODE_MAPPING.items():
-        parser_modes_in_df = [
-            parser_mode
-            for parser_mode in parser_modes
-            if parser_mode in production.index
-        ]
-        production_mix.add_value(
-            mode,
-            production.loc[parser_modes_in_df].output.sum(),
-        )
-    storage_mix = StorageMix()
-    for mode, storage_modes in STORAGE_MODE_MAPPING.items():
-        storage_modes_in_df = [
-            storage_mode
-            for storage_mode in storage_modes
-            if storage_mode in production.index
-        ]
-        storage_mix.add_value(
-            mode,
-            -1 * production.loc[storage_modes_in_df].output.sum(),
-        )
     production_breakdown.append(
         zoneKey=zone_key,
         datetime=dt,
@@ -165,17 +137,7 @@ def fetch_production(
         production=production_mix,
         storage=storage_mix,
     )
-
-    capacity = {}
-    for mode, parser_modes in PRODUCTION_MODE_MAPPING.items():
-        parser_modes_in_df = [
-            parser_mode
-            for parser_mode in parser_modes
-            if parser_mode in production.index
-        ]
-        capacity[mode] = production.loc[parser_modes_in_df].capacity.sum()
-
-    return [{**e, **{"capacity": capacity}} for e in production_breakdown.to_list()]
+    return [{**e, "capacity": dict(capacity)} for e in production_breakdown.to_list()]
 
 
 if __name__ == "__main__":

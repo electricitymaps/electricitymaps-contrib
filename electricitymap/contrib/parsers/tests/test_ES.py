@@ -18,11 +18,20 @@ ZONE_FIXTURES = [
     (ZoneKey("ES-CE"), "demandaGeneracionPeninsulaCeuta.json", "2026-04-21"),
 ]
 
+# (zone_key, mock_filename, target_date) — Extra upstream responses used only by the exchange tests.
+ZONE_EXCHANGE_ONLY_FIXTURES = [
+    (ZoneKey("ES-CN-IG"), "demandaGeneracionCanariasLaGomera.json", "2026-08-01"),
+    (ZoneKey("ES-CE"), "demandaGeneracionPeninsulaCeutaEnlace.json", "2026-12-03"),
+]
+
 
 @pytest.fixture(autouse=True)
 def mock_response(requests_mock):
     # The upstream payloads are JSONP-wrapped, not strictly valid JSON.
-    for zone_key, filename, target_date in ZONE_FIXTURES:
+    for zone_key, filename, target_date in [
+        *ZONE_FIXTURES,
+        *ZONE_EXCHANGE_ONLY_FIXTURES,
+    ]:
         with open(f"{MOCKS_DIR}/{filename}", "rb") as data:
             requests_mock.register_uri(
                 GET,
@@ -59,8 +68,16 @@ def test_fetch_production(requests_mock, session, snapshot, zone_key, target_dat
         (ZoneKey("ES"), ZoneKey("PT"), "2024-10-26"),
         (ZoneKey("ES-IB-IZ"), ZoneKey("ES-IB-MA"), "2024-10-26"),
         (ZoneKey("ES-CN-FV"), ZoneKey("ES-CN-LZ"), "2026-04-28"),
+        (ZoneKey("ES-CN-IG"), ZoneKey("ES-CN-TE"), "2026-08-01"),
+        (ZoneKey("ES"), ZoneKey("ES-CE"), "2026-12-03"),
     ],
-    ids=["ES->PT", "ES-IB-IZ->ES-IB-MA", "ES-CN-FV->ES-CN-LZ"],
+    ids=[
+        "ES->PT",
+        "ES-IB-IZ->ES-IB-MA",
+        "ES-CN-FV->ES-CN-LZ",
+        "ES-CN-IG->ES-CN-TE",
+        "ES->ES-CE",
+    ],
 )
 def test_fetch_exchange(
     requests_mock, session, snapshot, zone_key1, zone_key2, target_date

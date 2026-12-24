@@ -74,27 +74,54 @@ capacity:
     - datetime: '2023-11-01'
       source: EIA.gov
       value: 376.1
+    - datetime: '2024-01-01'
+      source: EIA.gov
+      value: 376.3
     - datetime: '2024-02-01'
       source: EIA.gov
-      value: 402.1
+      value: 402.3
     - datetime: '2024-09-01'
       source: EIA.gov
-      value: 404.6
-    - datetime: '2024-11-01'
-      source: EIA.gov
       value: 404.8
+    - datetime: '2024-10-01'
+      source: EIA.gov
+      value: 393.8
     - datetime: '2024-12-01'
       source: EIA.gov
-      value: 429.8
-    - datetime: '2025-02-01'
-      source: EIA.gov
       value: 418.8
-    - datetime: '2025-05-01'
+    - datetime: '2025-01-01'
       source: EIA.gov
-      value: 419.9
-    - datetime: '2025-11-01'
+      value: 439.9
+    - datetime: '2025-03-01'
+      source: EIA.gov
+      value: 450.0
+    - datetime: '2025-06-01'
+      source: EIA.gov
+      value: 451.9
+    - datetime: '2025-07-01'
+      source: EIA.gov
+      value: 435.9
+    - datetime: '2025-09-01'
+      source: EIA.gov
+      value: 429.9
+    - datetime: '2025-12-01'
+      source: EIA.gov
+      value: 508.9
+    - datetime: '2026-01-01'
       source: EIA.gov
       value: 397.9
+    - datetime: '2026-02-01'
+      source: EIA.gov
+      value: 487.1
+    - datetime: '2026-05-01'
+      source: EIA.gov
+      value: 639.0
+    - datetime: '2026-06-01'
+      source: EIA.gov
+      value: 648.9
+    - datetime: '2026-07-01'
+      source: EIA.gov
+      value: 658.9
   biomass:
     - datetime: '2017-01-01'
       source: EIA.gov
@@ -204,33 +231,33 @@ capacity:
     - datetime: '2023-12-01'
       source: EIA.gov
       value: 2096.1
+    - datetime: '2024-01-01'
+      source: EIA.gov
+      value: 2076.1
+    - datetime: '2024-03-01'
+      source: EIA.gov
+      value: 2079.3
     - datetime: '2024-05-01'
       source: EIA.gov
-      value: 2085.3
+      value: 2068.5
     - datetime: '2024-07-01'
       source: EIA.gov
-      value: 2025.3
+      value: 2008.5
     - datetime: '2025-01-01'
       source: EIA.gov
-      value: 2025.0
-    - datetime: '2025-03-01'
-      source: EIA.gov
-      value: 2016.0
-    - datetime: '2025-05-01'
-      source: EIA.gov
-      value: 2008.5
+      value: 1990.0
     - datetime: '2025-08-01'
       source: EIA.gov
-      value: 2011.7
-    - datetime: '2025-11-01'
-      source: EIA.gov
-      value: 2009.8
+      value: 1993.2
     - datetime: '2025-12-01'
       source: EIA.gov
-      value: 2002.6
-    - datetime: '2026-01-01'
-      source: EIA.gov
       value: 1986.0
+    - datetime: '2026-03-01'
+      source: EIA.gov
+      value: 1988.8
+    - datetime: '2026-05-01'
+      source: EIA.gov
+      value: 1985.6
   coal:
     - datetime: '2017-01-01'
       source: EIA.gov
@@ -331,9 +358,18 @@ capacity:
     - datetime: '2024-06-01'
       source: EIA.gov
       value: 39191.1
+    - datetime: '2025-01-01'
+      source: EIA.gov
+      value: 38326.2
     - datetime: '2025-02-01'
       source: EIA.gov
+      value: 37880.7
+    - datetime: '2026-01-01'
+      source: EIA.gov
       value: 38745.6
+    - datetime: '2026-06-01'
+      source: EIA.gov
+      value: 37880.7
   gas:
     - datetime: '2017-01-01'
       source: EIA.gov
@@ -341,6 +377,9 @@ capacity:
     - datetime: '2017-02-01'
       source: EIA.gov
       value: 79897.9
+    - datetime: '2017-03-01'
+      source: EIA.gov
+      value: 79918.9
     - datetime: '2017-04-01'
       source: EIA.gov
       value: 80751.9
@@ -505,58 +544,55 @@ capacity:
       value: 104332.7
     - datetime: '2024-01-01'
       source: EIA.gov
-      value: 104339.0
+      value: 104932.2
     - datetime: '2024-03-01'
       source: EIA.gov
-      value: 104336.0
+      value: 104929.2
     - datetime: '2024-04-01'
       source: EIA.gov
-      value: 104337.0
+      value: 104930.2
     - datetime: '2024-06-01'
       source: EIA.gov
-      value: 104182.0
+      value: 104775.2
     - datetime: '2024-07-01'
       source: EIA.gov
-      value: 104184.0
-    - datetime: '2024-08-01'
-      source: EIA.gov
-      value: 104186.5
+      value: 104777.2
     - datetime: '2024-09-01'
       source: EIA.gov
-      value: 104189.7
+      value: 104780.4
     - datetime: '2024-12-01'
       source: EIA.gov
-      value: 104177.2
+      value: 104767.9
     - datetime: '2025-01-01'
       source: EIA.gov
-      value: 104938.7
-    - datetime: '2025-02-01'
-      source: EIA.gov
-      value: 104819.8
+      value: 104928.0
     - datetime: '2025-03-01'
       source: EIA.gov
-      value: 104806.8
-    - datetime: '2025-04-01'
-      source: EIA.gov
-      value: 104760.4
+      value: 104900.6
     - datetime: '2025-05-01'
       source: EIA.gov
-      value: 104742.5
-    - datetime: '2025-06-01'
-      source: EIA.gov
-      value: 104358.5
+      value: 104902.6
     - datetime: '2025-07-01'
       source: EIA.gov
-      value: 104356.5
+      value: 104900.6
     - datetime: '2025-08-01'
       source: EIA.gov
-      value: 104359.1
-    - datetime: '2025-11-01'
-      source: EIA.gov
-      value: 104359.3
+      value: 104903.2
     - datetime: '2026-01-01'
       source: EIA.gov
       value: 103814.0
+    - datetime: '2026-02-01'
+      source: EIA.gov
+      value: 104037.8
+    - datetime: '2026-04-01'
+      source: EIA.gov
+      value: 105015.2
+    - datetime: '2026-05-01'
+      source: EIA.gov
+      value: 104639.2
+    - datetime: '2026-06-01'
+      source: EIA.gov
+      value: 105112.6
   geothermal:
     - datetime: '2017-01-01'
       source: EIA.gov
@@ -588,11 +624,8 @@ capacity:
       value: 3290.3
     - datetime: '2024-01-01'
       source: EIA.gov
-      value: 3287.5
-    - datetime: '2025-03-01'
-      source: EIA.gov
       value: 3291.6
-    - datetime: '2025-11-01'
+    - datetime: '2025-01-01'
       source: EIA.gov
       value: 3290.7
   hydro storage:
@@ -723,28 +756,28 @@ capacity:
       value: 5336.5
     - datetime: '2024-01-01'
       source: EIA.gov
-      value: 5322.0
+      value: 5521.5
     - datetime: '2024-06-01'
       source: EIA.gov
-      value: 5197.4
+      value: 5396.9
     - datetime: '2024-09-01'
       source: EIA.gov
-      value: 5195.6
+      value: 5395.1
     - datetime: '2025-01-01'
       source: EIA.gov
-      value: 5386.1
-    - datetime: '2025-03-01'
+      value: 5534.4
+    - datetime: '2025-06-01'
       source: EIA.gov
-      value: 5395.1
-    - datetime: '2025-05-01'
-      source: EIA.gov
-      value: 5246.3
-    - datetime: '2025-11-01'
-      source: EIA.gov
-      value: 5376.3
+      value: 5385.6
     - datetime: '2026-01-01'
       source: EIA.gov
       value: 5585.6
+    - datetime: '2026-02-01'
+      source: EIA.gov
+      value: 5373.6
+    - datetime: '2026-06-01'
+      source: EIA.gov
+      value: 5385.6
   solar:
     - datetime: '2017-01-01'
       source: EIA.gov
@@ -752,6 +785,9 @@ capacity:
     - datetime: '2017-02-01'
       source: EIA.gov
       value: 1706.7
+    - datetime: '2017-03-01'
+      source: EIA.gov
+      value: 1720.0
     - datetime: '2017-04-01'
       source: EIA.gov
       value: 1721.2
@@ -773,6 +809,9 @@ capacity:
     - datetime: '2017-10-01'
       source: EIA.gov
       value: 1808.7
+    - datetime: '2017-11-01'
+      source: EIA.gov
+      value: 1978.4
     - datetime: '2017-12-01'
       source: EIA.gov
       value: 2200.4
@@ -994,73 +1033,97 @@ capacity:
       value: 10991.0
     - datetime: '2024-01-01'
       source: EIA.gov
-      value: 11311.1
+      value: 11323.8
     - datetime: '2024-02-01'
       source: EIA.gov
-      value: 11426.6
+      value: 11439.3
     - datetime: '2024-03-01'
       source: EIA.gov
-      value: 11564.4
+      value: 11579.5
     - datetime: '2024-04-01'
       source: EIA.gov
-      value: 11711.6
+      value: 11734.2
     - datetime: '2024-05-01'
       source: EIA.gov
-      value: 12028.1
+      value: 12052.7
     - datetime: '2024-06-01'
       source: EIA.gov
-      value: 12435.2
+      value: 12461.8
     - datetime: '2024-07-01'
       source: EIA.gov
-      value: 12457.2
+      value: 12487.5
     - datetime: '2024-08-01'
       source: EIA.gov
-      value: 12531.8
+      value: 12562.1
     - datetime: '2024-09-01'
       source: EIA.gov
-      value: 12778.1
+      value: 12806.4
     - datetime: '2024-10-01'
       source: EIA.gov
-      value: 13274.1
+      value: 12904.4
     - datetime: '2024-11-01'
       source: EIA.gov
-      value: 13638.7
+      value: 13670.6
     - datetime: '2024-12-01'
       source: EIA.gov
-      value: 14659.9
+      value: 14791.3
     - datetime: '2025-01-01'
       source: EIA.gov
-      value: 15061.5
+      value: 15453.0
     - datetime: '2025-02-01'
       source: EIA.gov
-      value: 15287.6
+      value: 15581.3
     - datetime: '2025-03-01'
       source: EIA.gov
-      value: 15637.1
+      value: 15939.4
     - datetime: '2025-04-01'
       source: EIA.gov
-      value: 15855.9
+      value: 16163.1
     - datetime: '2025-05-01'
       source: EIA.gov
-      value: 15974.3
+      value: 16200.0
     - datetime: '2025-06-01'
       source: EIA.gov
-      value: 16051.2
+      value: 16415.8
     - datetime: '2025-07-01'
       source: EIA.gov
-      value: 16282.4
+      value: 16673.0
     - datetime: '2025-08-01'
       source: EIA.gov
-      value: 16309.7
+      value: 16717.9
+    - datetime: '2025-09-01'
+      source: EIA.gov
+      value: 16745.9
+    - datetime: '2025-10-01'
+      source: EIA.gov
+      value: 16830.2
     - datetime: '2025-11-01'
       source: EIA.gov
-      value: 16809.3
+      value: 17134.4
     - datetime: '2025-12-01'
       source: EIA.gov
-      value: 17565.4
+      value: 18048.8
     - datetime: '2026-01-01'
       source: EIA.gov
       value: 17916.6
+    - datetime: '2026-02-01'
+      source: EIA.gov
+      value: 18060.2
+    - datetime: '2026-03-01'
+      source: EIA.gov
+      value: 18448.0
+    - datetime: '2026-04-01'
+      source: EIA.gov
+      value: 18544.4
+    - datetime: '2026-05-01'
+      source: EIA.gov
+      value: 18570.2
+    - datetime: '2026-06-01'
+      source: EIA.gov
+      value: 18905.7
+    - datetime: '2026-07-01'
+      source: EIA.gov
+      value: 19251.7
   unknown:
     - datetime: '2017-01-01'
       source: EIA.gov
@@ -1165,15 +1228,27 @@ capacity:
     - datetime: '2024-12-01'
       source: EIA.gov
       value: 11459.6
+    - datetime: '2025-01-01'
+      source: EIA.gov
+      value: 11476.2
+    - datetime: '2025-03-01'
+      source: EIA.gov
+      value: 11469.0
     - datetime: '2025-05-01'
       source: EIA.gov
-      value: 11514.5
+      value: 11523.9
     - datetime: '2025-12-01'
       source: EIA.gov
-      value: 11718.5
+      value: 11727.9
     - datetime: '2026-01-01'
       source: EIA.gov
       value: 11711.3
+    - datetime: '2026-02-01'
+      source: EIA.gov
+      value: 11727.9
+    - datetime: '2026-06-01'
+      source: EIA.gov
+      value: 11982.2
 center_point:
   - -82.09830495576169
   - 39.25470269209093
@@ -1246,59 +1321,59 @@ emissionFactors:
     coal:
       - datetime: '2020-01-01'
         source: eGrid 2020
-        value: 975.3515271166856
+        value: 974.86
       - datetime: '2021-01-01'
         source: eGrid 2021
-        value: 980.7263309760772
+        value: 980.23
       - datetime: '2022-01-01'
         source: eGrid 2022
-        value: 1005.4635485098644
+        value: 1004.96
       - datetime: '2023-01-01'
         source: eGrid 2023
-        value: 1013.0108447809346
+        value: 1011.53
     gas:
       - datetime: '2020-01-01'
         source: eGrid 2020
-        value: 398.9853568004252
+        value: 398.67
       - datetime: '2021-01-01'
         source: eGrid 2021
-        value: 395.0916408590434
+        value: 394.89
       - datetime: '2022-01-01'
         source: eGrid 2022
-        value: 397.3283226131341
+        value: 397.02
       - datetime: '2023-01-01'
         source: eGrid 2023
-        value: 395.91087384158783
+        value: 391.14
     geothermal:
       - _comment: Mean of all US zones
         datetime: '2020-01-01'
         source: eGrid 2020
-        value: 70.87985131255388
+        value: 70.84
       - _comment: Mean of all US zones
         datetime: '2021-01-01'
         source: eGrid 2021
-        value: 78.28737905336972
+        value: 78.25
       - _comment: Mean of all US zones
         datetime: '2022-01-01'
         source: eGrid 2022
-        value: 29.707905036391203
+        value: 29.69
       - _comment: Mean of all US zones
         datetime: '2023-01-01'
         source: eGrid 2023
-        value: 28.739435464835893
+        value: 28.73
     oil:
       - datetime: '2020-01-01'
         source: eGrid 2020
-        value: 751.521332687618
+        value: 751.14
       - datetime: '2021-01-01'
         source: eGrid 2021
-        value: 970.0182040427067
+        value: 969.53
       - datetime: '2022-01-01'
         source: eGrid 2022
-        value: 925.272532343084
+        value: 924.81
       - datetime: '2023-01-01'
         source: eGrid 2023
-        value: 860.2336465682306
+        value: 859.8
   lifecycle:
     battery discharge:
       - _comment: used storage values greater than zero.
@@ -1341,75 +1416,75 @@ emissionFactors:
       - _comment: Mean of all US zones
         datetime: '2020-01-01'
         source: eGrid 2020
-        value: 281.38853074481284
+        value: 281.25
       - _comment: Mean of all US zones
         datetime: '2021-01-01'
         source: eGrid 2021
-        value: 280.6015234636058
+        value: 280.46
       - _comment: Mean of all US zones
         datetime: '2022-01-01'
         source: eGrid 2022
-        value: 274.05045073430733
+        value: 273.91
       - _comment: Mean of all US zones
         datetime: '2023-01-01'
         source: eGrid 2023
-        value: 282.7016835752059
+        value: 282.56
     coal:
       - datetime: '2020-01-01'
         source: eGrid 2020; IPCC 2014
-        value: 1035.3515271166857
+        value: 1034.86
       - datetime: '2021-01-01'
         source: eGrid 2021; IPCC 2014
-        value: 1040.7263309760772
+        value: 1040.23
       - datetime: '2022-01-01'
         source: eGrid 2022; IPCC 2014
-        value: 1065.4635485098643
+        value: 1064.96
       - datetime: '2023-01-01'
         source: eGrid 2023; IPCC 2014
-        value: 1073.0108447809346
+        value: 1071.53
     gas:
       - datetime: '2020-01-01'
         source: eGrid 2020; IPCC 2014
-        value: 518.9853568004253
+        value: 518.67
       - datetime: '2021-01-01'
         source: eGrid 2021; IPCC 2014
-        value: 515.0916408590434
+        value: 514.89
       - datetime: '2022-01-01'
         source: eGrid 2022; IPCC 2014
-        value: 517.3283226131341
+        value: 517.02
       - datetime: '2023-01-01'
         source: eGrid 2023; IPCC 2014
-        value: 515.9108738415878
+        value: 511.14
     geothermal:
       - _comment: Mean of all US zones
         datetime: '2020-01-01'
         source: eGrid 2020; IPCC 2014
-        value: 108.87985131255388
+        value: 108.84
       - _comment: Mean of all US zones
         datetime: '2021-01-01'
         source: eGrid 2021; IPCC 2014
-        value: 116.28737905336972
+        value: 116.25
       - _comment: Mean of all US zones
         datetime: '2022-01-01'
         source: eGrid 2022; IPCC 2014
-        value: 67.7079050363912
+        value: 67.69
       - _comment: Mean of all US zones
         datetime: '2023-01-01'
         source: eGrid 2023; IPCC 2014
-        value: 66.73943546483589
+        value: 66.73
     oil:
       - datetime: '2020-01-01'
         source: eGrid 2020; IPCC 2014
-        value: 995.521332687618
+        value: 995.14
       - datetime: '2021-01-01'
         source: eGrid 2021; IPCC 2014
-        value: 1214.0182040427067
+        value: 1213.53
       - datetime: '2022-01-01'
         source: eGrid 2022; IPCC 2014
-        value: 1169.272532343084
+        value: 1168.81
       - datetime: '2023-01-01'
         source: eGrid 2023; IPCC 2014
-        value: 1104.2336465682306
+        value: 1103.8
     solar:
       datetime: '2021-01-01'
       source: INCER ACV

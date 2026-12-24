@@ -10,7 +10,7 @@ PRINT_DETAILS=battery_storage uv run test_parser GB   -> which prints the batter
 
 import os
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from io import BytesIO
 from logging import Logger, getLogger
 from zoneinfo import ZoneInfo
@@ -22,6 +22,7 @@ from requests import Response, Session
 from electricitymap.contrib.lib.models.event_lists import (
     PriceList,
     ProductionBreakdownList,
+    TotalConsumptionList,
 )
 from electricitymap.contrib.lib.models.events import (
     EventSourceType,
@@ -38,6 +39,22 @@ ZONE_KEY = ZoneKey("GB")
 
 NESO_API = "https://api.neso.energy/api/3/action/datastore_search_sql"
 NESO_GENERATION_DATASET_ID = "f93d1835-75bc-43e5-84ad-12472b180a98"
+# https://www.neso.energy/data-portal/day-ahead-wind-forecast
+# "Day Ahead Wind Forecast": rolling ~24h window holding only the latest published forecast.
+NESO_WIND_DAY_AHEAD_FORECAST_DATASET_ID = "b2f03146-f05d-4824-a663-3a4f36090c71"
+# "Historic Day Ahead Wind Forecasts": archive of past forecasts, lags the live dataset by about a day.
+NESO_WIND_DAY_AHEAD_FORECAST_HISTORY_DATASET_ID = "7524ec65-f782-4258-aaf8-5b926c17b966"
+# https://www.neso.energy/data-portal/2-14-days-ahead-national-demand-forecast
+# "2-14 Days Ahead Half Hourly Forecast": rolling ~14-day-ahead window holding only the
+# latest published forecast, at half-hourly granularity.
+NESO_DEMAND_HALF_HOURLY_FORECAST_DATASET_ID = "7c0411cd-2714-4bb5-a408-adb065edf34d"
+# https://www.neso.energy/data-portal/day-ahead-half-hourly-demand-forecast-performance
+# "Day Ahead Half Hourly Demand Forecast Performance": historic half-hourly day-ahead (D+1)
+# forecasts (alongside outturn/error metrics we don't use) since April 2021. Used as the
+# historical fallback since the 2-14 day forecast has no matching half-hourly archive.
+NESO_DEMAND_DAY_AHEAD_HALF_HOURLY_PERFORMANCE_DATASET_ID = (
+    "08e41551-80f8-4e28-a416-ea473a695db9"
+)
 
 ELEXON_BMU_UNITS = "https://data.elexon.co.uk/bmrs/api/v1/reference/bmunits/all"
 ELEXON_PN_STREAM = "https://data.elexon.co.uk/bmrs/api/v1/datasets/PN/stream"
@@ -75,9 +92,9 @@ def fetch_price(
     return prices from day-ahead market data.
     """
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     target_datetime = (
-        now if target_datetime is None else target_datetime.astimezone(timezone.utc)
+        now if target_datetime is None else target_datetime.astimezone(UTC)
     )
     is_today = target_datetime.date() == now.date()
 
@@ -112,7 +129,7 @@ def fetch_price(
                 "Exception when parsing price API response: missing 'date' for daily market data.",
                 zone_key,
             )
-        day = datetime.strptime(date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        day = datetime.strptime(date, "%Y-%m-%d").replace(tzinfo=UTC)
 
         for daily_zone_data in daily_market_data:
             zone_code = daily_zone_data.get("perimetre")
@@ -155,6 +172,126 @@ def fetch_price(
     return price_list.to_list()
 
 
+@refetch_frequency(timedelta(days=1))
+def fetch_wind_forecasts_day_ahead(
+    zone_key: ZoneKey = ZONE_KEY,
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list[dict]:
+    """Requests the NESO national day-ahead wind forecast.
+
+    NESO only exposes the latest published day-ahead forecast (a rolling ~24h
+    window) in the live dataset; requests for a specific target_datetime fall
+    back to NESO's historical day-ahead forecast archive, which lags the live
+    dataset by about a day.
+    """
+    session = session or Session()
+
+    if target_datetime is None:
+        sql_query = f"""SELECT * FROM "{NESO_WIND_DAY_AHEAD_FORECAST_DATASET_ID}" ORDER BY "Datetime_GMT" ASC"""
+    else:
+        target_datetime = target_datetime.astimezone(UTC)
+        start_datetime = target_datetime - timedelta(days=1)
+        end_datetime = target_datetime + timedelta(days=1)
+        sql_query = f"""SELECT * FROM "{NESO_WIND_DAY_AHEAD_FORECAST_HISTORY_DATASET_ID}" WHERE "Datetime_GMT" >= '{start_datetime.strftime("%Y-%m-%d")}' AND "Datetime_GMT" <= '{end_datetime.strftime("%Y-%m-%d")}' ORDER BY "Datetime_GMT" ASC"""
+
+    res: Response = session.get(NESO_API, params={"sql": sql_query})
+    if not res.ok:
+        raise ParserException(
+            PARSER,
+            f"Exception when fetching wind day-ahead forecast error code: {res.status_code}: {res.text}",
+            zone_key,
+        )
+
+    records = res.json()["result"]["records"]
+    if not records:
+        raise ParserException(
+            PARSER,
+            "No wind day-ahead forecast data found",
+            zone_key,
+        )
+
+    production_list = ProductionBreakdownList(logger=logger)
+    for row in records:
+        dt = datetime.fromisoformat(row["Datetime_GMT"]).replace(tzinfo=UTC)
+
+        production_mix = ProductionMix()
+        production_mix.add_value("wind", float(row["Incentive_forecast"]))
+
+        production_list.append(
+            zoneKey=zone_key,
+            datetime=dt,
+            production=production_mix,
+            source="neso.energy",
+            sourceType=EventSourceType.forecasted,
+        )
+
+    return production_list.to_list()
+
+
+@refetch_frequency(timedelta(days=1))
+def fetch_consumption_forecast(
+    zone_key: ZoneKey = ZONE_KEY,
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list[dict]:
+    """Requests the NESO national demand forecast at half-hourly granularity.
+
+    Uses the live "2-14 Days Ahead Half Hourly Forecast" dataset, which only
+    exposes the latest published forecast (a rolling ~14-day-ahead window).
+    Requests for a specific target_datetime instead use NESO's "Day Ahead
+    Half Hourly Demand Forecast Performance" archive: it only covers the
+    1-day-ahead horizon, but keeps the same half-hourly granularity as the
+    live dataset (the 2-14 day forecast has no matching half-hourly archive).
+    """
+    session = session or Session()
+
+    if target_datetime is None:
+        sql_query = f"""SELECT * FROM "{NESO_DEMAND_HALF_HOURLY_FORECAST_DATASET_ID}" ORDER BY "GDATETIME" ASC"""
+    else:
+        target_date = target_datetime.astimezone(TIMEZONE).date()
+        start_date = target_date - timedelta(days=1)
+        end_date = target_date + timedelta(days=1)
+        sql_query = f"""SELECT * FROM "{NESO_DEMAND_DAY_AHEAD_HALF_HOURLY_PERFORMANCE_DATASET_ID}" WHERE "Datetime" >= '{start_date.strftime("%Y-%m-%d")}' AND "Datetime" <= '{end_date.strftime("%Y-%m-%d")}' ORDER BY "Datetime" ASC"""
+
+    res: Response = session.get(NESO_API, params={"sql": sql_query})
+    if not res.ok:
+        raise ParserException(
+            PARSER,
+            f"Exception when fetching consumption forecast error code: {res.status_code}: {res.text}",
+            zone_key,
+        )
+
+    records = res.json()["result"]["records"]
+    if not records:
+        raise ParserException(
+            PARSER,
+            "No consumption forecast data found",
+            zone_key,
+        )
+
+    consumption_list = TotalConsumptionList(logger)
+    for row in records:
+        if target_datetime is None:
+            dt = datetime.fromisoformat(row["GDATETIME"]).replace(tzinfo=UTC)
+            value = row["NATIONALDEMAND"]
+        else:
+            dt = datetime.fromisoformat(row["Datetime"]).replace(tzinfo=TIMEZONE)
+            value = row["Demand_Forecast"]
+
+        consumption_list.append(
+            zoneKey=zone_key,
+            datetime=dt,
+            source="neso.energy",
+            consumption=float(value),
+            sourceType=EventSourceType.forecasted,
+        )
+
+    return consumption_list.to_list()
+
+
 @refetch_frequency(timedelta(hours=72))
 def fetch_production(
     zone_key: ZoneKey,
@@ -169,8 +306,8 @@ def fetch_production(
         end_datetime = datetime.now(tz=ZoneInfo("UTC"))
         sql_query = f"""SELECT * FROM "{NESO_GENERATION_DATASET_ID}" WHERE "DATETIME" >= '{start_datetime.strftime("%Y-%m-%d")}' ORDER BY "DATETIME" ASC"""
 
-    elif target_datetime.astimezone(timezone.utc) > datetime(
-        year=2009, month=1, day=1, tzinfo=timezone.utc
+    elif target_datetime.astimezone(UTC) > datetime(
+        year=2009, month=1, day=1, tzinfo=UTC
     ):
         target_datetime = target_datetime.astimezone(ZoneInfo("Europe/London"))
         start_datetime = target_datetime - timedelta(hours=48)
@@ -241,7 +378,9 @@ def fetch_production(
             datetime=period_start,
             production=production_mix,
             storage=storage_mix,
-            source="neso.energy, elexon.co.uk",
+            # No space after comma so source names stay clean when split on ","
+            # (avoids a leading-space " elexon.co.uk" / https://%20… link; #8779).
+            source="neso.energy,elexon.co.uk",
         )
 
     return production_list.to_list()
@@ -700,6 +839,6 @@ if __name__ == "__main__":
         print(f"fetch_price({zone_key}) ->")
         print(fetch_price(ZoneKey(zone_key)))
 
-    historical_datetime = datetime(2022, 7, 16, 12, tzinfo=timezone.utc)
+    historical_datetime = datetime(2022, 7, 16, 12, tzinfo=UTC)
     print(f"fetch_price(target_datetime={historical_datetime.isoformat()}) ->")
     print(fetch_price(target_datetime=historical_datetime))

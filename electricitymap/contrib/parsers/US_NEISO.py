@@ -5,7 +5,7 @@
 
 import io
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from logging import Logger, getLogger
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -45,7 +45,14 @@ generation_mapping = {
     "Refuse": "biomass",
     "LandfillGas": "biomass",
     "Solar": "solar",
+    "Other": "unknown",  # Battery discharge before BATTERIES_KEY_SINCE
 }
+
+# ISO-NE reports batteries under their own "Batteries" key since 2026-05-14
+# (first row at 10:25 EDT). Until then battery discharge was part of "Other",
+# which now holds the remaining resources, including demand response:
+# https://isonewswire.com/2026/05/14/batteries-now-reflected-in-real-time-resource-mix-charts-on-iso-express/
+BATTERIES_KEY_SINCE = datetime(2026, 5, 14, 10, 25, tzinfo=ZoneInfo("America/New_York"))
 
 
 def get_json_data(
@@ -55,7 +62,7 @@ def get_json_data(
 
     epoch_time = str(int(time.time()))
 
-    target_datetime = target_datetime or datetime.now(tz=timezone.utc)
+    target_datetime = target_datetime or datetime.now(tz=UTC)
     target_ne = target_datetime.astimezone(tz=ZoneInfo("America/New_York"))
     target_ne_day = target_ne.strftime("%m/%d/%Y")
 
@@ -85,7 +92,7 @@ def production_data_processer(
     Separates datetime key and converts to a datetime object.
     """
 
-    other_keys = {"BeginDateMs", "Renewables", "BeginDate", "Other"}
+    other_keys = {"BeginDateMs", "Renewables", "BeginDate", "Batteries"}
     known_keys = generation_mapping.keys() | other_keys
 
     unmapped = set()
@@ -112,8 +119,11 @@ def production_data_processer(
             )
             continue
 
+        battery_discharge = datapoint.pop("Batteries", None)
+        if dt < BATTERIES_KEY_SINCE:
+            battery_discharge = datapoint.pop("Other", None)
         # neiso storage flow signs are opposite to EM
-        battery_storage = -1 * datapoint.pop("Other", 0.0)
+        battery_storage = -battery_discharge if battery_discharge else 0.0
         storage_mix = StorageMix(battery=battery_storage, hydro=None)
 
         production_mix = ProductionMix()
@@ -248,9 +258,9 @@ def fetch_consumption_forecast(
     session = session or Session()
 
     target_datetime = (
-        datetime.now(timezone.utc)
+        datetime.now(UTC)
         if target_datetime is None
-        else target_datetime.astimezone(timezone.utc)
+        else target_datetime.astimezone(UTC)
     )
     target_datetime = target_datetime.astimezone(tz=ZoneInfo("America/New_York"))
     postdata = {
@@ -289,9 +299,9 @@ def fetch_wind_solar_forecasts(
 
     # Datetime
     target_datetime = (
-        datetime.now(timezone.utc)
+        datetime.now(UTC)
         if target_datetime is None
-        else target_datetime.astimezone(timezone.utc)
+        else target_datetime.astimezone(UTC)
     )
     target_datetime = target_datetime.astimezone(tz=ZoneInfo("America/New_York"))
     if (

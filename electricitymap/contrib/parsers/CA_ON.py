@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import re
 from collections import defaultdict
 from datetime import date, datetime, time, timedelta, timezone
 from logging import Logger, getLogger
@@ -19,6 +20,7 @@ from electricitymap.contrib.lib.models.events import (
     EventSourceType,
     GridAlertType,
     ProductionMix,
+    StorageMix,
 )
 from electricitymap.contrib.types import ZoneKey
 
@@ -73,6 +75,11 @@ MODES = {
     "SOLAR": "solar",
     "WIND": "wind",
 }
+# IESO has no dedicated fuel category for battery storage; it reports the
+# battery units under FuelType "OTHER". Match the known battery units by name so
+# only they are moved into storage and any other "OTHER" plant keeps the
+# existing warn-and-skip path.
+BATTERY_NAME_PATTERN = re.compile(r"BESS|BATTERY|STORAGE", re.IGNORECASE)
 NAMESPACE = "{http://www.theIMO.com/schema}"
 PRICE_URL = (
     "http://reports.ieso.ca/public/DispUnconsHOEP/PUB_DispUnconsHOEP_{YYYYMMDD}.xml"
@@ -151,15 +158,22 @@ def fetch_production(
         if xml is None:
             continue
 
-        # Collect the source data into a dictionary keying ProductionMix objects by
-        # the time of day at which they occurred.
+        # Collect the source data into dictionaries keying ProductionMix and
+        # StorageMix objects by the time of day at which they occurred.
         mixes: defaultdict[time, ProductionMix] = defaultdict(ProductionMix)
+        storages: defaultdict[time, StorageMix] = defaultdict(StorageMix)
         for generator in xml.iter(NAMESPACE + "Generator"):
-            try:
-                mode = MODES[generator.findtext(NAMESPACE + "FuelType")]
-            except KeyError as error:
-                logger.warning(error)
-                continue
+            fuel_type = generator.findtext(NAMESPACE + "FuelType")
+            name = generator.findtext(NAMESPACE + "GeneratorName") or ""
+            is_battery = fuel_type == "OTHER" and bool(
+                BATTERY_NAME_PATTERN.search(name)
+            )
+            if not is_battery:
+                try:
+                    mode = MODES[fuel_type]
+                except KeyError as error:
+                    logger.warning(error)
+                    continue
             for output in generator.iter(NAMESPACE + "Output"):
                 try:
                     hour = _parse_hour(output)
@@ -170,14 +184,22 @@ def fetch_production(
                 # for a given plant at a given hour. In the browser, this is
                 # displayed as an "N/A" entry in the table.
                 generation = output.findtext(NAMESPACE + "EnergyMW")
-                mixes[time(hour=hour)].add_value(
-                    mode, None if generation is None else float(generation)
-                )
+                value = None if generation is None else float(generation)
+                if is_battery:
+                    # IESO only publishes battery discharge (positive MW); store
+                    # it as negative to match the storage convention, where
+                    # discharging is negative and charging is positive.
+                    storages[time(hour=hour)].add_value(
+                        "battery", None if value is None else -value
+                    )
+                else:
+                    mixes[time(hour=hour)].add_value(mode, value)
 
-        for time_, mix in mixes.items():
+        for time_ in sorted(mixes.keys() | storages.keys()):
             production_breakdowns.append(
                 datetime=datetime.combine(date_, time_, tzinfo=TIMEZONE),
-                production=mix,
+                production=mixes.get(time_),
+                storage=storages.get(time_),
                 source=SOURCE,
                 zoneKey=ZONE_KEY,
             )
@@ -315,6 +337,11 @@ def fetch_consumption_forecast(
         # Extract Adequacy report
         date_, xml = _fetch_xml(logger, session, current_date, ADEQUACY_URL)
 
+        # Reports older than three months are gone from the server.
+        if xml is None:
+            current_date += timedelta(days=1)
+            continue
+
         # Define the namespace (if applicable)
         NAMESPACE = "{http://www.ieso.ca/schema}"
         ns = {"ns0": "http://www.ieso.ca/schema"}
@@ -370,16 +397,6 @@ def read_adequacy_report(root, logger):
                     timestamp = date_object
                     energy_mw = value.findtext(NAMESPACE + "EnergyMW")
 
-                    # Create production mix
-                    mix: defaultdict[datetime, ProductionMix] = defaultdict(
-                        ProductionMix
-                    )
-                    mix[date_object].add_value(
-                        mode.lower(),
-                        None if energy_mw is None else float(energy_mw),
-                        correct_negative_with_zero=True,
-                    )
-
                     # Get or create ProductionMix for this timestamp
                     if timestamp not in mixes:
                         mixes[timestamp] = ProductionMix()
@@ -391,20 +408,15 @@ def read_adequacy_report(root, logger):
                         correct_negative_with_zero=True,
                     )
 
-                    # Check if this datetime already exists in the production_list
-                    datetime_exists = any(
-                        item["datetime"] == date_object for item in production_list
-                    )
-
-                    # Only append if the datetime doesn't exist yet
-                    if not datetime_exists:
-                        production_list.append(
-                            zoneKey=ZONE_KEY,
-                            datetime=date_object,
-                            production=mix[date_object],
-                            source=SOURCE,
-                            sourceType=EventSourceType.forecasted,
-                        )
+    # Append all combined ProductionMix objects to production_list
+    for timestamp, mix in mixes.items():
+        production_list.append(
+            zoneKey=ZONE_KEY,
+            datetime=timestamp,
+            production=mix,
+            source=SOURCE,
+            sourceType=EventSourceType.forecasted,
+        )
 
     return production_list
 
@@ -508,6 +520,9 @@ def fetch_wind_solar_forecasts(
         else:
             # When VG Forecast is not available, use Adequacy report instead
             date_, xml = _fetch_xml(logger, session, current_date, ADEQUACY_URL)
+            if xml is None:
+                current_date += timedelta(days=1)
+                continue
             production_list_1 = read_adequacy_report(xml, logger)
 
         production_list = ProductionBreakdownList.merge_production_breakdowns(

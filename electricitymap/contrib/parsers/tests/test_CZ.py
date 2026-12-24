@@ -88,6 +88,38 @@ def test_fetch_exchange_forecast_pl(session, snapshot, mock_good_response):
     assert snapshot == result
 
 
+@pytest.fixture
+def mock_http_error_response(requests_mock):
+    """
+    Mocks the CEPS API with an HTTP 500 response. The body is longer
+    than the excerpt kept in the ParserException message.
+    """
+
+    requests_mock.register_uri(
+        POST,
+        CZ.url,
+        status_code=500,
+        text="Internal Server Error " + "x" * 600 + "tail-marker",
+    )
+
+
+def test_fetch_exchange_raises_parser_exception_on_http_error(
+    session, mock_http_error_response
+):
+    with pytest.raises(ParserException) as excinfo:
+        CZ.fetch_exchange(
+            zone_key1=ZoneKey("CZ"),
+            zone_key2=ZoneKey("PL"),
+            session=session,
+            target_datetime=TARGET_DATETIME,
+        )
+
+    message = str(excinfo.value)
+    assert "HTTP 500" in message
+    assert "Internal Server Error" in message
+    assert "tail-marker" not in message
+
+
 def test_fetch_exchange_raises_exception_on_no_data(session, mock_no_data_response):
     with pytest.raises(ParserException):
         CZ.fetch_exchange(
@@ -214,20 +246,12 @@ def test_fetch_production_with_load_error(session, requests_mock):
     assert result[2]["storage"]["hydro"] == -162.5
 
 
-def test_fetch_production_raises_exception_on_no_data(session, requests_mock):
-    mock_xml_content = (
-        '<root xmlns="https://www.ceps.cz/CepsData/StructuredData/1.0">'
-        "<information><name>Generation</name></information>"
-        '<series><serie id="value1" name="TPP [MW]" /></series>'
-        "</root>"
-    )
-    requests_mock.register_uri(POST, CZ.url, text=mock_xml_content)
-
+def test_fetch_production_raises_exception_on_no_data(session, mock_no_data_response):
     with pytest.raises(ParserException):
         CZ.fetch_production(
             zone_key=ZoneKey("CZ"),
             session=session,
-            target_datetime=PRODUCTION_TARGET_DATETIME,
+            target_datetime=TARGET_DATETIME,
         )
 
 

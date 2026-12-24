@@ -3,8 +3,8 @@ import datetime as dt
 import math
 from abc import ABC, abstractmethod
 from collections.abc import Set
-from datetime import datetime, timedelta, timezone
-from enum import Enum
+from datetime import datetime, timedelta
+from enum import StrEnum
 from logging import Logger
 from typing import Any
 
@@ -18,9 +18,14 @@ from electricitymap.contrib.config import (
 )
 from electricitymap.contrib.lib.models.constants import VALID_CURRENCIES
 from electricitymap.contrib.parsers.lib.config import ProductionModes, StorageModes
-from electricitymap.contrib.types import AtcType, MarketAgreementType, ZoneKey
+from electricitymap.contrib.types import (
+    AtcType,
+    DayAheadAuction,
+    MarketAgreementType,
+    ZoneKey,
+)
 
-LOWER_DATETIME_BOUND = datetime(2000, 1, 1, tzinfo=timezone.utc)
+LOWER_DATETIME_BOUND = datetime(2000, 1, 1, tzinfo=dt.UTC)
 
 
 def _is_naive(t: dt.datetime) -> bool:
@@ -283,7 +288,7 @@ class StorageMix(Mix):
         return storage_mix
 
 
-class EventSourceType(str, Enum):
+class EventSourceType(StrEnum):
     measured = "measured"
     forecasted = "forecasted"
     estimated = "estimated"
@@ -328,8 +333,8 @@ class Event(BaseModel, ABC):
             raise ValueError(f"Date is before 2000, this is not plausible: {v}")
         source_type = values.get("sourceType", EventSourceType.measured)
         future_ok = {EventSourceType.forecasted, EventSourceType.published}
-        if source_type not in future_ok and v.astimezone(timezone.utc) > datetime.now(
-            timezone.utc
+        if source_type not in future_ok and v.astimezone(dt.UTC) > datetime.now(
+            dt.UTC
         ) + timedelta(days=1):
             raise ValueError(
                 f"Date is in the future and this is not a forecasted or published point: {v}"
@@ -543,24 +548,122 @@ class Exchange(Event):
         }
 
 
-class ScheduledExchange(Exchange):
-    """Exchange event tagged with a market_agreement_type discriminator
-    distinguishing day-ahead-cleared (A01) and total-cleared (A05) schedules.
+class ScheduledExchange(Event):
+    """A cleared scheduled commercial exchange between two zones, tagged with a
+    market_agreement_type discriminator distinguishing day-ahead-cleared (A01)
+    and total-cleared (A05) schedules.
 
-    Both share Exchange's net-flow shape; the discriminator — mirroring
-    ENTSOE's Contract_MarketAgreement.Type vocabulary — is what keeps
-    them apart in the unified bronze table downstream. Subclassing
-    Exchange (rather than adding an optional field) keeps every other
-    Exchange parser untouched and gives the discriminator a typed,
-    Pydantic-validated home next to where the parser produces it.
+    Carries the two gross directional flows separately:
+      - `scheduledExport`: scheduled flow zone1 -> zone2 (the sorted-first zone
+        exporting), always >= 0.
+      - `scheduledImport`: scheduled flow zone2 -> zone1 (the sorted-first zone
+        importing), always >= 0.
+    A single signed `netFlow` (= scheduledExport - scheduledImport, positive
+    when zone1 exports) is retained for backward compatibility and dropped once
+    downstream readers move to the directional columns.
+
+    Both directions are needed because some providers aggregate the native
+    15-minute MTU schedules into hourly buckets. Per MTU a commercial schedule
+    clears in only one direction, so `scheduledExport` and `scheduledImport`
+    are never both non-zero at 15-minute resolution — but an hourly bucket can
+    contain MTUs that cleared in opposite directions, leaving both gross totals
+    positive. Netting them into a single number is then lossy, so we store each
+    direction and derive `netFlow` from them.
+
+    Modelled as a sibling of `Exchange` (both subclass `Event`) rather than a
+    subtype: it shares the exchange zone-key shape but not the net-flow
+    semantics. This mirrors `ExchangeCapacity`/`ExchangeAtc`, the other
+    directional exchange events.
     """
 
     sourceType: EventSourceType = EventSourceType.published
     marketAgreementType: MarketAgreementType
+    scheduledExport: float | None
+    scheduledImport: float | None
+    # Derived (= scheduledExport - scheduledImport); retained for backward
+    # compatibility until downstream readers use the directional columns.
+    netFlow: float | None
+
+    @validator("zoneKey")
+    def _validate_zone_key(cls, v: str):
+        if "->" not in v:
+            raise ValueError(f"Not an exchange key: {v}")
+        zone_keys = v.split("->")
+        if zone_keys != sorted(zone_keys):
+            raise ValueError(f"Exchange key not sorted: {v}")
+        if v not in EXCHANGES_CONFIG:
+            raise ValueError(f"Unknown zone: {v}")
+        return v
+
+    @validator("scheduledExport", "scheduledImport")
+    def _validate_directional_flow(cls, v: float | None):
+        if v is None:
+            raise ValueError(f"Scheduled exchange direction cannot be None: {v}")
+        if math.isnan(v):
+            raise ValueError(f"Scheduled exchange direction cannot be NaN: {v}")
+        if v < 0:
+            raise ValueError(f"Scheduled exchange direction cannot be negative: {v}")
+        # TODO in the future those checks should be performed in the data quality layer.
+        if abs(v) > 100000:
+            raise ValueError(
+                f"Scheduled exchange direction is implausibly high, above 100GW: {v}"
+            )
+        return v
+
+    @staticmethod
+    def create(
+        logger: Logger,
+        zoneKey: ZoneKey,
+        datetime: datetime,
+        end_datetime: datetime | None,
+        source: str,
+        scheduledExport: float | None,
+        scheduledImport: float | None,
+        marketAgreementType: MarketAgreementType,
+        sourceType: EventSourceType = EventSourceType.published,
+    ) -> "ScheduledExchange | None":
+        try:
+            scheduledExport = _none_safe_round(scheduledExport)
+            scheduledImport = _none_safe_round(scheduledImport)
+            # netFlow is derived so the two directional columns stay the single
+            # source of truth; positive when zone1 exports to zone2.
+            net_flow = (
+                None
+                if scheduledExport is None and scheduledImport is None
+                else (scheduledExport or 0) - (scheduledImport or 0)
+            )
+            return ScheduledExchange(
+                zoneKey=zoneKey,
+                datetime=datetime,
+                end_datetime=end_datetime,
+                source=source,
+                netFlow=_none_safe_round(net_flow),
+                scheduledExport=scheduledExport,
+                scheduledImport=scheduledImport,
+                sourceType=sourceType,
+                marketAgreementType=marketAgreementType,
+            )
+        except ValidationError as e:
+            logger.error(
+                f"Error(s) creating scheduled exchange Event {datetime}: {e}",
+                extra={
+                    "zoneKey": zoneKey,
+                    "datetime": datetime.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "kind": "scheduledExchange",
+                },
+            )
+            return None
 
     def to_dict(self) -> dict[str, Any]:
         return {
-            **super().to_dict(),
+            "datetime": self.datetime,
+            "end_datetime": self.end_datetime,
+            "sortedZoneKeys": self.zoneKey,
+            "scheduledExport": self.scheduledExport,
+            "scheduledImport": self.scheduledImport,
+            "netFlow": self.netFlow,
+            "source": self.source,
+            "sourceType": self.sourceType,
             "marketAgreementType": self.marketAgreementType,
         }
 
@@ -757,8 +860,13 @@ class ProductionBreakdown(AggregatableEvent):
             target_end_datetime,
         ) = ProductionBreakdown._aggregated_fields(df_view)
 
-        production_mix = ProductionMix.merge(
-            [event.production for event in events if event.production is not None]
+        # Events can carry storage only, merging no mixes would give an empty one.
+        production_mix = (
+            ProductionMix.merge(
+                [event.production for event in events if event.production is not None]
+            )
+            if any(event.production is not None for event in events)
+            else None
         )
         storage_mix = StorageMix.merge(
             [event.storage for event in events if event.storage is not None]
@@ -1045,7 +1153,70 @@ class LocationalMarginalPrice(Price):
         }
 
 
-class GridAlertType(str, Enum):
+class DayAheadPrice(Price):
+    """A cleared day-ahead auction price for one MTU.
+
+    auction: the auction that cleared the price. Part of the identity
+        (zone, auction, datetime), since several auctions can clear the same zone and MTU.
+    """
+
+    sourceType: EventSourceType = EventSourceType.published
+    auction: DayAheadAuction
+
+    @validator("datetime", "end_datetime")
+    def _to_utc(cls, v: datetime | None) -> datetime | None:
+        # Runs after the inherited validators, which reject naive values, so every
+        # row leaves the parser in UTC regardless of the source's local timezone.
+        return v.astimezone(dt.UTC) if v is not None else v
+
+    @staticmethod
+    def create(
+        logger: Logger,
+        zoneKey: ZoneKey,
+        auction: DayAheadAuction,
+        datetime: datetime,
+        end_datetime: datetime | None,
+        source: str,
+        price: float | None,
+        currency: str,
+        sourceType: EventSourceType = EventSourceType.published,
+    ) -> "DayAheadPrice | None":
+        try:
+            return DayAheadPrice(
+                zoneKey=zoneKey,
+                auction=auction,
+                datetime=datetime,
+                end_datetime=end_datetime,
+                source=source,
+                price=price,
+                currency=currency,
+                sourceType=sourceType,
+            )
+        except ValidationError as e:
+            logger.error(
+                f"Error(s) creating day-ahead price Event {datetime}: {e}",
+                extra={
+                    "zoneKey": zoneKey,
+                    "datetime": datetime.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "kind": "price day ahead",
+                },
+            )
+            return None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "zoneKey": self.zoneKey,
+            "auction": self.auction,
+            "datetime": self.datetime,
+            "end_datetime": self.end_datetime,
+            "currency": self.currency,
+            "price": self.price,
+            "source": self.source,
+            "sourceType": self.sourceType,
+        }
+
+
+class GridAlertType(StrEnum):
     informational = "informational"
     action = "action"
     undefined = "undefined"
@@ -1316,8 +1487,9 @@ class IntradayContractStatistics(Event):
 class ExchangeCapacity(Event):
     """
     An event representing a bilateral exchange capacity between two zones in
-    both directions. Used for NTC forecasts (ENTSOE A61), MaxBeX, MaxBflow.
-    ATC values use the dedicated `ExchangeAtc` class instead.
+    both directions. Used for MaxBeX and MaxBflow. ATC values use the dedicated
+    `ExchangeAtc` class, and NTC forecasts `ForecastTransferCapacity` — both
+    carry a discriminator this class has no field for.
 
     capacityExport: Capacity for zone1→zone2 direction (may be None).
     capacityImport: Capacity for zone2→zone1 direction (may be None).
@@ -1475,6 +1647,96 @@ class ExchangeAtc(Event):
             "capacityExport": self.capacityExport,
             "capacityImport": self.capacityImport,
             "atcType": self.atcType,
+            "source": self.source,
+            "sourceType": self.sourceType,
+        }
+
+
+class ForecastTransferCapacity(Event):
+    """
+    An exchange-side event (keyed by a sorted `"A->B"` zone pair) representing a
+    forecast transfer capacity (NTC) value between two zones in both directions,
+    at a given market-agreement type. Distinct from ATC (see `ExchangeAtc`), from
+    the flow limits in `ExchangeCapacity` (MaxBeX, MaxBflow) and from cleared
+    schedules (see `ScheduledExchange`).
+
+    capacityExport: Capacity for zone1→zone2 direction (may be None).
+    capacityImport: Capacity for zone2→zone1 direction (may be None).
+    marketAgreementType: ENTSOE Contract_MarketAgreement.Type this value was
+        published under — day-, week- or month-ahead. All three share one
+        storage table, and each has its own cadence, so it travels with the
+        value rather than being inferred from which parser produced it.
+    """
+
+    sourceType: EventSourceType = EventSourceType.published
+    capacityExport: float | None
+    capacityImport: float | None
+    marketAgreementType: MarketAgreementType
+
+    @validator("zoneKey")
+    def _validate_zone_key(cls, v: str):
+        if "->" not in v:
+            raise ValueError(f"Not an exchange key: {v}")
+        zone_keys = v.split("->")
+        if zone_keys != sorted(zone_keys):
+            raise ValueError(f"Exchange key not sorted: {v}")
+        if v not in EXCHANGES_CONFIG:
+            raise ValueError(f"Unknown zone: {v}")
+        return v
+
+    @root_validator(pre=False)
+    def _validate_capacity_bounds(cls, values: dict[str, Any]) -> dict[str, Any]:
+        if (
+            values.get("capacityExport") is None
+            and values.get("capacityImport") is None
+        ):
+            raise ValueError(
+                "At least one of capacityExport or capacityImport must be set"
+            )
+        return values
+
+    @staticmethod
+    def create(
+        logger: Logger,
+        zoneKey: ZoneKey,
+        datetime: datetime,
+        end_datetime: datetime | None,
+        source: str,
+        capacityExport: float | None,
+        capacityImport: float | None,
+        marketAgreementType: MarketAgreementType,
+        sourceType: EventSourceType = EventSourceType.published,
+    ) -> "ForecastTransferCapacity | None":
+        try:
+            return ForecastTransferCapacity(
+                zoneKey=zoneKey,
+                datetime=datetime,
+                end_datetime=end_datetime,
+                source=source,
+                capacityExport=_none_safe_round(capacityExport),
+                capacityImport=_none_safe_round(capacityImport),
+                sourceType=sourceType,
+                marketAgreementType=marketAgreementType,
+            )
+        except ValidationError as e:
+            logger.error(
+                f"Error(s) creating ForecastTransferCapacity Event {datetime}: {e}",
+                extra={
+                    "zoneKey": zoneKey,
+                    "datetime": datetime.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "kind": "exchange transfer capacity",
+                },
+            )
+            return None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "datetime": self.datetime,
+            "end_datetime": self.end_datetime,
+            "sortedZoneKeys": self.zoneKey,
+            "capacityExport": self.capacityExport,
+            "capacityImport": self.capacityImport,
+            "marketAgreementType": self.marketAgreementType,
             "source": self.source,
             "sourceType": self.sourceType,
         }

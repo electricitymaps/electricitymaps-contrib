@@ -133,7 +133,7 @@ STATES_MAPPING = {
         "uttar-pradesh",
         "uttarakhand",
     ],
-    "IN-WE": ["gujarat", "madya-pradesh", "maharashtra", "goa", "chhattisgarh"],
+    "IN-WE": ["gujarat", "madhya-pradesh", "maharashtra", "goa", "chhattisgarh"],
     "IN-EA": ["bihar", "west-bengal", "odisha", "sikkim"],
     "IN-NE": [
         "arunachal-pradesh",
@@ -380,7 +380,7 @@ def fetch_grid_india_report(
     Rely on grid-india.in backend API to fetch data report.
     First query the backend to get the list of files available for a given date.
     Reports can be found here : https://grid-india.in/en/reports/daily-psp-report
-    And also here here : https://report.grid-india.in/index.php?p=
+    And also here : https://report.grid-india.in/index.php?p=
 
     """
 
@@ -474,7 +474,8 @@ def get_daily_generation_table(content: bytes) -> pd.DataFrame:
     """
     df = pd.read_excel(content, engine="xlrd", header=4)
 
-    START_PATTERN = "Sourcewise generation"
+    # "Sourcewise generation" until the 2026-12-03 report, "Source-wise Generation" since 2026-12-04.
+    START_PATTERN = r"Source-?wise generation"
     END_PATTERN = "Demand Diversity Factor"
     SECOND_END_PATTERN = "Total"
 
@@ -962,7 +963,8 @@ def parse_production_from_cea_npp(
             zone_key=zone_key,
             logger=logger,
         )
-    return hourly_production_data.to_list()
+        return hourly_production_data.to_list()
+    return []
 
 
 def daily_to_hourly_production_data(

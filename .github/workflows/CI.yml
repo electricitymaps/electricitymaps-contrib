@@ -19,7 +19,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
       - name: Prettier Check
         run: |
           npx -y prettier@2 --check .
@@ -48,10 +48,10 @@ jobs:
         with:
           enable-cache: true
           cache-suffix: 'formatting'
-          python-version: '3.10'
+          python-version: '3.11'
       - name: Install Dependencies
         run: |
-          uv sync --extra parsers
+          uv sync --locked --extra parsers
       - name: Check formatting
         run: |
           uv run ruff format . --check
@@ -65,7 +65,7 @@ jobs:
     timeout-minutes: 10
     strategy:
       matrix:
-        python-version: ['3.10', '3.11', '3.12']
+        python-version: ['3.11', '3.12']
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -75,13 +75,13 @@ jobs:
           enable-cache: true
           cache-suffix: 'tests'
           python-version: ${{ matrix.python-version }}
-      - name: Install libxml2-dev and tesseract-ocr
+      - name: Install libxml2-dev
         run: |
           sudo apt-get update
-          sudo apt-get install libxml2-dev tesseract-ocr tesseract-ocr-eng
+          sudo apt-get install libxml2-dev
       - name: Install Dependencies
         run: |
-          uv sync --group dev --extra parsers
+          uv sync --locked --group dev --extra parsers
       - name: Run tests
         run: |
           uv run test

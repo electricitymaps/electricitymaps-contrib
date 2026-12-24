@@ -52,6 +52,7 @@ PRODUCTION_PARSE_MAPPING = {
     "car": "coal",  # Coal
     "resid": "biomass",  # Wastes
     "termRenov": "unknown",  # Thermal renewable
+    "bio": "biomass",  # Biomass (Peninsula; replaces "termRenov" in that system)
     "cogenResto": "unknown",  # Cogeneration and waste
     "tnr": "unknown",  # Other special regime
     "trn": "unknown",  # Thermal renewable
@@ -202,6 +203,16 @@ EXCHANGE_MAPPING = {
     ZoneKey("ES-CN-FV->ES-CN-LZ"): {
         "zone_ref": ZoneKey("ES-CN-LZ"),
         "codes": ["efl"],
+        "coef": 1,
+    },
+    ZoneKey("ES-CN-IG->ES-CN-TE"): {
+        "zone_ref": ZoneKey("ES-CN-IG"),
+        "codes": ["etlg"],
+        "coef": -1,
+    },
+    ZoneKey("ES->ES-CE"): {
+        "zone_ref": ZoneKey("ES-CE"),
+        "codes": ["epc"],
         "coef": 1,
     },
 }

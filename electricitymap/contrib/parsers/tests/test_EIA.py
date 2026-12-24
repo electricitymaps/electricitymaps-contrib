@@ -1,19 +1,60 @@
 import json
-import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime, timedelta
 from importlib import resources
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlparse
 
 import pytest
+from requests import ConnectionError as RequestsConnectionError
+from requests import Timeout
 from requests_mock import ANY, GET
 
 from electricitymap.contrib.lib.models.events import EventSourceType
 from electricitymap.contrib.parsers import EIA
+from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.types import ZoneKey
 
 
 @pytest.fixture(autouse=True)
-def eia_key_env():
-    os.environ["EIA_KEY"] = "token"
+def eia_env(monkeypatch):
+    monkeypatch.setenv("EIA_KEY", "token")
+    monkeypatch.setattr(EIA, "RATE_LIMITER", EIA.RateLimiter(timedelta(0)))
+
+
+@pytest.fixture(autouse=True)
+def retry_waits(monkeypatch):
+    """The waits between attempts, recorded instead of slept."""
+    waits = []
+    monkeypatch.setattr(EIA._get.retry, "sleep", waits.append)
+    return waits
+
+
+def mock_production_mix(requests_mock, files=None, default=None):
+    """Answer production requests with the rows of every respondent they ask for.
+
+    `files` maps a respondent and fuel to the mock file with its rows, and `default`
+    is the file of all the others, which have no rows without it.
+    """
+
+    def respond(request, context):
+        rows = []
+        for respondent in parse_qs(urlparse(request.url).query)["facets[respondent][]"]:
+            for fuel in EIA.TYPES.values():
+                file = (files or {}).get((respondent, fuel), default)
+                if file is None:
+                    continue
+                mock = json.loads(
+                    resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
+                    .joinpath(file)
+                    .read_text()
+                )
+                rows += [
+                    {**row, "respondent": respondent, "fueltype": fuel}
+                    for row in mock["response"]["data"]
+                ]
+        return {"response": {"data": rows}}
+
+    requests_mock.get(ANY, json=respond)
 
 
 def test_parse_hourly_interval():
@@ -25,9 +66,9 @@ def test_parse_hourly_interval():
     interval; ElectricityMaps stores intervals using start hour instead.
     """
     fixtures = [
-        ("2022-02-28T23", datetime(2022, 2, 28, 22, 0, 0, tzinfo=timezone.utc)),
-        ("2022-03-01T00", datetime(2022, 2, 28, 23, 0, 0, tzinfo=timezone.utc)),
-        ("2022-03-01T01", datetime(2022, 3, 1, 0, 0, 0, tzinfo=timezone.utc)),
+        ("2022-02-28T23", datetime(2022, 2, 28, 22, 0, 0, tzinfo=UTC)),
+        ("2022-03-01T00", datetime(2022, 2, 28, 23, 0, 0, tzinfo=UTC)),
+        ("2022-03-01T01", datetime(2022, 3, 1, 0, 0, 0, tzinfo=UTC)),
     ]
 
     for period, expected in fixtures:
@@ -36,128 +77,37 @@ def test_parse_hourly_interval():
 
 
 def test_fetch_production_mix(requests_mock, session, snapshot):
-    requests_mock.register_uri(
-        GET,
-        ANY,
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_NW_AVRN-wind.json")
-            .read_text()
-        ),
-    )
+    mock_production_mix(requests_mock, default="US_NW_AVRN-wind.json")
     data_list = EIA.fetch_production_mix(ZoneKey("US-NW-PGE"), session)
 
     assert data_list == snapshot
 
 
+def test_fetch_production_mix_sends_one_request(requests_mock, session):
+    mock_production_mix(requests_mock, default="US_SMTH-coal.json")
+    EIA.fetch_production_mix(ZoneKey("US-SW-SRP"), session)
+
+    assert requests_mock.call_count == 1
+    query = parse_qs(urlparse(requests_mock.last_request.url).query)
+    assert query["facets[respondent][]"] == ["SRP", "DEAA", "HGMA"]
+
+
 def test_US_NW_AVRN_rerouting(requests_mock, session, snapshot):
-    requests_mock.register_uri(
-        GET,
-        ANY,
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_NW_AVRN-other.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("AVRN", "WND"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_NW_AVRN-wind.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("PACW", "NG"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_NW_PACW-gas.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("PACW", "WAT"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("PACW", "SUN"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("PACW", "WND"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("BPAT", "WND"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_NW_BPAT-wind.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("BPAT", "NG"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("BPAT", "WAT"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("BPAT", "NUC"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("BPAT", "SUN"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("AVRN", "NG"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_NW_AVRN-gas.json")
-            .read_text()
-        ),
+    mock_production_mix(
+        requests_mock,
+        {
+            ("AVRN", "WND"): "US_NW_AVRN-wind.json",
+            ("PACW", "NG"): "US_NW_PACW-gas.json",
+            ("PACW", "WAT"): "US_SMTH-coal.json",
+            ("PACW", "SUN"): "US_SMTH-coal.json",
+            ("PACW", "WND"): "US_SMTH-coal.json",
+            ("BPAT", "WND"): "US_NW_BPAT-wind.json",
+            ("BPAT", "NG"): "US_SMTH-coal.json",
+            ("BPAT", "WAT"): "US_SMTH-coal.json",
+            ("BPAT", "NUC"): "US_SMTH-coal.json",
+            ("BPAT", "SUN"): "US_SMTH-coal.json",
+            ("AVRN", "NG"): "US_NW_AVRN-gas.json",
+        },
     )
 
     data_list = EIA.fetch_production_mix(ZoneKey("US-NW-PACW"), session)
@@ -167,122 +117,22 @@ def test_US_NW_AVRN_rerouting(requests_mock, session, snapshot):
 
 
 def test_US_CAR_SC_nuclear_split(requests_mock, session, snapshot):
-    requests_mock.register_uri(
-        GET,
-        ANY,
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_NW_AVRN-other.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SC", "COL"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SC", "NG"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SC", "WAT"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SC", "OIL"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SC", "SUN"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SC", "NUC"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_CAR_SC-nuclear.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SCEG", "NUC"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_CAR_SCEG-nuclear.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SCEG", "COL"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SCEG", "NG"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SCEG", "WAT"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SCEG", "OIL"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SCEG", "SUN"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
+    mock_production_mix(
+        requests_mock,
+        {
+            ("SC", "COL"): "US_SMTH-coal.json",
+            ("SC", "NG"): "US_SMTH-coal.json",
+            ("SC", "WAT"): "US_SMTH-coal.json",
+            ("SC", "OIL"): "US_SMTH-coal.json",
+            ("SC", "SUN"): "US_SMTH-coal.json",
+            ("SC", "NUC"): "US_CAR_SC-nuclear.json",
+            ("SCEG", "NUC"): "US_CAR_SCEG-nuclear.json",
+            ("SCEG", "COL"): "US_SMTH-coal.json",
+            ("SCEG", "NG"): "US_SMTH-coal.json",
+            ("SCEG", "WAT"): "US_SMTH-coal.json",
+            ("SCEG", "OIL"): "US_SMTH-coal.json",
+            ("SCEG", "SUN"): "US_SMTH-coal.json",
+        },
     )
 
     data_list = EIA.fetch_production_mix(ZoneKey("US-CAR-SC"), session)
@@ -312,86 +162,18 @@ def test_hydro_transfer_mix(requests_mock, session, snapshot):
     the hydro production events are properly handled and the storage
     is accounted for on a zone by zone basis.
     """
-    requests_mock.register_uri(
-        GET,
-        ANY,
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_NW_AVRN-other.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SRP", "COL"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SRP", "NG"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SRP", "NUC"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SRP", "SUN"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SRP", "WND"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SMTH-coal.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("DEAA", "WAT"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SW_DEAA-hydro.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("HGMA", "WAT"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SW_HGMA-hydro.json")
-            .read_text()
-        ),
-    )
-    requests_mock.register_uri(
-        GET,
-        EIA.PRODUCTION_MIX.format("SRP", "WAT"),
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_SW_SRP-hydro.json")
-            .read_text()
-        ),
+    mock_production_mix(
+        requests_mock,
+        {
+            ("SRP", "COL"): "US_SMTH-coal.json",
+            ("SRP", "NG"): "US_SMTH-coal.json",
+            ("SRP", "NUC"): "US_SMTH-coal.json",
+            ("SRP", "SUN"): "US_SMTH-coal.json",
+            ("SRP", "WND"): "US_SMTH-coal.json",
+            ("DEAA", "WAT"): "US_SW_DEAA-hydro.json",
+            ("HGMA", "WAT"): "US_SW_HGMA-hydro.json",
+            ("SRP", "WAT"): "US_SW_SRP-hydro.json",
+        },
     )
 
     data = EIA.fetch_production_mix(ZoneKey("US-SW-SRP"), session)
@@ -447,23 +229,13 @@ def test_exchange_transfer(requests_mock, session):
 
 
 def test_fetch_production_mix_discards_null(requests_mock, session, snapshot):
-    requests_mock.register_uri(
-        GET,
-        ANY,
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US-NW-PGE-with-nulls.json")
-            .read_text()
-        ),
-    )
+    mock_production_mix(requests_mock, default="US-NW-PGE-with-nulls.json")
 
     data_list = EIA.fetch_production_mix(ZoneKey("US-NW-PGE"), session)
 
     assert data_list == snapshot
 
-    assert (
-        datetime(2022, 10, 31, 11, 0, tzinfo=timezone.utc) == data_list[0]["datetime"]
-    )
+    assert datetime(2022, 10, 31, 11, 0, tzinfo=UTC) == data_list[0]["datetime"]
 
 
 def test_fetch_exchange(requests_mock, session):
@@ -482,19 +254,19 @@ def test_fetch_exchange(requests_mock, session):
     expected = [
         {
             "source": "eia.gov",
-            "datetime": datetime(2022, 2, 28, 22, 0, tzinfo=timezone.utc),
+            "datetime": datetime(2022, 2, 28, 22, 0, tzinfo=UTC),
             "sortedZoneKeys": "US-NW-BPAT->US-NW-NWMT",
             "netFlow": -12,
         },
         {
             "source": "eia.gov",
-            "datetime": datetime(2022, 2, 28, 23, 0, tzinfo=timezone.utc),
+            "datetime": datetime(2022, 2, 28, 23, 0, tzinfo=UTC),
             "sortedZoneKeys": "US-NW-BPAT->US-NW-NWMT",
             "netFlow": -11,
         },
         {
             "source": "eia.gov",
-            "datetime": datetime(2022, 3, 1, 0, 0, tzinfo=timezone.utc),
+            "datetime": datetime(2022, 3, 1, 0, 0, tzinfo=UTC),
             "sortedZoneKeys": "US-NW-BPAT->US-NW-NWMT",
             "netFlow": -2,
         },
@@ -521,12 +293,12 @@ def test_fetch_consumption(requests_mock, session):
     expected = [
         {
             "source": "eia.gov",
-            "datetime": datetime(2023, 5, 1, 9, 0, tzinfo=timezone.utc),
+            "datetime": datetime(2023, 5, 1, 9, 0, tzinfo=UTC),
             "consumption": 4792,
         },
         {
             "source": "eia.gov",
-            "datetime": datetime(2023, 5, 1, 10, 0, tzinfo=timezone.utc),
+            "datetime": datetime(2023, 5, 1, 10, 0, tzinfo=UTC),
             "consumption": 6215,
         },
     ]
@@ -551,12 +323,12 @@ def test_fetch_forecasted_consumption(requests_mock, session):
     expected = [
         {
             "source": "eia.gov",
-            "datetime": datetime(2023, 5, 1, 9, 0, tzinfo=timezone.utc),
+            "datetime": datetime(2023, 5, 1, 9, 0, tzinfo=UTC),
             "consumption": 4792,
         },
         {
             "source": "eia.gov",
-            "datetime": datetime(2023, 5, 1, 10, 0, tzinfo=timezone.utc),
+            "datetime": datetime(2023, 5, 1, 10, 0, tzinfo=UTC),
             "consumption": 6215,
         },
     ]
@@ -569,16 +341,92 @@ def test_fetch_forecasted_consumption(requests_mock, session):
 
 
 def test_fetch_returns_storage(requests_mock, session, snapshot):
-    requests_mock.register_uri(
-        GET,
-        ANY,
-        json=json.loads(
-            resources.files("electricitymap.contrib.parsers.tests.mocks.EIA")
-            .joinpath("US_CAL_IID-battery_storage.json")
-            .read_text()
-        ),
-    )
+    mock_production_mix(requests_mock, default="US_CAL_IID-battery_storage.json")
 
     data_list = EIA.fetch_production_mix(ZoneKey("US-CAL-IID"), session)
 
     assert data_list == snapshot
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        {"status_code": 429, "json": {"error": {"code": "OVER_RATE_LIMIT"}}},
+        {"status_code": 200, "json": {"error": "unexpected"}},
+        {"status_code": 502, "text": "<html></html>"},
+    ],
+)
+def test_raises_when_eia_does_not_return_data(requests_mock, session, response):
+    requests_mock.get(ANY, **response)
+
+    with pytest.raises(ParserException, match=f"status={response['status_code']}"):
+        EIA.fetch_production_mix(ZoneKey("US-CAL-BANC"), session)
+
+
+@pytest.mark.parametrize(
+    "failure, expected_wait",
+    [
+        ({"status_code": 429, "headers": {"Retry-After": "5"}}, 5),
+        ({"status_code": 503}, 2),
+        ({"exc": RequestsConnectionError}, 2),
+        ({"exc": Timeout}, 2),
+    ],
+)
+def test_recovers_from_a_transient_error(
+    requests_mock, session, retry_waits, failure, expected_wait
+):
+    requests_mock.get(ANY, [failure, {"json": {"response": {"data": []}}}])
+
+    assert EIA.fetch_production_mix(ZoneKey("US-CAL-BANC"), session) == []
+    assert retry_waits == [expected_wait]
+
+
+def test_gives_up_after_the_last_attempt(requests_mock, session, retry_waits):
+    requests_mock.get(ANY, status_code=503)
+
+    with pytest.raises(ParserException, match="status=503"):
+        EIA.fetch_production_mix(ZoneKey("US-CAL-BANC"), session)
+    assert requests_mock.call_count == EIA.MAX_ATTEMPTS
+    assert retry_waits == [2, 4, 8]
+
+
+def test_gives_up_at_once_on_a_long_retry_after(requests_mock, session):
+    requests_mock.get(ANY, status_code=429, headers={"Retry-After": "52717"})
+
+    with pytest.raises(ParserException, match="retry-after=52717"):
+        EIA.fetch_production_mix(ZoneKey("US-CAL-BANC"), session)
+    assert requests_mock.call_count == 1
+
+
+def test_no_data_is_not_an_error(requests_mock, session):
+    requests_mock.get(ANY, json={"response": {"data": []}})
+
+    assert EIA.fetch_production_mix(ZoneKey("US-CAL-BANC"), session) == []
+
+
+def test_raises_when_the_response_is_cut(requests_mock, session):
+    row = {"period": "2024-05-01T00", "value": "1"}
+    requests_mock.get(ANY, json={"response": {"data": [row] * EIA.MAX_ROWS}})
+
+    with pytest.raises(ParserException, match="cut at 5000 rows"):
+        EIA.fetch_consumption(ZoneKey("US-CAL-BANC"), session)
+
+
+def test_api_key_is_not_in_the_url(requests_mock, session):
+    requests_mock.get(ANY, json={"response": {"data": []}})
+    EIA.fetch_consumption(ZoneKey("US-CAL-BANC"), session)
+
+    assert requests_mock.last_request.headers["X-Api-Key"] == "token"
+    assert "token" not in requests_mock.last_request.url
+
+
+def test_rate_limiter_spaces_out_calls():
+    limiter = EIA.RateLimiter(timedelta(seconds=2))
+    with (
+        patch("time.sleep") as sleep,
+        patch("time.monotonic", return_value=100.0),
+    ):
+        for _ in range(3):
+            limiter.wait()
+
+    assert [call.args[0] for call in sleep.call_args_list] == [0, 2, 4]

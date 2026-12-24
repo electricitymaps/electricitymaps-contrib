@@ -1,6 +1,6 @@
 [project]
 name = "electricitymap-contrib-types"
-version = "1.3.0"
+version = "1.9.0"
 description = "Type definitions for Electricity Maps"
 authors = [{ name = "Electricity Maps", email = "app@electricitymaps.com" }]
 requires-python = ">= 3.10, < 3.14"
@@ -31,3 +31,9 @@ exclude = [
     "**/test_*.py",
 ]
 packages = ["src/electricitymap"]
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+# This package is published separately and still supports Python 3.10
+# (see requires-python), so keep it off 3.11-only syntax like StrEnum.
+target-version = "py310"

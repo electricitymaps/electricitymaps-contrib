@@ -5,7 +5,7 @@ import re
 import unicodedata
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from datetime import datetime, time, timedelta
+from datetime import UTC, datetime, time, timedelta
 from io import BytesIO, StringIO
 from logging import Logger, getLogger
 from typing import Any
@@ -16,6 +16,7 @@ import pandas as pd
 from requests import Session
 
 from electricitymap.contrib.lib.models.event_lists import (
+    DayAheadPriceList,
     ProductionBreakdownList,
     TotalConsumptionList,
     TotalProductionList,
@@ -26,7 +27,9 @@ from electricitymap.contrib.lib.models.events import (
     StorageMix,
 )
 from electricitymap.contrib.parsers.lib.config import refetch_frequency
-from electricitymap.contrib.types import ZoneKey
+from electricitymap.contrib.parsers.lib.exceptions import ParserException
+from electricitymap.contrib.parsers.lib.utils import to_utc
+from electricitymap.contrib.types import DayAheadAuction, ZoneKey
 
 # Zone key → OCCTO zone number → TSO name
 # JP-HKD : 01 : Hokkaido Electric (HEPCO)
@@ -53,12 +56,23 @@ _REQUEST_HEADERS = {"User-Agent": "Mozilla/5.0"}
 _AREA_RESOLUTION = timedelta(minutes=30)
 _LEGACY_RESOLUTION = timedelta(hours=1)
 
-# Production data comes from three sources, tried in order by fetch_production:
+# Area supply-demand data comes from three sources, tried in order:
 #   1. the new 30-min eria_jukyu area CSVs (full fuel breakdown incl. battery),
 #   2. the TSOs' legacy hourly archives (~FY2016+, combined thermal, no battery),
 #   3. ISEP energychart (JP-KY only — Kyuden removed its pre-FY2019 archive).
 # Each config carries its own `start`: the first date the source has usable
 # data, verified against the actual files (not just their existence).
+# Every source publishes the production mix and the area demand (エリア需要) in
+# the same row, so fetch_production and fetch_consumption share the downloads,
+# the routing and the row filtering, and differ only in the columns they read.
+# Each source has one column map, sending every column it reads to a
+# (mode, category) target: "production" and "storage" columns feed
+# fetch_production, the "consumption" column (the area demand) feeds
+# fetch_consumption (see _AreaSignal).
+
+# The area demand: the load served in the area (equal to 合計, total supply
+# incl. net imports), excluding pumping.
+_DEMAND = ("demand", "consumption")
 
 
 @dataclass(frozen=True)
@@ -202,8 +216,10 @@ _AREA_CSV_CONFIGS: dict[str, _AreaCsvConfig] = {
 # vs split DATE/TIME; multi-row and multi-line-quoted headers; unit suffixes;
 # ambiguous duplicated 実績/抑制量 sub-columns). Rather than fight the column
 # names, we map by COLUMN INDEX (stable per TSO across years, verified) and find
-# the first data row dynamically. column_map: {col_index: (mode, "production"|"storage")}.
-# Combined thermal (火力 / 火力等) maps to "unknown" — it cannot be split.
+# the first data row dynamically. column_map: {col_index: (mode, category)}.
+# Combined thermal (火力 / 火力等) maps to "unknown" — it cannot be split. The
+# area demand is the column right after the date/time column(s): 1 in the
+# combined DATE_TIME layout, 2 in the split one.
 
 
 @dataclass(frozen=True)
@@ -233,8 +249,9 @@ def _hr_legacy_url(dt: datetime) -> str:
     return f"{base}{dt.year}{q_start:02d}_{q_start + 2:02d}.csv"
 
 
-# Split DATE/TIME layout shared by HKD, TK, CB, HR, CG (demand at 2, fuels 3-13).
+# Split DATE/TIME layout shared by HKD, TK, CB, HR, CG, SK (demand at 2, fuels 3-13).
 _LEGACY_MAP_SPLIT_STANDARD: dict[int, tuple[str, str]] = {
+    2: _DEMAND,  # エリア需要
     3: ("nuclear", "production"),
     4: ("unknown", "production"),  # 火力 (combined thermal)
     5: ("hydro", "production"),
@@ -265,6 +282,7 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         source="setsuden.nw.tohoku-epco.co.jp",
         # Tohoku column order differs (hydro/thermal/nuclear before solar).
         column_map={
+            1: _DEMAND,
             2: ("hydro", "production"),
             3: ("unknown", "production"),
             4: ("nuclear", "production"),
@@ -309,6 +327,7 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         source="kansai-td.co.jp",
         # Combined DATE_TIME; demand at 1, fuels 2-12.
         column_map={
+            1: _DEMAND,
             2: ("nuclear", "production"),
             3: ("unknown", "production"),
             4: ("hydro", "production"),
@@ -351,6 +370,7 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         source="kyuden.co.jp",
         # Same combined layout as Kansai.
         column_map={
+            1: _DEMAND,
             2: ("nuclear", "production"),
             3: ("unknown", "production"),
             4: ("hydro", "production"),
@@ -372,6 +392,7 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
         # Islanded grid: only thermal/hydro/biomass/solar/wind (no nuclear,
         # geothermal, pumped or interconnector). Index 3 is an empty spacer.
         column_map={
+            2: _DEMAND,
             4: ("unknown", "production"),
             5: ("hydro", "production"),
             6: ("biomass", "production"),
@@ -382,9 +403,11 @@ _LEGACY_AREA_CONFIGS: dict[str, _LegacyAreaConfig] = {
 }
 
 # Column mapping: normalized Japanese column name → (mode_name, category).
-# "production" fields go into ProductionMix, "storage" fields into StorageMix (negated).
+# "production" fields go into ProductionMix, "storage" fields into StorageMix
+# (negated), the "consumption" field is the total consumption.
 # Columns not listed here are silently skipped (curtailment, 連系線, 合計, etc.).
 _AREA_COLUMN_MAP: dict[str, tuple[str, str]] = {
+    "エリア需要": _DEMAND,
     "原子力": ("nuclear", "production"),
     "火力(LNG)": ("gas", "production"),
     "火力(石炭)": ("coal", "production"),
@@ -454,7 +477,7 @@ def _append_breakdown(
             # Accumulate (several columns can map to one mode, e.g. 火力(その他)
             # and その他 both → "unknown") and clamp negatives to 0.
             production.add_value(mode, value, correct_negative_with_zero=True)
-        else:
+        elif category == "storage":
             # Flip the TSO sign (positive = generating) to the EM convention.
             storage.add_value(mode, -value)
     production_list.append(
@@ -465,6 +488,68 @@ def _append_breakdown(
         production=production,
         storage=storage,
     )
+
+
+def _append_consumption(
+    consumption_list: TotalConsumptionList,
+    zone_key: str,
+    dt: datetime,
+    source: str,
+    entries: Iterable[tuple[tuple[str, str], float | None]],
+    resolution: timedelta,
+) -> None:
+    """Append the area demand entry as one total consumption event.
+
+    Same interval convention as `_append_breakdown`. A row without a demand
+    value (current-month padding, dash filler) is skipped rather than appended
+    as an invalid event.
+    """
+    values = [value for _, value in entries if value is not None]
+    if not values:
+        return
+    consumption_list.append(
+        zoneKey=ZoneKey(zone_key),
+        datetime=dt,
+        end_datetime=dt + resolution,
+        source=source,
+        consumption=sum(values),
+    )
+
+
+@dataclass(frozen=True)
+class _AreaSignal:
+    """What to read from the area supply-demand sources, and how to emit it.
+
+    Every source sends all the columns it reads to (mode, category) targets in
+    one column map. A signal keeps the columns in its categories, and turns a
+    row's entries into one event of its event list.
+    """
+
+    categories: frozenset[str]
+    new_events: Callable[[Logger], ProductionBreakdownList | TotalConsumptionList]
+    append_event: Callable[..., None]
+
+    def columns(
+        self, column_map: dict[Any, tuple[str, str]]
+    ) -> dict[Any, tuple[str, str]]:
+        """The entries of a source's column map in this signal's categories."""
+        return {
+            key: target
+            for key, target in column_map.items()
+            if target[1] in self.categories
+        }
+
+
+_PRODUCTION = _AreaSignal(
+    categories=frozenset({"production", "storage"}),
+    new_events=ProductionBreakdownList,
+    append_event=_append_breakdown,
+)
+_CONSUMPTION = _AreaSignal(
+    categories=frozenset({"consumption"}),
+    new_events=TotalConsumptionList,
+    append_event=_append_consumption,
+)
 
 
 # ─── Area CSV helper functions ───────────────────────────────────────────────
@@ -519,7 +604,8 @@ def _parse_area_datetime(date_val: Any, time_val: Any) -> datetime:
     raise ValueError(f"Cannot parse area CSV datetime: {combined!r}")
 
 
-def _df_to_production_breakdown_list(
+def _area_df_to_events(
+    signal: _AreaSignal,
     df: pd.DataFrame,
     zone_key: str,
     source: str,
@@ -528,8 +614,8 @@ def _df_to_production_breakdown_list(
     datetime_offset: timedelta = timedelta(),
     latest_available: bool = False,
 ) -> list:
-    """Convert area CSV DataFrame rows for target_date into production events."""
-    production_list = ProductionBreakdownList(logger)
+    """Convert area CSV DataFrame rows for target_date into `signal` events."""
+    events = signal.new_events(logger)
 
     def _safe_datetime(row) -> datetime | None:
         # The current month's file pads future slots with blank DATE/TIME
@@ -544,10 +630,17 @@ def _df_to_production_breakdown_list(
     df["_datetime"] = df.apply(_safe_datetime, axis=1)
     df = df[df["_datetime"].notna()]
 
-    # Which CSV columns map to which (mode, category)
-    col_targets = [
-        (col, _AREA_COLUMN_MAP[col]) for col in df.columns if col in _AREA_COLUMN_MAP
-    ]
+    # Which CSV columns map to which target, e.g. (mode, category)
+    columns = signal.columns(_AREA_COLUMN_MAP)
+    col_targets = [(col, columns[col]) for col in df.columns if col in columns]
+    if not col_targets and not df.empty:
+        # Every TSO file carries these columns; none of them means the TSO
+        # renamed its header — fail loud rather than return an empty day.
+        raise ParserException(
+            parser="JP.py",
+            message=f"Area CSV has none of the columns {list(columns)}",
+            zone_key=zone_key,
+        )
 
     # Filter to the target date. On live fetches, some TSOs publish with a lag
     # (HEPCO ~3 days), and the current day is either absent or padded with
@@ -560,12 +653,12 @@ def _df_to_production_breakdown_list(
         has_values = df[value_cols].notna().any(axis=1)
         if not (has_values & (days == target_day)).any():
             if not has_values.any():
-                return production_list.to_list()
+                return events.to_list()
             target_day = days[has_values].max()
     df = df[days == target_day]
 
     if df.empty:
-        return production_list.to_list()
+        return events.to_list()
 
     for _, row in df.iterrows():
         # pandas coerces the _datetime column to datetime64 when no rows were
@@ -575,8 +668,8 @@ def _df_to_production_breakdown_list(
         if hasattr(event_datetime, "to_pydatetime"):
             event_datetime = event_datetime.to_pydatetime()
 
-        _append_breakdown(
-            production_list,
+        signal.append_event(
+            events,
             zone_key,
             event_datetime,
             source,
@@ -584,7 +677,7 @@ def _df_to_production_breakdown_list(
             _AREA_RESOLUTION,
         )
 
-    return production_list.to_list()
+    return events.to_list()
 
 
 def _fetch_area_csv_content(
@@ -617,7 +710,8 @@ def _fetch_area_csv_content(
     return response.content
 
 
-def _fetch_production_area_csv(
+def _fetch_area_csv(
+    signal: _AreaSignal,
     zone_key: str,
     target_datetime: datetime,
     session: Session | None,
@@ -629,7 +723,8 @@ def _fetch_production_area_csv(
     session = session or Session()
     content = _fetch_area_csv_content(config, target_datetime, session)
     df = _read_area_csv(content)
-    return _df_to_production_breakdown_list(
+    return _area_df_to_events(
+        signal,
         df,
         zone_key,
         config.source,
@@ -707,7 +802,8 @@ def _build_legacy_datetime(date_str: str, time_str: str, kanji_time: bool) -> da
     return day.replace(hour=hour, minute=minute, tzinfo=ZONE_INFO)
 
 
-def _legacy_df_to_breakdown(
+def _legacy_df_to_events(
+    signal: _AreaSignal,
     df: pd.DataFrame,
     config: _LegacyAreaConfig,
     zone_key: str,
@@ -715,7 +811,8 @@ def _legacy_df_to_breakdown(
     logger: Logger,
 ) -> list:
     """Convert a legacy archive DataFrame's rows for target_datetime's day."""
-    production_list = ProductionBreakdownList(logger)
+    events = signal.new_events(logger)
+    columns = signal.columns(config.column_map)
     target_day = target_datetime.date()
     rows = df.values.tolist()
 
@@ -729,7 +826,7 @@ def _legacy_df_to_breakdown(
         None,
     )
     if start is None:
-        return production_list.to_list()
+        return events.to_list()
 
     last_date: str | None = None
     for row in rows[start:]:
@@ -755,8 +852,8 @@ def _legacy_df_to_breakdown(
         if dt.date() != target_day:
             continue
 
-        _append_breakdown(
-            production_list,
+        signal.append_event(
+            events,
             zone_key,
             dt,
             config.source,
@@ -767,11 +864,11 @@ def _legacy_df_to_breakdown(
                     if (value := _parse_value(row[idx])) is not None
                     else None,
                 )
-                for idx, target in config.column_map.items()
+                for idx, target in columns.items()
             ),
             _LEGACY_RESOLUTION,
         )
-    return production_list.to_list()
+    return events.to_list()
 
 
 # Legacy archives are immutable historical files that cover a quarter or a
@@ -781,7 +878,8 @@ _ARCHIVE_CACHE: dict[str, bytes] = {}
 _ARCHIVE_CACHE_MAX = 4
 
 
-def _fetch_production_legacy_area_csv(
+def _fetch_legacy_area_csv(
+    signal: _AreaSignal,
     zone_key: str,
     target_datetime: datetime,
     session: Session | None,
@@ -807,7 +905,7 @@ def _fetch_production_legacy_area_csv(
             # Some archive files simply don't exist (e.g. HEPCO never published
             # FY2018 Q2, the Hokkaido-blackout quarter) — fill from ISEP.
             logger.info(f"{zone_key}: {url} does not exist, falling back to ISEP")
-            return _fetch_production_isep(zone_key, target_datetime, session, logger)
+            return _fetch_isep(signal, zone_key, target_datetime, session, logger)
         response.raise_for_status()
         content = response.content
         while len(_ARCHIVE_CACHE) >= _ARCHIVE_CACHE_MAX:
@@ -818,7 +916,7 @@ def _fetch_production_legacy_area_csv(
         if config.xlsx
         else _read_legacy_area_csv(content)
     )
-    return _legacy_df_to_breakdown(df, config, zone_key, target_datetime, logger)
+    return _legacy_df_to_events(signal, df, config, zone_key, target_datetime, logger)
 
 
 # ─── ISEP energychart fallback ────────────────────────────────────────────────
@@ -859,8 +957,9 @@ _ISEP_URL = (
     "&period_length=1day&display_format=residual_demand"
 )
 _ISEP_JSONVAL_RE = re.compile(r"var jsonval = JSON\.parse\('(.*?)'\)", re.S)
-# JSON key → (mode, category); suppression/interconnection/demand are skipped.
+# JSON key → (mode, category); suppression/interconnection are skipped.
 _ISEP_COLUMN_MAP: dict[str, tuple[str, str]] = {
+    "demand": _DEMAND,
     "nuclear": ("nuclear", "production"),
     "thermal": ("unknown", "production"),  # combined thermal, like the legacy CSVs
     "hydro": ("hydro", "production"),
@@ -872,14 +971,15 @@ _ISEP_COLUMN_MAP: dict[str, tuple[str, str]] = {
 }
 
 
-def _fetch_production_isep(
+def _fetch_isep(
+    signal: _AreaSignal,
     zone_key: str,
     target_datetime: datetime,
     session: Session | None,
     logger: Logger,
     live: bool = False,  # unused: live fetches always route to the area CSV
 ) -> list:
-    """Fetch one day of hourly production from ISEP energychart."""
+    """Fetch one day of hourly area data from ISEP energychart."""
     config = _ISEP_CONFIGS[zone_key]
     session = session or Session()
     url = _ISEP_URL.format(
@@ -894,7 +994,7 @@ def _fetch_production_isep(
     if not matches:
         raise ValueError(f"ISEP energychart page has no embedded data: {url}")
 
-    production_list = ProductionBreakdownList(logger)
+    events = signal.new_events(logger)
     target_day = target_datetime.date()
     for record in json.loads(matches[0]):
         if str(record.get("disable_flg", "")).strip() in ("1", "true", "True"):
@@ -904,28 +1004,28 @@ def _fetch_production_isep(
         )
         if dt.date() != target_day:
             continue
-        _append_breakdown(
-            production_list,
+        signal.append_event(
+            events,
             zone_key,
             dt,
             "isep-energychart.com",
             (
                 (target, _parse_value(record.get(key)))
-                for key, target in _ISEP_COLUMN_MAP.items()
+                for key, target in signal.columns(_ISEP_COLUMN_MAP).items()
             ),
             _LEGACY_RESOLUTION,
         )
-    return production_list.to_list()
+    return events.to_list()
 
 
-@refetch_frequency(timedelta(days=1))
-def fetch_production(
-    zone_key: str = "JP-TK",
-    session: Session | None = None,
-    target_datetime: datetime | None = None,
-    logger: Logger = getLogger(__name__),
+def _fetch_area_events(
+    signal: _AreaSignal,
+    zone_key: str,
+    session: Session | None,
+    target_datetime: datetime | None,
+    logger: Logger,
 ) -> list:
-    """Fetch the production mix from the TSO area supply-demand data.
+    """Fetch one day of `signal` events from the TSO area supply-demand data.
 
     Sources are tried newest-first; each config's `start` is the first date it
     has usable data:
@@ -943,18 +1043,44 @@ def fetch_production(
     )
 
     sources = (
-        (_AREA_CSV_CONFIGS, _fetch_production_area_csv),
-        (_LEGACY_AREA_CONFIGS, _fetch_production_legacy_area_csv),
-        (_ISEP_CONFIGS, _fetch_production_isep),
+        (_AREA_CSV_CONFIGS, _fetch_area_csv),
+        (_LEGACY_AREA_CONFIGS, _fetch_legacy_area_csv),
+        (_ISEP_CONFIGS, _fetch_isep),
     )
     for configs, fetcher in sources:
         config = configs.get(zone_key)
         if config is not None and dt >= config.start:
-            return fetcher(zone_key, dt, session, logger, live=live)
+            return fetcher(signal, zone_key, dt, session, logger, live=live)
 
     raise NotImplementedError(
         f"No area supply-demand data available for {zone_key} at {dt.date()}"
     )
+
+
+@refetch_frequency(timedelta(days=1))
+def fetch_production(
+    zone_key: str = "JP-TK",
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list:
+    """Fetch the production mix from the TSO area supply-demand data."""
+    return _fetch_area_events(_PRODUCTION, zone_key, session, target_datetime, logger)
+
+
+@refetch_frequency(timedelta(days=1))
+def fetch_consumption(
+    zone_key: str = "JP-TK",
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list:
+    """Fetch the area demand (エリア需要) from the TSO area supply-demand data.
+
+    Reads the same files as `fetch_production`, so it shares its sources,
+    resolution (30 min from the area CSVs, hourly before) and live lag.
+    """
+    return _fetch_area_events(_CONSUMPTION, zone_key, session, target_datetime, logger)
 
 
 @refetch_frequency(timedelta(days=1))
@@ -1022,6 +1148,86 @@ def fetch_price(
         )
 
     return data
+
+
+JEPX_SPOT_URL = "https://www.jepx.jp/market/excel/spot_{fiscal_year}.csv"
+_JEPX_RESOLUTION = timedelta(minutes=30)
+_JEPX_PERIODS = list(range(1, timedelta(days=1) // _JEPX_RESOLUTION + 1))
+# Area-price column of each zone in the JEPX spot CSV (same layout as `fetch_price`).
+# JP-ON has none: JEPX publishes no Okinawa area price.
+JEPX_AREA_COLUMNS: dict[str, int] = {
+    "JP-HKD": 6,
+    "JP-TH": 7,
+    "JP-TK": 8,
+    "JP-CB": 9,
+    "JP-HR": 10,
+    "JP-KN": 11,
+    "JP-CG": 12,
+    "JP-SK": 13,
+    "JP-KY": 14,
+}
+
+
+@refetch_frequency(timedelta(days=1))
+def fetch_price_day_ahead(
+    zone_key: ZoneKey,
+    session: Session | None = None,
+    target_datetime: datetime | None = None,
+    logger: Logger = getLogger(__name__),
+) -> list:
+    """JEPX spot (day-ahead) area prices for `parser_data_price_day_ahead`.
+
+    Runs alongside `fetch_price`, with the same CSV and window: the target day and the one
+    before it, where a live run targets tomorrow to pick up the latest auction.
+    `target_datetime` is UTC (naive values are assumed UTC). JST is only used to pick
+    JEPX delivery dates, and rows are emitted in UTC.
+    """
+    if zone_key not in JEPX_AREA_COLUMNS:
+        raise NotImplementedError(f"JEPX publishes no area price for {zone_key}")
+    session = session or Session()
+    target = to_utc(target_datetime)
+    if target_datetime is None:
+        target += timedelta(days=1)
+    target = target.astimezone(ZONE_INFO)  # JEPX dates and periods are JST.
+    window = (target - timedelta(days=1), target)
+    delivery_dates = {dt.date() for dt in window}
+
+    prices = DayAheadPriceList(logger)
+    # The window can straddle 31 March / 1 April, i.e. two fiscal-year files.
+    for fiscal_year in sorted({_fiscal_year(dt) for dt in window}):
+        response = session.get(JEPX_SPOT_URL.format(fiscal_year=fiscal_year))
+        response.raise_for_status()
+        df = pd.read_csv(StringIO(response.content.decode("shift-jis")))
+        df = df.iloc[:, [0, 1, JEPX_AREA_COLUMNS[zone_key]]]
+        df.columns = ["Date", "Period", "price"]
+        df["Date"] = pd.to_datetime(df["Date"], format="%Y/%m/%d").dt.date
+        df = df[df["Date"].isin(delivery_dates)]
+        # Rows only carry a period code, so check each day has exactly the periods
+        # `_JEPX_RESOLUTION` implies (1..48) before turning codes into timestamps.
+        for date, periods in df.groupby("Date")["Period"]:
+            if sorted(periods) != _JEPX_PERIODS:
+                raise ParserException(
+                    parser="JP.py",
+                    message=f"Expected JEPX periods 1-{len(_JEPX_PERIODS)} on {date}, "
+                    f"got {len(periods)} periods",
+                    zone_key=zone_key,
+                )
+        for row in df.itertuples():
+            start = (
+                datetime.combine(row.Date, time(), tzinfo=ZONE_INFO)
+                + (row.Period - 1) * _JEPX_RESOLUTION
+            ).astimezone(UTC)
+            prices.append(
+                zoneKey=zone_key,
+                datetime=start,
+                end_datetime=start + _JEPX_RESOLUTION,
+                # JPY/kWh to JPY/MWh, same conversion as `fetch_price`.
+                price=round(int(1000 * row.price), -1),
+                currency="JPY",
+                auction=DayAheadAuction.JEPX_DA,
+                source="jepx.jp",
+            )
+    return prices.to_list()
 
 
 SOURCES_FORECAST_DATA = {
