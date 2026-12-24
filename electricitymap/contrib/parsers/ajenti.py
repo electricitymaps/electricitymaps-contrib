@@ -21,6 +21,7 @@ from signalr import Connection
 from electricitymap.contrib.lib.models.event_lists import ProductionBreakdownList
 from electricitymap.contrib.lib.models.events import ProductionMix, StorageMix
 from electricitymap.contrib.parsers.lib.config import ProductionModes
+from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.types import ZoneKey
 
 ZONE_PARAMS = {
@@ -107,7 +108,12 @@ def parse_payload(logger: Logger, payload) -> dict:
     # King's Island uses some percentage of biodiesel; since we account differently traditionnal oil & biomass, here we do math to separate both
     if "biodiesel" in payload:
         # sanity check to be sure that we are not remaking data that the data source could otherwise give us
-        assert "biomass" and "oil" != 0
+        if technologies_parsed["biomass"] != 0:
+            raise ParserException(
+                "ajenti.py",
+                "Biomass is already reported by the source, refusing to overwrite it "
+                "with the biodiesel share of oil",
+            )
         technologies_parsed["biomass"] = (
             technologies_parsed["oil"] * payload["biodiesel"]["percent"] / 100
         )

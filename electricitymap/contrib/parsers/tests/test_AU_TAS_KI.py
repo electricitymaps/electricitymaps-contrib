@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 
 import json
+from logging import getLogger
 from unittest.mock import patch
 
+import pytest
 from freezegun import freeze_time
 
 from electricitymap.contrib.parsers import ajenti
+from electricitymap.contrib.parsers.lib.exceptions import ParserException
 from electricitymap.contrib.types import ZoneKey
 
 
@@ -25,6 +28,35 @@ def test_parsing_payload():
     assert data["production"]["biomass"] == 0
 
     assert data["storage"]["battery"] == 0.149
+
+
+def _biodiesel_payload(**technologies):
+    return {
+        "technologies": [
+            {"id": tech, "unit": "kW", "value": value}
+            for tech, value in technologies.items()
+        ],
+        "biodiesel": {"percent": 20},
+    }
+
+
+def test_biodiesel_share_is_split_from_oil():
+    parsed = ajenti.parse_payload(getLogger(__name__), _biodiesel_payload(diesel=1000))
+    assert parsed["biomass"] == pytest.approx(0.2)
+    assert parsed["oil"] == pytest.approx(0.8)
+
+
+def test_biodiesel_split_allows_zero_oil():
+    parsed = ajenti.parse_payload(getLogger(__name__), _biodiesel_payload(diesel=0))
+    assert parsed["biomass"] == 0
+    assert parsed["oil"] == 0
+
+
+def test_biodiesel_split_raises_when_biomass_is_already_reported():
+    with pytest.raises(ParserException):
+        ajenti.parse_payload(
+            getLogger(__name__), _biodiesel_payload(diesel=1000, biomass=500)
+        )
 
 
 @freeze_time("2024-01-01 12:00:00")
