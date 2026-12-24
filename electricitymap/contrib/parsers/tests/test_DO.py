@@ -171,6 +171,16 @@ def test_correct_solar_production_prod_then_nan_then_prod(production_df):
     )
 
 
+def test_correct_solar_production_keeps_other_modes(production_df):
+    production_df["solar"].loc[
+        pd.Timestamp("2024-04-18 06:00:00-0400", tz="America/Dominica")
+    ] = 12
+    corrected_df = correct_solar_production(production_df)
+    pd.testing.assert_frame_equal(
+        corrected_df.drop(columns="solar"), production_df.drop(columns="solar")
+    )
+
+
 @freezegun.freeze_time("2025-01-15")
 def test_fetch_production(requests_mock, session, snapshot):
     requests_mock.register_uri(
