@@ -63,6 +63,15 @@ mapping_post_april_2020 = {
 }
 
 
+def _nyiso_datetime(target: datetime | None) -> datetime:
+    """Select NYISO files by local date, treating naive inputs as New York time."""
+    if target is None:
+        return datetime.now(tz=TIMEZONE)
+    if target.tzinfo is None:
+        return target.replace(tzinfo=TIMEZONE)
+    return target.astimezone(TIMEZONE)
+
+
 def read_csv_data(session: Session, url: str) -> pd.DataFrame:
     """Gets csv data from a url and returns a dataframe."""
 
@@ -145,11 +154,7 @@ def fetch_production(
     """Requests the last known production mix (in MW) of a given zone."""
     session = session or Session()
 
-    if target_datetime is None:
-        target_datetime = datetime.now(tz=TIMEZONE)
-    else:
-        # assume passed in correct timezone
-        target_datetime = target_datetime.replace(tzinfo=TIMEZONE)
+    target_datetime = _nyiso_datetime(target_datetime)
 
     ny_date = target_datetime.strftime("%Y%m%d")
     if (datetime.now(tz=TIMEZONE) - target_datetime).days <= 9:
@@ -235,8 +240,7 @@ def fetch_exchange(
     else:
         raise NotImplementedError(f"Exchange pair not supported: {sorted_zone_keys}")
 
-    if target_datetime is None:
-        target_datetime = datetime.now(tz=TIMEZONE)
+    target_datetime = _nyiso_datetime(target_datetime)
     ny_date = target_datetime.strftime("%Y%m%d")
     file_name = f"{ny_date}ExternalLimitsFlows.csv"
     exchange_url = "http://mis.nyiso.com/public/csv/ExternalLimitsFlows"
@@ -294,12 +298,7 @@ def fetch_consumption_forecast(
     """Requests the load forecast (in MW) for a given date in hourly intervals."""
     session = session or Session()
 
-    # Datetime
-    if target_datetime is None:
-        target_datetime = datetime.now(tz=TIMEZONE)
-    else:
-        # assume passed in correct timezone
-        target_datetime = target_datetime.replace(tzinfo=TIMEZONE)
+    target_datetime = _nyiso_datetime(target_datetime)
 
     ny_date = target_datetime.strftime("%Y%m%d")
     if (datetime.now(tz=TIMEZONE) - target_datetime).days <= 9:
@@ -347,12 +346,7 @@ def fetch_grid_alerts(
     """Fetch Grid Alerts from NYISO (http://mis.nyiso.com/public/P-35list.htm)"""
     session = session or Session()
 
-    # Target Datetime
-    if target_datetime is None:
-        target_datetime = datetime.now(tz=TIMEZONE)
-    else:
-        # assume passed in correct timezone
-        target_datetime = target_datetime.replace(tzinfo=TIMEZONE)
+    target_datetime = _nyiso_datetime(target_datetime)
 
     # Make URL with specified date
     target_datetime_string = target_datetime.strftime("%Y%m%d")
