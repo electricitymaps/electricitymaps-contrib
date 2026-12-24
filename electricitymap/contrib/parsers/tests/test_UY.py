@@ -44,6 +44,15 @@ def test_fetch_production(session, snapshot):
     )
 
 
+def test_fetch_data_rejects_empty_sheet_name(session):
+    with pytest.raises(AssertionError):
+        UY.fetch_data(
+            session=session,
+            target_datetime=datetime(2025, 2, 5, tzinfo=UY.UY_TZ),
+            sheet_name="",
+        )
+
+
 def test_fetch_production_skips_blank_rows(session, monkeypatch):
     fetch_data = UY.fetch_data
 

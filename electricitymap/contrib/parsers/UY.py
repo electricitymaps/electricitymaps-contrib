@@ -117,7 +117,7 @@ def fetch_data(
     """ """
     assert target_datetime is not None
     assert session is not None
-    assert sheet_name != "" or sheet_name is not None
+    assert sheet_name
     adme_url = get_adme_url(target_datetime=target_datetime, session=session)
     r = session.get(url=adme_url)
     if r.status_code == 200:
