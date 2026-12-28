@@ -18,3 +18,11 @@ For Turkey, the geothermal emission factors come from plant measurements:
 - 2019 onwards: the capacity-weighted average of 14 plants measured in August 2019 in Akın, S., Orucu, Y. and Fridriksson, T. (2020), ["Characterizing the Declining CO2 Emissions from Turkish Geothermal Power Plants"](https://pangea.stanford.edu/ERE/db/GeoConf/papers/SGW/2020/Akin.pdf), Proceedings, 45th Workshop on Geothermal Reservoir Engineering, Stanford University.
 
 The lifecycle factors add the IPCC 2014 geothermal life-cycle median (38 gCO2eq/kWh) to these direct factors.
+
+For New Zealand, [Table 1 of the New Zealand Geothermal Association's overview](https://www.nzgeothermal.org.nz/geothermal-in-nz/what-is-geothermal/)
+reports weighted averages for 15 power stations in 2023. The direct factor is
+58 gCO₂e per net kWh from CO₂ and methane released during operation. NZGA uses
+a methane multiplier of 28. Its lifecycle estimate of 68 gCO₂e per net kWh
+already includes the operational emissions and adds 10 gCO₂e per net kWh
+for construction and decommissioning. The zone uses these factors from 2023
+onwards and retains the global defaults for earlier years.
