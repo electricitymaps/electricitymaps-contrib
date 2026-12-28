@@ -154,6 +154,16 @@ emissionFactors:
         datetime: '2025-01-01'
         source: Electricity Maps, 2025 zone average
         value: 52.93
+    geothermal:
+      - _comment: Keep the global default for years before the NZGA estimate.
+        datetime: '2015-01-01'
+        source: IPCC 2014
+        value: 0
+      - _comment: NZGA Table 1, weighted average for 15 power stations in 2023, per net kWh. Operational emissions from geothermal fluid, including CO2 and CH4.
+        _url: https://www.nzgeothermal.org.nz/geothermal-in-nz/what-is-geothermal/
+        datetime: '2023-01-01'
+        source: NZGA 2023
+        value: 58
   lifecycle:
     battery discharge:
       - _comment: used storage values greater than zero.
@@ -192,6 +202,16 @@ emissionFactors:
         datetime: '2025-01-01'
         source: Electricity Maps, 2025 zone average; National Laboratory of the Rockies
         value: 85.93
+    geothermal:
+      - _comment: Keep the global default for years before the NZGA estimate.
+        datetime: '2015-01-01'
+        source: IPCC 2014
+        value: 38
+      - _comment: NZGA Table 1, weighted average for 15 power stations in 2023, per net kWh. The NZGA estimate includes 10 gCO2e/kWh for construction and decommissioning on top of 58 gCO2e/kWh in operation.
+        _url: https://www.nzgeothermal.org.nz/geothermal-in-nz/what-is-geothermal/
+        datetime: '2023-01-01'
+        source: NZGA 2023
+        value: 68
 fallbackZoneMixes:
   powerOriginRatios:
     - _source: Electricity Maps, 2015 average
@@ -396,5 +416,7 @@ sources:
     link: https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7
   National Laboratory of the Rockies:
     link: https://docs.nrel.gov/docs/fy21osti/80580.pdf
+  NZGA 2023:
+    link: https://www.nzgeothermal.org.nz/geothermal-in-nz/what-is-geothermal/
 timezone: Pacific/Auckland
 zone_name: New Zealand
