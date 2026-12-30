@@ -26,7 +26,7 @@ the yearly value is used instead."""
 logger = logging.getLogger(__name__)
 EMBER_URL = "https://ember-climate.org"
 EMBER_CAPACITY_URL = "https://api.ember-energy.org/v1/installed-capacity/monthly"
-EMBER_YEARLY_CSV_URL = "https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/yearly_full_release_long_format.csv"
+EMBER_YEARLY_CSV_URL = "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv"
 SOURCE_MONTHLY = "Ember, Monthly wind and solar capacity data"
 SOURCE_YEARLY = "Ember, Yearly electricity data"
 START_YEAR = 2017
@@ -162,14 +162,14 @@ def get_ember_capacity_yearly_data(session: Session) -> pd.DataFrame:
             usecols=[
                 "ISO 3 code",
                 "Year",
-                "Category",
-                "Subcategory",
-                "Variable",
-                "Value",
+                "Electricity source",
+                "Is aggregated source",
+                "Generation (TWh)",
+                "Capacity (GW)",
             ],
         )
         _yearly_capacity_cache = df.loc[
-            (df["Category"] == "Capacity") & (df["Subcategory"] == "Fuel")
+            ~df["Is aggregated source"] & df["Capacity (GW)"].notna()
         ].reset_index(drop=True)
     return _yearly_capacity_cache
 
@@ -232,6 +232,19 @@ def transform_ember_monthly_data(ember_df: pd.DataFrame) -> pd.DataFrame:
     return _format_capacity_df(df_capacity)
 
 
+def _is_missing_geothermal(df: pd.DataFrame) -> pd.Series:
+    """Flags "Other renewables" rows whose capacity is too small for their generation.
+
+    Ember counts geothermal in the generation of "Other renewables", but not in the
+    capacity: New Zealand has 8.93 TWh from 0 GW in 2024.
+    """
+    max_capacity_gw = df["Capacity (GW)"] + 0.005  # Ember rounds to 0.01 GW
+    max_generation_twh = max_capacity_gw * 366 * 24 / 1000
+    return (df["Electricity source"] == "Other renewables") & (
+        df["Generation (TWh)"] > max_generation_twh
+    )
+
+
 def transform_ember_yearly_data(
     ember_df: pd.DataFrame, zone_key: ZoneKey
 ) -> pd.DataFrame:
@@ -244,12 +257,23 @@ def transform_ember_yearly_data(
             "zone_key": zone_key,
             # Yearly values are dated to the first day of the year in UTC
             "datetime": pd.to_datetime(df["Year"].astype(str), format="%Y", utc=True),
-            "mode": df["Variable"],
+            "mode": df["Electricity source"],
             "source": SOURCE_YEARLY,
-            "capacity_gw": df["Value"],
+            "capacity_gw": df["Capacity (GW)"],
         }
     )
-    return _format_capacity_df(df_capacity)
+    incomplete = df_capacity[_is_missing_geothermal(df)]
+    df_capacity = _format_capacity_df(df_capacity)
+    if incomplete.empty:
+        return df_capacity
+
+    # Skip the whole mode, as "Other renewables" can be summed with other series
+    mode = _ember_production_mode_mapper(zone_key, "Other renewables")
+    logger.warning(f"Skipping {mode} capacity for {zone_key}: geothermal is missing")
+    return df_capacity[
+        (df_capacity["mode"] != mode)
+        | ~df_capacity["datetime"].isin(incomplete["datetime"])
+    ]
 
 
 def get_ember_capacity_data(zone_key: ZoneKey, session: Session) -> pd.DataFrame:
