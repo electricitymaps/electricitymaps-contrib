@@ -59,27 +59,29 @@ def test_fetch_production(requests_mock, session, snapshot, target_datetime):
 MCP_URL = "https://seffaflik.epias.com.tr/electricity-service/v1/markets/dam/data/mcp"
 
 
-def _register_mcp(requests_mock):
+def _register_mcp(requests_mock, url=MCP_URL, response=None):
     requests_mock.register_uri(
         POST,
         "https://giris.epias.com.tr/cas/v1/tickets",
         text="TGT-1234567890-abcdefghijklmnop-cas",
     )
+    if response is None:
+        response = json.loads((base_path_to_mock / "mcp_response.json").read_text())
     requests_mock.register_uri(
         POST,
-        MCP_URL,
+        url,
         [
-            {"json": json.loads((base_path_to_mock / "mcp_response.json").read_text())},
+            {"json": response},
             {"json": {"items": []}},  # Empty response to end pagination
         ],
     )
 
 
-def _mcp_request_window(requests_mock) -> tuple[str, str]:
+def _mcp_request_window(requests_mock, url=MCP_URL) -> tuple[str, str]:
     body = next(
         request.json()
         for request in requests_mock.request_history
-        if request.url == MCP_URL
+        if request.url == url
     )
     return body["startDate"], body["endDate"]
 
@@ -135,6 +137,42 @@ def test_fetch_price_day_ahead_converts_target_to_tr_time(
     TR.fetch_price_day_ahead(ZoneKey("TR"), session, target_datetime=target_datetime)
 
     assert _mcp_request_window(requests_mock) == (
+        "2026-09-30T01:30:00+03:00",
+        "2026-10-01T01:30:00+03:00",
+    )
+
+
+@pytest.mark.parametrize(
+    ("fetch", "url"),
+    [
+        pytest.param(
+            TR.fetch_production,
+            "https://seffaflik.epias.com.tr/electricity-service/v1/generation/data/realtime-generation",
+            id="production",
+        ),
+        pytest.param(
+            TR.fetch_consumption,
+            "https://seffaflik.epias.com.tr/electricity-service/v1/consumption/data/realtime-consumption",
+            id="consumption",
+        ),
+        pytest.param(TR.fetch_price, MCP_URL, id="price"),
+    ],
+)
+@pytest.mark.parametrize(
+    "target_datetime",
+    [
+        datetime(2026, 9, 30, 22, 30, tzinfo=UTC),
+        datetime(2026, 9, 30, 22, 30),  # Naive targets are UTC.
+    ],
+)
+def test_fetch_converts_target_to_tr_time(
+    requests_mock, session, fetch, url, target_datetime
+):
+    _register_mcp(requests_mock, url=url, response={"items": []})
+
+    fetch(ZoneKey("TR"), session, target_datetime=target_datetime)
+
+    assert _mcp_request_window(requests_mock, url=url) == (
         "2026-09-30T01:30:00+03:00",
         "2026-10-01T01:30:00+03:00",
     )

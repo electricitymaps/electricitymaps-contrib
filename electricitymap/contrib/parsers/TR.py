@@ -84,7 +84,7 @@ def fetch_data(target_datetime: datetime, kind: str, session: Session) -> list:
     pagenum = 1
     results = []
 
-    target_datetime = target_datetime.replace(tzinfo=TR_TZ)
+    target_datetime = to_utc(target_datetime).astimezone(TR_TZ)
     # Fetch for the last 2 days since start and end date are truncated to the day and to avoid missing last hours.
     while not is_last_page:
         payload = json.dumps(
@@ -249,8 +249,6 @@ def fetch_price_day_ahead(
     target = to_utc(target_datetime)
     if target_datetime is None:
         target += timedelta(days=1)
-    # Convert (not relabel) to TR time, so `fetch_data`'s `.replace(tzinfo=TR_TZ)` is a no-op.
-    target = target.astimezone(TR_TZ)
 
     data = fetch_data(target_datetime=target, kind="price", session=session)
     starts = [
