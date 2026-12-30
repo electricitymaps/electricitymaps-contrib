@@ -3,14 +3,59 @@ bounding_box:
     - 35.0036150292379
   - - 34.585475775831256
     - 35.69471538398224
+capacity:
+  oil:
+    - _comment: >-
+        Sum 463 MW: KIB-TEK Teknecik two 60 MW steam turbines (120 MW) and eight 17.5 MW diesel
+        generators (140 MW), AKSA Kalecik 153 MW at 31 December 2023 (188 MW from 31 May 2024),
+        and two 25 MW EUAS mobile units at Teknecik (50 MW), shipped in June 2022. The KIB-TEK
+        generation page used for the steam and diesel units is undated and out of date.
+        https://www.kibtek.com/uretim/
+        https://www.aksaenerji.com.tr/media/ln5juvxb/01_ake_frat_2023_mtb_uyg4.pdf
+        https://www.aksaenerji.com.tr/media/2urll3iv/aksa-enerji-uretim-a_-ve-ba_l_-ortakl_klar_-31-aral_k-2024-konsolide-faaliyet-raporu-1.pdf
+        http://kei.gov.tr/haberler/mobil-elektrik-santralleri-kktcye-ulasti
+        https://www.euas.gov.tr/haberler/kibris-baris-harekatinin-50nci-yildonumu
+      datetime: '2023-01-01'
+      source: KIB-TEK; Aksa Enerji Annual Reports 2023 and 2024; KEI Office; EUAS
+      value: 463.0
+  solar:
+    - _comment: >-
+        December 2020 value of the "PV total installed capacity MW" row. It likely covers
+        net-metered systems registered with KIB-TEK; current capacity is higher.
+        https://www.kibtek.com/wp-content/uploads/Statistikler/2020statistic.pdf
+      datetime: '2020-12-01'
+      source: KIB-TEK 2020 statistics
+      value: 73.0
 center_point:
   - 33.644854714990075
   - 35.34916520661007
 centroid:
   - 33.508806431331756
   - 35.20741965776527
+contributors:
+  - ANdATIon
 country: null
 country_name: Northern Cyprus
+disclaimer: Real-time consumption and generation mix data is not available and is fully estimated.
+fallbackZoneMixes:
+  powerOriginRatios:
+    - _comment: >-
+        Physical basis, calendar 2023. On-island generation from KIB-TEK's statistics: 1,748,007 MWh
+        from steam turbines, diesel generators and gas turbines (oil) and 111,432 MWh solar
+        (Serhatkoy 1,061 plus the "PV" row 110,371). Imports from the south, 58,575 MWh (3.05% of
+        1,918,014 MWh supplied), are blended at the 2023 mix in CY.yaml. Exports (17,460 MWh) are
+        assumed to carry the same mix as supply, so they do not change the shares. The PDF's
+        footnote says million kWh, but the magnitudes correspond to MWh; the shares are unaffected.
+        The coverage of the "PV" row is not documented and it may exclude self-consumption.
+      _source: KIB-TEK 2023 statistics blended with the Cyprus 2023 mix (Electricity Maps)
+      _url:
+        - https://www.kibtek.com/wp-content/uploads/Statistikler/2023%20statistic.pdf
+      datetime: '2023-01-01'
+      value:
+        biomass: 0.0004
+        oil: 0.9357
+        solar: 0.0627
+        wind: 0.0012
 has_day_ahead_price_license: False
 hide_day_ahead_price: False
 region: Europe
