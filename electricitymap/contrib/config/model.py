@@ -76,7 +76,7 @@ def _get_parser_folder(parser_key: str) -> str:
     return (
         "electricitymap.contrib.capacity_parsers"
         if parser_key == "productionCapacity"
-        else "parsers"
+        else "electricitymap.contrib.parsers"
     )
 
 
