@@ -1,0 +1,9 @@
+{
+  "battery-comparisons.csv": "95817a42b9938785917c147c9efb755632328ca9d33e457fda861a2b0f2087e4",
+  "battery-coverage.csv": "548e331cc5e375caf2d38e930cf0af225c6dc28139acdf8bee2275d0268d01df",
+  "battery-sensitivity.csv": "0cd14b4ca754e7dc22b898b1e2687f4c42ff9e2ae9e5dcbbb46864f654032628",
+  "dispatch-intervals.csv": "c2851d487d9ff8783cd82e5f0b92ae6d1fd2e23b3ac835fbca8967e70bf9e2b1",
+  "hydro-annual.csv": "3e0f21ad6cd88f88cabcb8d6b07ba58f09d958b078a310b9123ec64ad95cac13",
+  "hydro-latest.csv": "262076102f6cac4814beaee256bdf3011376305f7bcf886d660fba5f6ecb8eb7",
+  "source-files.json": "28c2c09faa302b61d728319021d8829d94ae154b6a1bdfcb1b70a6dde31e06f7"
+}

@@ -1,0 +1,647 @@
+{
+  "DicionarioDados_EarPorSubsistema.pdf": {
+    "bytes": 233751,
+    "sha256": "60f945f92087a49d3f1084dafd81b2a9b203e16903bc7c84befc131f56541c9e",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/DicionarioDados_EarPorSubsistema.pdf"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2000.csv": {
+    "bytes": 71232,
+    "sha256": "258699e8e4a2590fb1362f05c7082ff5bae1b2d577066949fd15f064f79f4d5d",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2000.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2000.parquet": {
+    "bytes": 32013,
+    "sha256": "4055ffbb1b1188ed4394ebb148c1fbed7a61e535e7546bd726194d5451b8db3d",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2000.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2001.csv": {
+    "bytes": 71052,
+    "sha256": "65a29eea4ca21ab81a01c9c62310112a7c74317d759b2f6b72f9d2dd9bdfc980",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2001.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2001.parquet": {
+    "bytes": 34375,
+    "sha256": "50dd6f783a76e39de1db8d627b71da3de22600733c9bdb46fd8ac1916a4aeea8",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2001.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2002.csv": {
+    "bytes": 71164,
+    "sha256": "0ed751b80a04fde82182649a2298a1697859fb566e50039568a939a85946484e",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2002.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2002.parquet": {
+    "bytes": 32734,
+    "sha256": "8298a439793b62d18c927300da78b0c83c8cf65d300fe72faf5118deeed2d2ab",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2002.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2003.csv": {
+    "bytes": 71118,
+    "sha256": "7875c4128b0f8357485cc1a6999849bad872121b8e1affec6de41e503558540b",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2003.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2003.parquet": {
+    "bytes": 31740,
+    "sha256": "e7eb551854fc2ee4c7c56cfdc17ceb2194ee39d0cf16aca0a9ffa8664d234e80",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2003.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2004.csv": {
+    "bytes": 71617,
+    "sha256": "c66e2a431b6c3e6d8aaa2d420c9b07e58da575e83f153ad7f41f11b1eb305d25",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2004.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2004.parquet": {
+    "bytes": 31469,
+    "sha256": "6968c69755c72e0b364d32a1fd21b6147b587c4f40502df9daa03ac754ec34b8",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2004.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2005.csv": {
+    "bytes": 71583,
+    "sha256": "be376e7e6e355ccabe6564c59149f1cd8205a717f2a8eebaf68f9a8198166df6",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2005.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2005.parquet": {
+    "bytes": 31284,
+    "sha256": "8cfe4b4df667cfbe7364b229b68cd509381be6743d409fa4660e94d7d3bd36b8",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2005.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2006.csv": {
+    "bytes": 71117,
+    "sha256": "04e979d9674fb3b01af4f47d2e9695cbd1ea6ea270d83444ca6901d8610dc970",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2006.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2006.parquet": {
+    "bytes": 32478,
+    "sha256": "9153f9865af16551fa508843d709276c42aa87795d58895b53c649db1a6bf84d",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2006.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2007.csv": {
+    "bytes": 71336,
+    "sha256": "0d458addaf12a04f701898634d28311c95048e8a5a2f96bb6d027fba09471e9b",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2007.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2007.parquet": {
+    "bytes": 30837,
+    "sha256": "a97b116fa4d7781e3315fd2bd1657443e86dec3823b53894357d1ad96765d172",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2007.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2008.csv": {
+    "bytes": 71264,
+    "sha256": "c8a8dada65143cffb9bd6cc3c28152c22020cb37249b0827aab7d516608685b9",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2008.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2008.parquet": {
+    "bytes": 31370,
+    "sha256": "49ca2054e0e56b055fcb26762231de52c725fcc692fa6cfdeb7dfb695347e3a5",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2008.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2009.csv": {
+    "bytes": 71152,
+    "sha256": "d2018b3e962ba615b8824a107e600e107304fcb95017ab861e00bb589478570b",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2009.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2009.parquet": {
+    "bytes": 30950,
+    "sha256": "589fef3046709bd03bcc52e21e18a82d8034749032845805d8708f45d9ccaf61",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2009.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2010.csv": {
+    "bytes": 71282,
+    "sha256": "25f31c8cbf12ed03085656197857332f5c9bf9322c5ace683ba27397d23853c1",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2010.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2010.parquet": {
+    "bytes": 31031,
+    "sha256": "ed44e84fe6868d6d89a9aba0c35a24c62eb2784d461c8d9774eca4b7691bcdd9",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2010.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2011.csv": {
+    "bytes": 71735,
+    "sha256": "9e49bfa4ac8973290f33654d2707364fefa893df00c26c8ee8618302e7bd9470",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2011.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2011.parquet": {
+    "bytes": 31003,
+    "sha256": "2d385e0ca402bcefd08215e24fecb5ed1ada71a93751e96ffaa94951da61079e",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2011.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2012.csv": {
+    "bytes": 71588,
+    "sha256": "5d0bd3bc3fbad91354e0909792957dc52f0831ca9e963c99eab356842f0231fd",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2012.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2012.parquet": {
+    "bytes": 33218,
+    "sha256": "17bd881497618ff1aebbbd0a91d86d41b785a75008f887290dd2c2ce1db54fca",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2012.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2013.csv": {
+    "bytes": 71412,
+    "sha256": "80ff8d1f28dc3250c3fd2e500862ac9e9d3c315c885cb92df0e6456e4e8bc1fc",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2013.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2013.parquet": {
+    "bytes": 31371,
+    "sha256": "8fa1aabff25075a8441811611e1d5a0d8127795cc4415666e9b8150596c145fe",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2013.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2014.csv": {
+    "bytes": 71173,
+    "sha256": "629f1d9e702eb8c120d4c051939bc047b64b240caeb9c9a7be8f46c36016a71f",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2014.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2014.parquet": {
+    "bytes": 31494,
+    "sha256": "4be6b276213f41d69626df5ca155f88623f2a734e8d62f4184fb63baea3c8461",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2014.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2015.csv": {
+    "bytes": 70867,
+    "sha256": "fc7ed05f289975b74c9ab360dd519a7ba3dbd6d6cde20c1d2042b502595a45d6",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2015.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2015.parquet": {
+    "bytes": 30646,
+    "sha256": "9d89591078b63302e84806a14971affc91a9237a684e57bd22a4b7ecedc9b133",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2015.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2016.csv": {
+    "bytes": 71367,
+    "sha256": "f629efe32e9efdeeeb8ce086457700b4c7314d696aa507a0abb01c659da9e921",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2016.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2016.parquet": {
+    "bytes": 30785,
+    "sha256": "92f89c7b83087dfa0c3229ac15870b05f526f89b1cfee18058bc2af9de479394",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2016.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2017.csv": {
+    "bytes": 70734,
+    "sha256": "bb93bb16421919815d121037b040e766dbe729d4ba15194d2264481cc2c0028d",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2017.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2017.parquet": {
+    "bytes": 32602,
+    "sha256": "a2d3940cd91b51a17a083513061eb5a6afcd95159143a4d07cc4d96a5251ad3d",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2017.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2018.csv": {
+    "bytes": 71081,
+    "sha256": "cb6dae03c980ff8562eb34b107f194733d8ff4e7927a0f5a9e300d4b19378e25",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2018.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2018.parquet": {
+    "bytes": 30572,
+    "sha256": "19b69687d1b67c2b68c5c26619cf2e5e11da3168e7a372b7e37c003de406fcb4",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2018.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2019.csv": {
+    "bytes": 70927,
+    "sha256": "04fb23e22b2ceae6b07af858d849b84f6c5f95cc0c223e3440c22caeab8c5273",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2019.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2019.parquet": {
+    "bytes": 30750,
+    "sha256": "18ff781ba5895cc20f2ab1cc478165c5b7d1333d71a789db326f495cb4ee9466",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2019.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2020.csv": {
+    "bytes": 71180,
+    "sha256": "7a0cc738385e03fdbbdb4b6271d929edc4119c8268a3a0f1fb91474eb29bea4d",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2020.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2020.parquet": {
+    "bytes": 30765,
+    "sha256": "ad0fa82108b12de5637ed75a447fb7ea56eec5b761fe52906900b43617766fbc",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2020.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2021.csv": {
+    "bytes": 71044,
+    "sha256": "c24b98ddde4f39daf1ef9cf1f63f3465a2778c80327406a791396f7b613b1213",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2021.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2021.parquet": {
+    "bytes": 31154,
+    "sha256": "9f42e37a33246d86c70b4f5bc373f7b178db2c5bf2358cc521e58b3d9e869b31",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2021.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2022.csv": {
+    "bytes": 71631,
+    "sha256": "1798187df3faf0dccf7cdfb9b0ec005f9402fba602286afc22a767472097fc16",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2022.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2022.parquet": {
+    "bytes": 32730,
+    "sha256": "59dcc741df7d4206afccdd1107433b3705d8acbc408af7aa433320edd0ee0203",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2022.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2023.csv": {
+    "bytes": 71857,
+    "sha256": "638098faa307de394461d25687675bdf5ce13c63d0941820e5420f8f7f1ef6b8",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2023.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2023.parquet": {
+    "bytes": 33813,
+    "sha256": "7de96def325a9413f7c48af638bce0971864edea85b0a64713e0886d73e353a3",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2023.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2024.csv": {
+    "bytes": 71660,
+    "sha256": "60d3feb2f5847e41d48087bf73b933a9749e7e532708d57d3d323cc5552bde0b",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2024.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2024.parquet": {
+    "bytes": 30856,
+    "sha256": "6bd7a9fe9334feaf1a420a258b8adbf3f91c7ddd1518dd268b6304de7440dc68",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2024.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2025.csv": {
+    "bytes": 71419,
+    "sha256": "1538e8279ca9e2f8b2d0318e343ace530bf5fd05fa6fe26f5bbbeea184cd4c75",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2025.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2025.parquet": {
+    "bytes": 30814,
+    "sha256": "fd8356b6b3de0f83ffdaed8567c094b141b553e0f287e7a6c0e5cea29d428e00",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2025.parquet"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2026.csv": {
+    "bytes": 71069,
+    "sha256": "ed51d934658475754213d1bf9ab74214b26b8fe82096f395464ac51ecddaf920",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2026.csv"
+  },
+  "EAR_DIARIO_SUBSISTEMA_2026.parquet": {
+    "bytes": 31053,
+    "sha256": "88003e933ee7ae6b4d8c49709eaf1585f49b2d8dd41e23a111595f1ca935742c",
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2026.parquet"
+  },
+  "PUBLIC_NEXT_DAY_DISPATCH_20261227_0000000556460628.zip": {
+    "bytes": 8383275,
+    "sha256": "393a67f78201f7cee520ddf9c470eb252ac37d21c8762ff245949a84e1679c91",
+    "url": "https://www.nemweb.com.au/Reports/CURRENT/Next_Day_Dispatch/PUBLIC_NEXT_DAY_DISPATCH_20261227_0000000556460628.zip"
+  },
+  "PUBLIC_NEXT_DAY_DISPATCH_20261228_0000000556642883.zip": {
+    "bytes": 8450352,
+    "sha256": "3294f9c940ac368beeee6137807dced7a70bd0b6e0282f61521416e8a60d6c49",
+    "url": "https://www.nemweb.com.au/Reports/CURRENT/Next_Day_Dispatch/PUBLIC_NEXT_DAY_DISPATCH_20261228_0000000556642883.zip"
+  },
+  "PUBLIC_NEXT_DAY_DISPATCH_20261229_0000000556830232.zip": {
+    "bytes": 8418214,
+    "sha256": "f055b229bb8e4f173b91383e9f0551ef2fa296437fc076315a89d889a3e797ce",
+    "url": "https://www.nemweb.com.au/Reports/CURRENT/Next_Day_Dispatch/PUBLIC_NEXT_DAY_DISPATCH_20261229_0000000556830232.zip"
+  },
+  "caiso-2026-03-07.csv": {
+    "bytes": 6257,
+    "sha256": "b7573a5b2deb02d249c7883e6379f19023f87b5b6579363cf4d099000c9602bf",
+    "url": "https://www.caiso.com/outlook/history/20260307/storage.csv"
+  },
+  "caiso-2026-03-07.html": {
+    "bytes": 100720,
+    "sha256": "75ae9adf57e459ad7f9281682f2cdccd61c5da7982560e97af9e2c492395551a",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-mar-07-2026.html"
+  },
+  "caiso-2026-03-08.csv": {
+    "bytes": 6148,
+    "sha256": "0e3e3fa03a9e3f2bdda6a5de33fe9745a2deb7da96645279cbea072fe20f7fa1",
+    "url": "https://www.caiso.com/outlook/history/20260308/storage.csv"
+  },
+  "caiso-2026-03-08.html": {
+    "bytes": 100732,
+    "sha256": "47eb9d7bff25bd092dead9be2dd8590728e132bd9c55c326254d739c301104f2",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-mar-08-2026.html"
+  },
+  "caiso-2026-03-09.csv": {
+    "bytes": 6260,
+    "sha256": "71afbcc497830e9c19dba8b555389f67c59d7d81a7adff6f936edc326c6c831a",
+    "url": "https://www.caiso.com/outlook/history/20260309/storage.csv"
+  },
+  "caiso-2026-03-09.html": {
+    "bytes": 101415,
+    "sha256": "2e0130b4dd99bed4323a2119730e03276d6047a26eeb8ea6d244e20601d9812f",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-mar-09-2026.html"
+  },
+  "caiso-2026-10-31.csv": {
+    "bytes": 6057,
+    "sha256": "6998dcb66369c1748d91d14718b38d549e29b13379cb65173457ac59b33d16b8",
+    "url": "https://www.caiso.com/outlook/history/20261031/storage.csv"
+  },
+  "caiso-2026-10-31.html": {
+    "bytes": 101733,
+    "sha256": "514a5fa37362f700adc646600d2ff53c2e38db69a3942743e416221f94f5a07b",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-oct-31-2026.html"
+  },
+  "caiso-2026-11-01.csv": {
+    "bytes": 6196,
+    "sha256": "454573958ff4f8e662d18aab5ecc5c35c8b604a907dfc42cde1f95d02fc300e7",
+    "url": "https://www.caiso.com/outlook/history/20261101/storage.csv"
+  },
+  "caiso-2026-11-01.html": {
+    "bytes": 101626,
+    "sha256": "2a3dccc87900727d6f4fdcbee7c301bda983e907cf9773f116cca3ba119e678e",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-nov-01-2026.html"
+  },
+  "caiso-2026-11-02.csv": {
+    "bytes": 6249,
+    "sha256": "f44b630d57b4d8b3c0049ca5393d56360e2ebcd1c4747b4fc1e564c374b32eed",
+    "url": "https://www.caiso.com/outlook/history/20261102/storage.csv"
+  },
+  "caiso-2026-11-02.html": {
+    "bytes": 102328,
+    "sha256": "0a2a7ef2fc4eda11e15d684dc094c7e01e5c3d70e33dc06ed7f13bec16e851ef",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-nov-02-2026.html"
+  },
+  "caiso-2026-12-01.csv": {
+    "bytes": 6211,
+    "sha256": "879aca24534ddb487ae3bcf6da2bd74b32cef9fe04f0a84bc1f21f76a07aa91f",
+    "url": "https://www.caiso.com/outlook/history/20261201/storage.csv"
+  },
+  "caiso-2026-12-01.html": {
+    "bytes": 101776,
+    "sha256": "7de758a339ba8ab67f1463e2f8f50f56a9b7c91016e4c8bb630baa8c0ecae8e3",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-01-2026.html"
+  },
+  "caiso-2026-12-02.csv": {
+    "bytes": 6320,
+    "sha256": "10f73dc5710c6f9031aba5d0223996f16730b9d6002509321aba290a591bb063",
+    "url": "https://www.caiso.com/outlook/history/20261202/storage.csv"
+  },
+  "caiso-2026-12-02.html": {
+    "bytes": 101521,
+    "sha256": "6e74959d2725e7936b9e9c1719aaf0e28af81ac6c7d718a54510e53e41aa4781",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-02-2026.html"
+  },
+  "caiso-2026-12-03.csv": {
+    "bytes": 6192,
+    "sha256": "2f544fccc708b7701d9dad02d60ec5e28971b7b9ebfd3c28b52489364894d9af",
+    "url": "https://www.caiso.com/outlook/history/20261203/storage.csv"
+  },
+  "caiso-2026-12-03.html": {
+    "bytes": 101360,
+    "sha256": "18eb4a021bbba7b9c58bc3cd329393fbb6bdf92fbbd71e47054488ebb0c7bea7",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-03-2026.html"
+  },
+  "caiso-2026-12-04.csv": {
+    "bytes": 6300,
+    "sha256": "1b97ccdda4d8355aca4594dd3924a2ebf6d7507d427a8bca30a236f474fda09b",
+    "url": "https://www.caiso.com/outlook/history/20261204/storage.csv"
+  },
+  "caiso-2026-12-04.html": {
+    "bytes": 101409,
+    "sha256": "255e5ad3fd9c3db2c505ad2ce92a882b9a1b2229b2a056d7b0db18b1ad08581a",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-04-2026.html"
+  },
+  "caiso-2026-12-05.csv": {
+    "bytes": 6329,
+    "sha256": "484b83b48ef44f2dc2c9c566650fdc100539a5076a6ff29b487376c6e8df2ec8",
+    "url": "https://www.caiso.com/outlook/history/20261205/storage.csv"
+  },
+  "caiso-2026-12-05.html": {
+    "bytes": 101535,
+    "sha256": "db78f2f1e103b1d7bd2b2eee259fbb1dc4c31c584d64c109db81b5b0b0ea8e3b",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-05-2026.html"
+  },
+  "caiso-2026-12-06.csv": {
+    "bytes": 6306,
+    "sha256": "038743b3725eed79280d5bc946f6956759a4e89bef18b51330dfe272ca8deff1",
+    "url": "https://www.caiso.com/outlook/history/20261206/storage.csv"
+  },
+  "caiso-2026-12-06.html": {
+    "bytes": 101514,
+    "sha256": "332009ec3e46e3c7c9a64d7dba6b5419ea0715c7c7464a599323eeb2f6840984",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-06-2026.html"
+  },
+  "caiso-2026-12-07.csv": {
+    "bytes": 6251,
+    "sha256": "3abb000c9984cdba95fc3ae7affa0a2b038b7e64f2e530b4afd6dd543a8ced61",
+    "url": "https://www.caiso.com/outlook/history/20261207/storage.csv"
+  },
+  "caiso-2026-12-07.html": {
+    "bytes": 101777,
+    "sha256": "6bbbeb542fe04859aaa012515e91563a68616ddd793c60016665d015141d0092",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-07-2026.html"
+  },
+  "caiso-2026-12-08.csv": {
+    "bytes": 6316,
+    "sha256": "6863168e62795f240f7922192204f147b7d3d1e362179c0c64615998189df851",
+    "url": "https://www.caiso.com/outlook/history/20261208/storage.csv"
+  },
+  "caiso-2026-12-08.html": {
+    "bytes": 101445,
+    "sha256": "94480a3d9d1913d55e4fbf89b92bd33d831dbee52a3a41e9aca0826f0b81f89a",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-08-2026.html"
+  },
+  "caiso-2026-12-09.csv": {
+    "bytes": 6206,
+    "sha256": "f0a79b369716983dd4208385f6d562ae6e847efbc500ee9af41aa4273245bceb",
+    "url": "https://www.caiso.com/outlook/history/20261209/storage.csv"
+  },
+  "caiso-2026-12-09.html": {
+    "bytes": 101652,
+    "sha256": "0ead83adbe7bd052e58fb97a258a277439c9aa226b50e69ce74feaec10c62eb5",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-09-2026.html"
+  },
+  "caiso-2026-12-10.csv": {
+    "bytes": 6242,
+    "sha256": "68f878fd1d467135245961c7f6707dade4a14b6db1c7e0ff00b456fba63b6635",
+    "url": "https://www.caiso.com/outlook/history/20261210/storage.csv"
+  },
+  "caiso-2026-12-10.html": {
+    "bytes": 101459,
+    "sha256": "5d357e26d5e18f6e823715ca7fac1f399d08f45611864cfd961505aa6c2d8c56",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-10-2026.html"
+  },
+  "caiso-2026-12-11.csv": {
+    "bytes": 6308,
+    "sha256": "ae9d26799180857dcd2629b28e191e1e9945a199e8fff92a799472d641322b9d",
+    "url": "https://www.caiso.com/outlook/history/20261211/storage.csv"
+  },
+  "caiso-2026-12-11.html": {
+    "bytes": 101431,
+    "sha256": "e5492a8bce75e5c5748276f833f292c49769024d9c2841393abb1161aa5c81f5",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-11-2026.html"
+  },
+  "caiso-2026-12-12.csv": {
+    "bytes": 6291,
+    "sha256": "3b76a3e8de8409d37f8dcdc9bb952052df97acc49c31dc673607486016ca5133",
+    "url": "https://www.caiso.com/outlook/history/20261212/storage.csv"
+  },
+  "caiso-2026-12-12.html": {
+    "bytes": 101454,
+    "sha256": "ef6a17c9d1b2b06c4e8d264d2c4529687846cbfc0071d9f308b25671e4e1620f",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-12-2026.html"
+  },
+  "caiso-2026-12-13.csv": {
+    "bytes": 6305,
+    "sha256": "092e88e85d332be20f935885678f3b060b4ec0352f5d2985d3c54e604690e44b",
+    "url": "https://www.caiso.com/outlook/history/20261213/storage.csv"
+  },
+  "caiso-2026-12-13.html": {
+    "bytes": 101385,
+    "sha256": "57263ebf3b9b7ce4bba5f9719e54a92a828133f5d89ed27ea27b474221f3e556",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-13-2026.html"
+  },
+  "caiso-2026-12-14.csv": {
+    "bytes": 6245,
+    "sha256": "d9db567089cffed733e3ac977ecf45fddd77edece951dba6f7d22efdd5869ed2",
+    "url": "https://www.caiso.com/outlook/history/20261214/storage.csv"
+  },
+  "caiso-2026-12-14.html": {
+    "bytes": 101416,
+    "sha256": "a80428b8131184a0a16c722050de0df4ced8df28f53a4d819fb1c8b3dcdf9494",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-14-2026.html"
+  },
+  "caiso-2026-12-15.csv": {
+    "bytes": 6287,
+    "sha256": "48c2b6b2111cca3ec848c0ac8f02e7539a2b1d9c924b700a346f3499dd6c1242",
+    "url": "https://www.caiso.com/outlook/history/20261215/storage.csv"
+  },
+  "caiso-2026-12-15.html": {
+    "bytes": 101322,
+    "sha256": "e59ef06e89d9e3608ec3b2f9b37ec943b6ec21f872370a7058256094e28da063",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-15-2026.html"
+  },
+  "caiso-2026-12-16.csv": {
+    "bytes": 6262,
+    "sha256": "15db007522b9f38ed5f4064536ed49e7e005263912785ad71d0015cbdd4155ed",
+    "url": "https://www.caiso.com/outlook/history/20261216/storage.csv"
+  },
+  "caiso-2026-12-16.html": {
+    "bytes": 101648,
+    "sha256": "97e1fc50b4374c88998e0b007c99c16062d681f448ed01a590b551ec33bdd363",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-16-2026.html"
+  },
+  "caiso-2026-12-17.csv": {
+    "bytes": 6291,
+    "sha256": "b86b2adeb979bb348bb74d5a0c062ce1e78b38bcba031f5c163b31383aa211ae",
+    "url": "https://www.caiso.com/outlook/history/20261217/storage.csv"
+  },
+  "caiso-2026-12-17.html": {
+    "bytes": 101984,
+    "sha256": "7cdf4cd183570ab8e343e931f5c422df954787b0cdcb2fb45b90e117b9f250b3",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-17-2026.html"
+  },
+  "caiso-2026-12-18.csv": {
+    "bytes": 6323,
+    "sha256": "bf849fe2bb5bedff1f6024335ac0383ae49cef3a1a13e14fa02a2ea7d6ee384d",
+    "url": "https://www.caiso.com/outlook/history/20261218/storage.csv"
+  },
+  "caiso-2026-12-18.html": {
+    "bytes": 101477,
+    "sha256": "00ff230b16163092f481e5422e422dcdbea9fea11dae10efd25a815c84e4fa17",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-18-2026.html"
+  },
+  "caiso-2026-12-19.csv": {
+    "bytes": 6253,
+    "sha256": "52e91207021c1df2f2d516558d8e2804cfc3de56a1f201ee0c4ff5d12da7ee70",
+    "url": "https://www.caiso.com/outlook/history/20261219/storage.csv"
+  },
+  "caiso-2026-12-19.html": {
+    "bytes": 101037,
+    "sha256": "00304aef6df3c81abf5d01a5ae617bbb833c3bf6152f9a3e66e4470c539b92f2",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-19-2026.html"
+  },
+  "caiso-2026-12-20.csv": {
+    "bytes": 6275,
+    "sha256": "def83462c59ad5532afc2b7c9bfa35f38233bbf9da347077abf8e4b28d4427c6",
+    "url": "https://www.caiso.com/outlook/history/20261220/storage.csv"
+  },
+  "caiso-2026-12-20.html": {
+    "bytes": 101499,
+    "sha256": "8b0dc7c8ff0bbce657d6b78e2eaddf23d6e10b2447a3da156e0ed4dfb949f977",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-20-2026.html"
+  },
+  "caiso-2026-12-21.csv": {
+    "bytes": 6295,
+    "sha256": "a6ec56f2e47678661e7c6bb6b34d5c59d9b470d67e85a821a1d317756808b258",
+    "url": "https://www.caiso.com/outlook/history/20261221/storage.csv"
+  },
+  "caiso-2026-12-21.html": {
+    "bytes": 101438,
+    "sha256": "16c5ffd3e5e1c27402db82422ead0b8afcedf1eeed7cb16bf93cb8c120fdc857",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-21-2026.html"
+  },
+  "caiso-2026-12-22.csv": {
+    "bytes": 6308,
+    "sha256": "4e9c3f6e2311252d02af8dc8912989465c677e3d63041537c0131c1e6d281fb2",
+    "url": "https://www.caiso.com/outlook/history/20261222/storage.csv"
+  },
+  "caiso-2026-12-22.html": {
+    "bytes": 102054,
+    "sha256": "be72fafed4f9ad5f9044c14b5f134ba3a4cdc731a6ed4d9d1b5609cac50e19e7",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-22-2026.html"
+  },
+  "caiso-2026-12-23.csv": {
+    "bytes": 6355,
+    "sha256": "74a1b7f3133bfff0023f5fb60678e61f0fbaba46bd7fdf0160dbefa151184def",
+    "url": "https://www.caiso.com/outlook/history/20261223/storage.csv"
+  },
+  "caiso-2026-12-23.html": {
+    "bytes": 101698,
+    "sha256": "6490638d7447f14205f74f240486d8328e5c76289511c1d8ccafd2ac73be091b",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-23-2026.html"
+  },
+  "caiso-2026-12-24.csv": {
+    "bytes": 6263,
+    "sha256": "592ba6b309d2eea56792561446b5bc3eebe5d8635ba4857aa5a17c317accb71c",
+    "url": "https://www.caiso.com/outlook/history/20261224/storage.csv"
+  },
+  "caiso-2026-12-24.html": {
+    "bytes": 101197,
+    "sha256": "e230657d232c80d075fdd3f822c384c4b762c09656e3e2537dcfa12a6cfc82ea",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-24-2026.html"
+  },
+  "caiso-2026-12-25.csv": {
+    "bytes": 6348,
+    "sha256": "8a955ba3655dafcf8a1d3fe09b0e9f274485c6af4a35b6255b2c8d82231fea60",
+    "url": "https://www.caiso.com/outlook/history/20261225/storage.csv"
+  },
+  "caiso-2026-12-25.html": {
+    "bytes": 101673,
+    "sha256": "c90b78349d244945bad04f971a6347cc3b74bde5a6f7c0f0c26b008d826331d0",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-25-2026.html"
+  },
+  "caiso-2026-12-26.csv": {
+    "bytes": 6333,
+    "sha256": "ca1c3f7cd74dead902c99f92ec337d938a3dd086abc858dbbaccd74751dbb179",
+    "url": "https://www.caiso.com/outlook/history/20261226/storage.csv"
+  },
+  "caiso-2026-12-26.html": {
+    "bytes": 101687,
+    "sha256": "eb7ff3014dc41de0ca6180cca23eef3c4edd09e5d29e26b1b477e2dcc2426ddb",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-26-2026.html"
+  },
+  "caiso-2026-12-27.csv": {
+    "bytes": 6249,
+    "sha256": "c0d630e2798e58b879ff8c64aecb93a137d49b411e3d39dd22eb330dd81720ad",
+    "url": "https://www.caiso.com/outlook/history/20261227/storage.csv"
+  },
+  "caiso-2026-12-27.html": {
+    "bytes": 101425,
+    "sha256": "325d549e9bc94a5dc6db7195774bdf84ba73f21635b019ddecf8ad3ebfe9565e",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-27-2026.html"
+  },
+  "caiso-2026-12-28.csv": {
+    "bytes": 6283,
+    "sha256": "c19801547b0f2a9ac205102ce7940d8bd7687db3ddb01b776ba99a0d5de15cc0",
+    "url": "https://www.caiso.com/outlook/history/20261228/storage.csv"
+  },
+  "caiso-2026-12-28.html": {
+    "bytes": 101349,
+    "sha256": "6b40598c50d1359d61e312e2d6bcc837e56eb7c2a747d06b5caad84d53ce6e6e",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-28-2026.html"
+  },
+  "caiso-2026-12-29.csv": {
+    "bytes": 6106,
+    "sha256": "617b49454939d822b3010f990e51b7c9fe003de385734c2ee87e42601ec3293d",
+    "url": "https://www.caiso.com/outlook/history/20261229/storage.csv"
+  },
+  "caiso-2026-12-29.html": {
+    "bytes": 101310,
+    "sha256": "d0109dce4359f520ccf899659c5615f6a5bb0a0452c2449ec13be0358ad57a6a",
+    "url": "https://www.caiso.com/documents/daily-energy-storage-report-dec-29-2026.html"
+  },
+  "ear-diario-por-subsistema.json": {
+    "bytes": 62110,
+    "sha256": "e0d2168ae3e9639ae8a162c62d2e6249ef0a7f7812e9fb63486e1d95ea49ef05",
+    "url": "https://dados.ons.org.br/api/3/action/package_show?id=ear-diario-por-subsistema"
+  }
+}
