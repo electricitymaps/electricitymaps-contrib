@@ -13,7 +13,6 @@ from unittest.mock import patch
 
 os.environ.setdefault("POLARS_MAX_THREADS", "1")
 import polars as pl
-
 from aggregate import GROUP, THERMAL, balance_frame, pair, to_hourly
 from boundaries import key_series
 from boundary_summary import calculate as analyze_boundaries

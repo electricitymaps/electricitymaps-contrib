@@ -13,12 +13,11 @@ from tempfile import TemporaryDirectory
 
 os.environ.setdefault("POLARS_MAX_THREADS", "1")
 import polars as pl
-from polars.testing import assert_frame_equal
-
 import verify
 from aggregate import KEY, ZONES
 from boundary_summary import SITES
 from collect import REGION, TIME
+from polars.testing import assert_frame_equal
 from summarize import NET
 
 HERE = Path(__file__).resolve().parent

@@ -15,7 +15,6 @@ from urllib.request import urlopen
 os.environ.setdefault("POLARS_MAX_THREADS", "1")
 
 import polars as pl
-
 from catalog import url_for
 
 TIME = "din_instante"

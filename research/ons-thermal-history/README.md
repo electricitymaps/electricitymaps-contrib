@@ -8,19 +8,19 @@ An independent check for [Electricity Maps issue 9045](https://github.com/electr
 
 The calculation pairs native ONS `din_instante` and trimmed `id_subsistema` fields. It makes no time zone assumption. The four regions contain 43,776 hourly labels each. The consolidated `SIN` row is excluded. The 60 monthly plant files contain 29,171,219 rows. All four regional hours matched in the balance data at every timestamp.
 
-| Zone | Plant thermal vs balance | Thermal + nuclear vs balance | Four fuels / observed thermal | Hours with an overage > 1 MW |
-| --- | ---: | ---: | ---: | ---: |
-| BR-CS (SE) | 29.225% | 0.385% | 57.22% | 0 |
-| BR-N (N) | 6.643% | 6.643% | 89.50% | 5,919 |
-| BR-NE (NE) | 0.054% | 0.054% | 62.35% | 0 |
-| BR-S (S) | 1.543% | 1.543% | 86.31% | 27 |
-| All four regions | 19.570% | 1.714% | 69.68% | 5,946 |
+| Zone             | Plant thermal vs balance | Thermal + nuclear vs balance | Four fuels / observed thermal | Hours with an overage > 1 MW |
+| ---------------- | -----------------------: | ---------------------------: | ----------------------------: | ---------------------------: |
+| BR-CS (SE)       |                  29.225% |                       0.385% |                        57.22% |                            0 |
+| BR-N (N)         |                   6.643% |                       6.643% |                        89.50% |                        5,919 |
+| BR-NE (NE)       |                   0.054% |                       0.054% |                        62.35% |                            0 |
+| BR-S (S)         |                   1.543% |                       1.543% |                        86.31% |                           27 |
+| All four regions |                  19.570% |                       1.714% |                        69.68% |                        5,946 |
 
 The two discrepancy columns use weighted absolute percentage error (WAPE). Divide the sum of absolute hourly differences by the sum of `val_gertermica` and multiply by 100. The pooled row takes absolute values before adding regions and hours, so opposite discrepancies cannot cancel. Hourly means in MW contribute one MWh per MW over each hour.
 
-* [Monthly comparisons](data/months.csv) and [time windows](data/windows.csv) include both unsigned WAPE and signed bias. The sign is plant sum minus balance. For BR-N on 1–20 December 2026, bias is +0.490% and WAPE is 0.575%. Both are consistent with the same data.
-* [Observed fuel categories](data/by-fuel.csv) reproduce the December 1–21 mix in the original issue. Gas supplied 59.14% and coal 11.86% of reported thermal output across the regions.
-* [Feasibility checks](data/residual-windows.csv) use `balance − nuclear − candidate fuels`. This is how much would remain for `unknown` under an exact-total constraint. Clamping a negative remainder to zero alone would overstate the total. The 1 MW cutoff is a diagnostic. Counts for 0.01 and 10 MW are also included.
+- [Monthly comparisons](data/months.csv) and [time windows](data/windows.csv) include both unsigned WAPE and signed bias. The sign is plant sum minus balance. For BR-N on 1–20 December 2026, bias is +0.490% and WAPE is 0.575%. Both are consistent with the same data.
+- [Observed fuel categories](data/by-fuel.csv) reproduce the December 1–21 mix in the original issue. Gas supplied 59.14% and coal 11.86% of reported thermal output across the regions.
+- [Feasibility checks](data/residual-windows.csv) use `balance − nuclear − candidate fuels`. This is how much would remain for `unknown` under an exact-total constraint. Clamping a negative remainder to zero alone would overstate the total. The 1 MW cutoff is a diagnostic. Counts for 0.01 and 10 MW are also included.
 
 ## What changes over time
 
@@ -33,9 +33,9 @@ In BR-S, adding the output reported under `CJU_MSIVI2` in SE reduced the absolut
 ### Two hours worth checking at source
 
 | Native clock label | Zone | Classified + nuclear (MW) | Balance (MW) | Excess (MW) | One contributing plant row (MW) |
-| --- | --- | ---: | ---: | ---: | --- |
-| 2024-02-08 10:00 | BR-N | 3,360.795 | 2,792.938 | 567.857 | RRUTNP · 1,274.587 |
-| 2026-11-23 12:00 | BR-S | 2,214.402 | 1,476.681 | 737.721 | SCTRO1 · 929.7215 |
+| ------------------ | ---- | ------------------------: | -----------: | ----------: | ------------------------------- |
+| 2024-02-08 10:00   | BR-N |                 3,360.795 |    2,792.938 |     567.857 | RRUTNP · 1,274.587              |
+| 2026-11-23 12:00   | BR-S |                 2,214.402 |    1,476.681 |     737.721 | SCTRO1 · 929.7215               |
 
 The [February 2024](data/fuel-check-2024-02.json) and [November 2026](data/fuel-check-2026-11.json) CSV files reproduce the Parquet overages. The RRUTNP reading was its only positive hour in that month. SCTRO1 was the only positive oil row in its region in that hour. Three required plant values in that BR-S hour were missing.
 
@@ -76,11 +76,11 @@ ONS can revise or extend historical files. [Input receipts](data/inputs.json) an
 
 Data published by **Operador Nacional do Sistema Elétrico (ONS)**, retrieved 31 December 2026 UTC. The [catalog](catalog.json) and register receipts record the author, dates and Creative Commons Attribution designation supplied by ONS. The derived tables group, sum, join and compare values as explained above. This is an independent analysis.
 
-| ONS dataset | Documentation |
-| --- | --- |
-| [Geração por Usina em Base Horária](https://dados.ons.org.br/dataset/geracao-usina-2) | [Plant dictionary, pp. 1–2](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/DicionarioDados_GeracaoPorUsina.pdf) |
+| ONS dataset                                                                                       | Documentation                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Geração por Usina em Base Horária](https://dados.ons.org.br/dataset/geracao-usina-2)             | [Plant dictionary, pp. 1–2](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/DicionarioDados_GeracaoPorUsina.pdf)                         |
 | [Balanço de Energia nos Subsistemas](https://dados.ons.org.br/dataset/balanco-energia-subsistema) | [Regional balance dictionary](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/DicionarioDados_Balanco_Energia_Subsistema.pdf) |
-| [Capacidade Instalada de Geração](https://dados.ons.org.br/dataset/capacidade-geracao) | [Installed capacity, p. 3](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/capacidade-geracao/DicionarioDados_Capacidade_Instalada_Geracao.pdf) |
-| [Modalidade de Operação de Usinas](https://dados.ons.org.br/dataset/modalidade-usina) | [Nominal authorization, p. 1](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/modalidade_usina/DicionarioDados_Modalidade_Operacao_Usina.pdf) |
+| [Capacidade Instalada de Geração](https://dados.ons.org.br/dataset/capacidade-geracao)            | [Installed capacity, p. 3](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/capacidade-geracao/DicionarioDados_Capacidade_Instalada_Geracao.pdf)             |
+| [Modalidade de Operação de Usinas](https://dados.ons.org.br/dataset/modalidade-usina)             | [Nominal authorization, p. 1](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/modalidade_usina/DicionarioDados_Modalidade_Operacao_Usina.pdf)               |
 
 The analysis code uses the [GNU AGPL v3 or later](LICENSE.md). The ONS data and dictionaries retain their source terms. OpenAI Codex prepared this study, wrote the code and ran the checks.

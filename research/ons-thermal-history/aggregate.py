@@ -11,7 +11,6 @@ from pathlib import Path
 os.environ.setdefault("POLARS_MAX_THREADS", "1")
 
 import polars as pl
-
 from catalog import url_for
 from collect import CLASS, FUEL, PLANT, REGION, SUBSYSTEM, TIME, VALUE, digest
 

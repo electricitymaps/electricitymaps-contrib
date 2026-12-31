@@ -14,7 +14,6 @@ from urllib.request import urlopen
 os.environ.setdefault("POLARS_MAX_THREADS", "1")
 
 import polars as pl
-
 from catalog import BASE, BUCKET, metadata
 from collect import TIME, VALUE, clean, digest, get_resource
 

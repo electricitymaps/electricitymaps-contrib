@@ -7,13 +7,7 @@
     "sha256": "4bf9709aa1dec7a3f2c233891d0975095d143593fc47f4bc96326aa44ecb6eef",
     "bytes": 2750811,
     "records": 43800,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE",
-      "SIN"
-    ],
+    "subsystems": ["N", "NE", "S", "SE", "SIN"],
     "start": "2022-01-01 00:00:00",
     "end": "2022-12-31 23:00:00",
     "hours": 8760,
@@ -40,12 +34,7 @@
     "sha256": "210df40e97be7d1a4aa31063f0e7847291fcda6345aee8efcdb6077e8d0799e9",
     "bytes": 3995665,
     "records": 429384,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-01-01 00:00:00",
     "end": "2022-01-31 23:00:00",
     "hours": 744,
@@ -70,12 +59,7 @@
     "sha256": "221313b4769d8b5f4433a6fa141265c51d1d0b98e4dafc72b52d7615eff69289",
     "bytes": 3587677,
     "records": 388032,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-02-01 00:00:00",
     "end": "2022-02-28 23:00:00",
     "hours": 672,
@@ -100,12 +84,7 @@
     "sha256": "d8697bc9bfcb64f27b7591796ecf7eb8777b1a4fef8162a620c51968aff86fff",
     "bytes": 3999250,
     "records": 430368,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-03-01 00:00:00",
     "end": "2022-03-31 23:00:00",
     "hours": 744,
@@ -130,12 +109,7 @@
     "sha256": "b9719b0e4a853581f911448c8eaa2f6e2b798bf9c254c50e73f93a0e6b5e502a",
     "bytes": 3858654,
     "records": 419640,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-04-01 00:00:00",
     "end": "2022-04-30 23:00:00",
     "hours": 720,
@@ -160,12 +134,7 @@
     "sha256": "c25e142e9b941fae172fc6bdc0b77d4f862211eefd30858c9455006115043707",
     "bytes": 4064052,
     "records": 436632,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-05-01 00:00:00",
     "end": "2022-05-31 23:00:00",
     "hours": 744,
@@ -190,12 +159,7 @@
     "sha256": "b1378ea12691f9287d6e9b11bfaf12650964da62b1b2652b949ac4e4f10641e5",
     "bytes": 3979421,
     "records": 422880,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-06-01 00:00:00",
     "end": "2022-06-30 23:00:00",
     "hours": 720,
@@ -220,12 +184,7 @@
     "sha256": "d208e1676f978f78eae11bdae47684f2dfed7871cd47e24392ac5eee25400aa7",
     "bytes": 4213076,
     "records": 443688,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-07-01 00:00:00",
     "end": "2022-07-31 23:00:00",
     "hours": 744,
@@ -250,12 +209,7 @@
     "sha256": "f8705c816f25446091d26353d38b8652226a5a0328c1307f1b31cb407dc063fe",
     "bytes": 4241840,
     "records": 446472,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-08-01 00:00:00",
     "end": "2022-08-31 23:00:00",
     "hours": 744,
@@ -280,12 +234,7 @@
     "sha256": "2cc7478d4071729aacbb20b22893358f8051158fc44e13edcb48916bdb0eefcf",
     "bytes": 4162666,
     "records": 435504,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-09-01 00:00:00",
     "end": "2022-09-30 23:00:00",
     "hours": 720,
@@ -310,12 +259,7 @@
     "sha256": "84503e111e1ca6b77f044606f83fa730e9b7877b23522722b18f134f1ec3d557",
     "bytes": 4345604,
     "records": 457704,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-10-01 00:00:00",
     "end": "2022-10-31 23:00:00",
     "hours": 744,
@@ -340,12 +284,7 @@
     "sha256": "ced8b117179959f8efa5985d3aa52cbef5d33e15ead5ceb16641de14b014c299",
     "bytes": 4186586,
     "records": 446544,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-11-01 00:00:00",
     "end": "2022-11-30 23:00:00",
     "hours": 720,
@@ -370,12 +309,7 @@
     "sha256": "32f3c819a7eba8a5efa94ac1b35dd1982f062ae311c9b888432e2ae13dc5ed66",
     "bytes": 4320327,
     "records": 462984,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2022-12-01 00:00:00",
     "end": "2022-12-31 23:00:00",
     "hours": 744,
@@ -400,13 +334,7 @@
     "sha256": "f7afdc813eba42a81d64fc264c0e5d7efcb9d379d29b88ae87b789048c796131",
     "bytes": 2075363,
     "records": 43800,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE",
-      "SIN"
-    ],
+    "subsystems": ["N", "NE", "S", "SE", "SIN"],
     "start": "2023-01-01 00:00:00",
     "end": "2023-12-31 23:00:00",
     "hours": 8760,
@@ -433,12 +361,7 @@
     "sha256": "df2e487cc6a1971311e8cfa19278ef7c8a619e2fefe72a6e5ef90223a9aaec63",
     "bytes": 4272050,
     "records": 464736,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-01-01 00:00:00",
     "end": "2023-01-31 23:00:00",
     "hours": 744,
@@ -463,12 +386,7 @@
     "sha256": "43f3cdc58353e25f7251c4c85e0323359b2e3f909a7a0a878dca84c0c9aaa9b5",
     "bytes": 3821240,
     "records": 416784,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-02-01 00:00:00",
     "end": "2023-02-28 23:00:00",
     "hours": 672,
@@ -493,12 +411,7 @@
     "sha256": "aaa244ca76e6c6498eef31af528464c596404386fb075d0c6b776fbe8f9c0304",
     "bytes": 4243749,
     "records": 463536,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-03-01 00:00:00",
     "end": "2023-03-31 23:00:00",
     "hours": 744,
@@ -523,12 +436,7 @@
     "sha256": "25725e7df41cdcec7e4575ba96303c05b3fe88d4db4e97311d8624ea3c853335",
     "bytes": 4133338,
     "records": 451776,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-04-01 00:00:00",
     "end": "2023-04-30 23:00:00",
     "hours": 720,
@@ -553,12 +461,7 @@
     "sha256": "9b4cfa2b49939f068235da595f4556a4905a4fd3cffbcbe0b7f9704d24ccce3e",
     "bytes": 4523333,
     "records": 493464,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-05-01 00:00:00",
     "end": "2023-05-31 23:00:00",
     "hours": 744,
@@ -583,12 +486,7 @@
     "sha256": "7efde756927a2389371ee21d9560ee9da36103d056eaa00f7c931dacbbde214f",
     "bytes": 4447402,
     "records": 479016,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-06-01 00:00:00",
     "end": "2023-06-30 23:00:00",
     "hours": 720,
@@ -613,12 +511,7 @@
     "sha256": "dbcd2a8d5f35dcdd2efb8736ec28e0c5d09bcd9bb6b5dfcb7f81afc2318d9258",
     "bytes": 4623986,
     "records": 496872,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-07-01 00:00:00",
     "end": "2023-07-31 23:00:00",
     "hours": 744,
@@ -643,12 +536,7 @@
     "sha256": "801659872cdcbb63c41f90953a65f666cc932a13d1482099fec38eb533c38f54",
     "bytes": 4688054,
     "records": 501432,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-08-01 00:00:00",
     "end": "2023-08-31 23:00:00",
     "hours": 744,
@@ -673,12 +561,7 @@
     "sha256": "74b20157e5bde74c5226722f1f9ce1dbb8bc7d791966907859b6ce00fedf9354",
     "bytes": 4523477,
     "records": 485664,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-09-01 00:00:00",
     "end": "2023-09-30 23:00:00",
     "hours": 720,
@@ -703,12 +586,7 @@
     "sha256": "c6356cd99988eec69b2db80ef547911aa6620b3b57800e6fa3b2df7fae73702e",
     "bytes": 4727903,
     "records": 503664,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-10-01 00:00:00",
     "end": "2023-10-31 23:00:00",
     "hours": 744,
@@ -733,12 +611,7 @@
     "sha256": "15aba654bbec7b26ad8c3622f07e137e4774d68c56b3287df901b12be5fa2f9f",
     "bytes": 4591625,
     "records": 486720,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-11-01 00:00:00",
     "end": "2023-11-30 23:00:00",
     "hours": 720,
@@ -763,12 +636,7 @@
     "sha256": "d2c2bd4812f50ceadc202a9e10758af08dbb5cc0d99cd2ca7f3ccde3eafe547e",
     "bytes": 4756830,
     "records": 504840,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2023-12-01 00:00:00",
     "end": "2023-12-31 23:00:00",
     "hours": 744,
@@ -793,13 +661,7 @@
     "sha256": "51e24a2daf08824298ea6aad2a1d39fbe00683e090d78367959aab9497ebea5c",
     "bytes": 2086316,
     "records": 43920,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE",
-      "SIN"
-    ],
+    "subsystems": ["N", "NE", "S", "SE", "SIN"],
     "start": "2024-01-01 00:00:00",
     "end": "2024-12-31 23:00:00",
     "hours": 8784,
@@ -826,12 +688,7 @@
     "sha256": "588e00c7cd7417ad02edd641896de5c23eb9ab8826282f6fa33c78199f29b7c0",
     "bytes": 4603601,
     "records": 506352,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-01-01 00:00:00",
     "end": "2024-01-31 23:00:00",
     "hours": 744,
@@ -856,12 +713,7 @@
     "sha256": "9418eb58c46d2c7d134044cacc675c62dfec3d741546acf5426ee02796218daa",
     "bytes": 4352075,
     "records": 478104,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-02-01 00:00:00",
     "end": "2024-02-29 23:00:00",
     "hours": 696,
@@ -886,12 +738,7 @@
     "sha256": "2c2738398ff4ec846398cded775fb9d5b13e9f2056c99e01708a754c49c42e02",
     "bytes": 4636616,
     "records": 513192,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-03-01 00:00:00",
     "end": "2024-03-31 23:00:00",
     "hours": 744,
@@ -916,12 +763,7 @@
     "sha256": "7b43f2e0308dafa690d2591724ffe2c70b11957bb9f635bd0c6ac3c63100cb53",
     "bytes": 4492664,
     "records": 498480,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-04-01 00:00:00",
     "end": "2024-04-30 23:00:00",
     "hours": 720,
@@ -946,12 +788,7 @@
     "sha256": "76269fd59fb9cac17aaed3b2131064491691957b32c92c4a5ed02dcc6bd15254",
     "bytes": 4720627,
     "records": 515808,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-05-01 00:00:00",
     "end": "2024-05-31 23:00:00",
     "hours": 744,
@@ -976,12 +813,7 @@
     "sha256": "8ec145eee3642bcbff1f15be9a11c83183558b3546032a6615106fbce836af86",
     "bytes": 4599837,
     "records": 500136,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-06-01 00:00:00",
     "end": "2024-06-30 23:00:00",
     "hours": 720,
@@ -1006,12 +838,7 @@
     "sha256": "301e74528c41ede326b9e89ba333e6c5a63585651315bd64f5e54b085ecdb305",
     "bytes": 4804834,
     "records": 518184,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-07-01 00:00:00",
     "end": "2024-07-31 23:00:00",
     "hours": 744,
@@ -1036,12 +863,7 @@
     "sha256": "d362b458887fb009cebb567f00425f86c4767aaea790cb3c44321d7c58e9138d",
     "bytes": 4852960,
     "records": 519408,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-08-01 00:00:00",
     "end": "2024-08-31 23:00:00",
     "hours": 744,
@@ -1066,12 +888,7 @@
     "sha256": "6f63e1d4c0f2b17b25eb26e5afb2a8b48397e0008215a3be3f8c9e88578a1831",
     "bytes": 4720204,
     "records": 502008,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-09-01 00:00:00",
     "end": "2024-09-30 23:00:00",
     "hours": 720,
@@ -1096,12 +913,7 @@
     "sha256": "37349104ba47464edd7b444673a12d2f012ef3b9fcf8941beae370de5368a380",
     "bytes": 4838031,
     "records": 517344,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-10-01 00:00:00",
     "end": "2024-10-31 23:00:00",
     "hours": 744,
@@ -1126,12 +938,7 @@
     "sha256": "0d2ef26719106eaef64275fd5b03cf3827ea1bb8023e0cf7cf6b3db18dcbe053",
     "bytes": 4663755,
     "records": 500904,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-11-01 00:00:00",
     "end": "2024-11-30 23:00:00",
     "hours": 720,
@@ -1156,12 +963,7 @@
     "sha256": "72ad2602a8b34ecc050811bfcf5bce6301d46e179cf411bb6688c9490d43872f",
     "bytes": 4740038,
     "records": 519696,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2024-12-01 00:00:00",
     "end": "2024-12-31 23:00:00",
     "hours": 744,
@@ -1186,13 +988,7 @@
     "sha256": "e9b36337b8980693228de317789d06e309305949f643cb50c5d6bf53fe5ca2d0",
     "bytes": 2105644,
     "records": 43800,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE",
-      "SIN"
-    ],
+    "subsystems": ["N", "NE", "S", "SE", "SIN"],
     "start": "2025-01-01 00:00:00",
     "end": "2025-12-31 23:00:00",
     "hours": 8760,
@@ -1219,12 +1015,7 @@
     "sha256": "e2fc1e1d7dbd061198f63348c424b99e03620ef261813b199a1d0c012fd7f0ac",
     "bytes": 4619062,
     "records": 519744,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-01-01 00:00:00",
     "end": "2025-01-31 23:00:00",
     "hours": 744,
@@ -1249,12 +1040,7 @@
     "sha256": "60eb1f50f67a8a531423d0c9a2b2f19f2658d444a1c71946f42d5f8ece62c55c",
     "bytes": 4146821,
     "records": 470232,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-02-01 00:00:00",
     "end": "2025-02-28 23:00:00",
     "hours": 672,
@@ -1279,12 +1065,7 @@
     "sha256": "feaa7532d387395cd55616f16b51c970efe71b69f7e9826dc3bcdb7faeebfb7f",
     "bytes": 4629214,
     "records": 520656,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-03-01 00:00:00",
     "end": "2025-03-31 23:00:00",
     "hours": 744,
@@ -1309,12 +1090,7 @@
     "sha256": "c673855b8f510ce470497b2322a02ec9a9d4cb62cf065e3ddb33069b24934fa1",
     "bytes": 4547817,
     "records": 510456,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-04-01 00:00:00",
     "end": "2025-04-30 23:00:00",
     "hours": 720,
@@ -1339,12 +1115,7 @@
     "sha256": "306994d883b8e118aedc51839fd7d9b5cac4f2bda7ba89c7ab1bc5f0415c839f",
     "bytes": 4674960,
     "records": 526704,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-05-01 00:00:00",
     "end": "2025-05-31 23:00:00",
     "hours": 744,
@@ -1369,12 +1140,7 @@
     "sha256": "c4bcd99ecb240cd6394f01428c4747e29c7ab204342db883d58b75d4308e6811",
     "bytes": 4604885,
     "records": 510288,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-06-01 00:00:00",
     "end": "2025-06-30 23:00:00",
     "hours": 720,
@@ -1399,12 +1165,7 @@
     "sha256": "7968c094da67469ae748d417da8028cc516c0183e850a3804861247ad7e01957",
     "bytes": 4800798,
     "records": 528192,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-07-01 00:00:00",
     "end": "2025-07-31 23:00:00",
     "hours": 744,
@@ -1429,12 +1190,7 @@
     "sha256": "105e14fc913b51b0aced08e5c8062147c0a41d0d2c9cd43ba1b43df747dd3abc",
     "bytes": 4824077,
     "records": 528240,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-08-01 00:00:00",
     "end": "2025-08-31 23:00:00",
     "hours": 744,
@@ -1459,12 +1215,7 @@
     "sha256": "adc987c963829d622290fadc2b62a0688ed2cc6f88c91c8ad9c34113e75056af",
     "bytes": 4506677,
     "records": 491736,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-09-01 00:00:00",
     "end": "2025-09-30 23:00:00",
     "hours": 720,
@@ -1489,12 +1240,7 @@
     "sha256": "108482042cc2de3a817cdc9e3e87edb5ecf437af2d6a77529e22b712e3c45577",
     "bytes": 4470658,
     "records": 483816,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-10-01 00:00:00",
     "end": "2025-10-31 23:00:00",
     "hours": 744,
@@ -1519,12 +1265,7 @@
     "sha256": "84790f2d84d96267921d800c2af6959d287ea94748e400f2f41e95885518e465",
     "bytes": 4347750,
     "records": 471552,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-11-01 00:00:00",
     "end": "2025-11-30 23:00:00",
     "hours": 720,
@@ -1549,12 +1290,7 @@
     "sha256": "6eab1db070c3ea962a65bee8f18b53409ec0909e49d43ff4fb19e270099d1be7",
     "bytes": 4483220,
     "records": 485496,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2025-12-01 00:00:00",
     "end": "2025-12-31 23:00:00",
     "hours": 744,
@@ -1579,13 +1315,7 @@
     "sha256": "a6f7a962c3f4d6a33d7c0f2ddfb936bd5ac943d9affff7ee0b91d5acc5a14a05",
     "bytes": 2130720,
     "records": 43560,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE",
-      "SIN"
-    ],
+    "subsystems": ["N", "NE", "S", "SE", "SIN"],
     "start": "2026-01-01 00:00:00",
     "end": "2026-12-29 23:00:00",
     "hours": 8712,
@@ -1612,12 +1342,7 @@
     "sha256": "57db2a68425f74fd51f13dc5bacb8271f53618d86f94461ffd0e2223915a282b",
     "bytes": 4514617,
     "records": 495227,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-01-01 00:00:00",
     "end": "2026-01-31 23:00:00",
     "hours": 744,
@@ -1642,12 +1367,7 @@
     "sha256": "a0995f815a5a503cc7677e3b772f18bebb9f77eb3684c6dd2eaf9d8218b05aa0",
     "bytes": 4113547,
     "records": 450264,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-02-01 00:00:00",
     "end": "2026-02-28 23:00:00",
     "hours": 672,
@@ -1672,12 +1392,7 @@
     "sha256": "082a67b10a69b74cce27107ebbcea4fd36a2adc85cfa0be810c48fdb4b760f87",
     "bytes": 4431724,
     "records": 490992,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-03-01 00:00:00",
     "end": "2026-03-31 23:00:00",
     "hours": 744,
@@ -1702,12 +1417,7 @@
     "sha256": "bc6c339cc135fd91f3587ce745abc75fc8e5566f191094b729a61be123c67236",
     "bytes": 4239276,
     "records": 473760,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-04-01 00:00:00",
     "end": "2026-04-30 23:00:00",
     "hours": 720,
@@ -1732,12 +1442,7 @@
     "sha256": "c90f2bed4471381a23a971e61ce3e93046555adabe1dfa5cafa5db87b074ddf5",
     "bytes": 4497694,
     "records": 530808,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-05-01 00:00:00",
     "end": "2026-05-31 23:00:00",
     "hours": 744,
@@ -1762,12 +1467,7 @@
     "sha256": "0787fe30e3c9ade5c8914ce846a41b23748866c6378fefae010205e39caea205",
     "bytes": 4403679,
     "records": 514728,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-06-01 00:00:00",
     "end": "2026-06-30 23:00:00",
     "hours": 720,
@@ -1792,12 +1492,7 @@
     "sha256": "b5a385e25ea3f09b5a6016d94aa558c000ce54c9445def5ec74d27d5eb750ce6",
     "bytes": 4559494,
     "records": 533832,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-07-01 00:00:00",
     "end": "2026-07-31 23:00:00",
     "hours": 744,
@@ -1822,12 +1517,7 @@
     "sha256": "3fda1f68650edc9c4a2ceae9a53e4591c1422c201bd119fed1828bcdd33059bc",
     "bytes": 4610599,
     "records": 536712,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-08-01 00:00:00",
     "end": "2026-08-31 23:00:00",
     "hours": 744,
@@ -1852,12 +1542,7 @@
     "sha256": "de289d8c8d8db65b98b4fd99f0a77d5dd809029a34e85b368895815885f83d90",
     "bytes": 4476385,
     "records": 519840,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-09-01 00:00:00",
     "end": "2026-09-30 23:00:00",
     "hours": 720,
@@ -1882,12 +1567,7 @@
     "sha256": "62f525c8f3200fa9c1788c3b577ff4b3599e25a304545ec9436531e7975e1184",
     "bytes": 4629287,
     "records": 537384,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-10-01 00:00:00",
     "end": "2026-10-31 23:00:00",
     "hours": 744,
@@ -1912,12 +1592,7 @@
     "sha256": "37181317fc6509ba83aecdbdfc6cb2256405648f47d7dd31569ba3f560b8bdfb",
     "bytes": 4481548,
     "records": 497856,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-11-01 00:00:00",
     "end": "2026-11-30 23:00:00",
     "hours": 720,
@@ -1942,12 +1617,7 @@
     "sha256": "4f8628b8515a9dd9e8f46d4042b9405911e59d4712f364244d478473b11563e3",
     "bytes": 4375542,
     "records": 484752,
-    "subsystems": [
-      "N",
-      "NE",
-      "S",
-      "SE"
-    ],
+    "subsystems": ["N", "NE", "S", "SE"],
     "start": "2026-12-01 00:00:00",
     "end": "2026-12-29 23:00:00",
     "hours": 696,

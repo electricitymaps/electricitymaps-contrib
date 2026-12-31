@@ -11,7 +11,6 @@ from pathlib import Path
 
 os.environ.setdefault("POLARS_MAX_THREADS", "1")
 import polars as pl
-
 from aggregate import THERMAL
 from collect import PLANT, REGION, TIME, VALUE, clean, digest, get_resource
 
