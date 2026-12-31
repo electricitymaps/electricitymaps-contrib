@@ -4,11 +4,11 @@ Evidence for [electricitymaps-contrib #8712](https://github.com/electricitymaps/
 
 Three operators publish useful information about stored energy. The meaning of a value depends on the assets included, whether the figure is a measurement or a dispatch result, its unit, and the time it describes. The input files were retrieved on 31 December 2026 UTC.
 
-| Operator | What the source supplies | What to retain |
-| --- | --- | --- |
-| [CAISO](https://www.caiso.com/documents/daily-energy-storage-report-dec-14-2026.html) | System battery state of charge in MWh under the real-time dispatch (RTD) series | Report date, display position, market series, resource scope and missing markers |
-| [AEMO](https://www.nemweb.com.au/Reports/CURRENT/Next_Day_Dispatch/) | Unit energy at the start of a dispatch interval and a separate projection, both in MWh | Unit, interval, run, intervention flag and whether each field is present |
-| [ONS](https://dados.ons.org.br/dataset/ear-diario-por-subsistema) | Daily reservoir energy, daily maximum in MW-months and a published percentage | Subsystem, reference date, maximum for that date and the original percentage |
+| Operator                                                                              | What the source supplies                                                               | What to retain                                                                   |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [CAISO](https://www.caiso.com/documents/daily-energy-storage-report-dec-14-2026.html) | System battery state of charge in MWh under the real-time dispatch (RTD) series        | Report date, display position, market series, resource scope and missing markers |
+| [AEMO](https://www.nemweb.com.au/Reports/CURRENT/Next_Day_Dispatch/)                  | Unit energy at the start of a dispatch interval and a separate projection, both in MWh | Unit, interval, run, intervention flag and whether each field is present         |
+| [ONS](https://dados.ons.org.br/dataset/ear-diario-por-subsistema)                     | Daily reservoir energy, daily maximum in MW-months and a published percentage          | Subsystem, reference date, maximum for that date and the original percentage     |
 
 **Explore the results.** [Download the standalone HTML report](report.html) and open it locally with JavaScript enabled. It includes all six derived tables. Choose a CAISO date or model, change the AEMO sample or inspect individual ONS years. The report works offline except for links to the operators’ sites.
 
@@ -41,10 +41,10 @@ change in MWh = (efficiency × max(−MW, 0) − max(MW, 0) / efficiency) / 12
 The two efficiency assumptions are illustrative, with the same value in each direction. A one-way value of 0.95 implies 0.9025 round-trip efficiency. For the trapezoid case we average rates after applying the efficiency to each endpoint. The exact interval convention may vary between feeds, so we compare both endpoints and the trapezoid.
 
 | MW input held at the left endpoint | Median absolute difference at the last usable slot, lossless | With 0.95 each way |
-| --- | ---: | ---: |
-| Report RTD energy award | 5,191.833 MWh | 663.780 MWh |
-| Historical stand-alone batteries | 6,321.500 MWh | 1,255.471 MWh |
-| Historical total batteries | 6,875.083 MWh | 1,768.309 MWh |
+| ---------------------------------- | -----------------------------------------------------------: | -----------------: |
+| Report RTD energy award            |                                                5,191.833 MWh |        663.780 MWh |
+| Historical stand-alone batteries   |                                                6,321.500 MWh |      1,255.471 MWh |
+| Historical total batteries         |                                                6,875.083 MWh |      1,768.309 MWh |
 
 Each day has equal weight. The comparison uses the daily endpoint differences rounded to 0.001 MWh. This precision keeps the calculation reproducible and does not describe source accuracy.
 

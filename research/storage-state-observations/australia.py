@@ -9,6 +9,7 @@ import zipfile
 from collections import defaultdict
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
+from itertools import pairwise
 from statistics import median
 
 NEMWEB = "https://www.nemweb.com.au/Reports/CURRENT/Next_Day_Dispatch/"
@@ -119,7 +120,7 @@ def read(folder, tag):
 
 def adjacent(intervals):
     """Take absolute differences before aggregating, and never bridge a missing record."""
-    for left, right in zip(intervals, intervals[1:]):
+    for left, right in pairwise(intervals):
         for unit in left.keys() & right.keys():
             yield abs(left[unit][1] - right[unit][0])
 

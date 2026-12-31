@@ -28,7 +28,20 @@ CA_DAYS = (
     date(2026, 11, 2),
     *(date(2026, 12, i) for i in range(1, 30)),
 )
-MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+MONTHS = [
+    "jan",
+    "feb",
+    "mar",
+    "apr",
+    "may",
+    "jun",
+    "jul",
+    "aug",
+    "sep",
+    "oct",
+    "nov",
+    "dec",
+]
 MAX_BYTES = 2_000_000
 
 
@@ -98,11 +111,11 @@ def manifest(folder, fetch=False, category="all"):
                 continue
             if uri == CATALOG_URL:
                 check_catalog(raw, files)
-            elif uri.endswith(".parquet") and not raw.startswith(b"PAR1"):
-                raise ValueError(uri)
-            elif uri.endswith(".pdf") and not raw.startswith(b"%PDF-"):
-                raise ValueError(uri)
-            elif uri.endswith(".csv") and b"<html" in raw[:240].lower():
+            elif (
+                (uri.endswith(".parquet") and not raw.startswith(b"PAR1"))
+                or (uri.endswith(".pdf") and not raw.startswith(b"%PDF-"))
+                or (uri.endswith(".csv") and b"<html" in raw[:240].lower())
+            ):
                 raise ValueError(uri)
             with target.open("xb") as out:
                 out.write(raw)
@@ -131,7 +144,6 @@ if __name__ == "__main__":
     if args.fetch:
         args.folder.mkdir(parents=True, exist_ok=True)
     found = manifest(args.folder, args.fetch, args.category)
-    if args.category == "all":
-        if set(found) != set(resource_map()):
-            raise RuntimeError("Missing reports. Check the dates above.")
+    if args.category == "all" and set(found) != set(resource_map()):
+        raise RuntimeError("Missing reports. Check the dates above.")
     print("Found", len(found), "public source files")

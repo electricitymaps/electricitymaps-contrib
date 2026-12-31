@@ -9,6 +9,8 @@ import unittest
 from datetime import date, timedelta
 from decimal import Decimal as D
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import australia
 import batteries
@@ -204,12 +206,41 @@ class HydroTests(unittest.TestCase):
         self.assertEqual(len(hydro.calendar(2026)), 363)
 
 
+class SourceTests(unittest.TestCase):
+    def test_reject_unexpected_content_before_caching(self):
+        for suffix, blob in (
+            ("pdf", b"Missing source"),
+            ("parquet", b"PAR2"),
+            ("csv", b"  <HTML><title>Unavailable</title>"),
+        ):
+            name = "sample." + suffix
+            uri = "https://example.org/" + name
+            with (
+                self.subTest(suffix=suffix),
+                TemporaryDirectory() as tmp,
+                patch.object(sources, "resource_map", return_value={name: uri}),
+                patch.object(sources, "read_url", return_value=blob),
+            ):
+                with self.assertRaises(ValueError):
+                    sources.manifest(Path(tmp), fetch=True)
+                self.assertFalse((Path(tmp) / name).exists())
+
+
 class NEMTests(unittest.TestCase):
     def test_zero_and_missing(self):
         count, records = australia.parse(iter(unit_rows()), "20261227")
         self.assertEqual(count, 576)
         self.assertEqual(records[0], {"one": (D(0), D(5))})
         self.assertEqual(len(records), 288)
+
+    def test_fewer_than_two_intervals(self):
+        for records in ([], [{"unit": (0, 5)}]):
+            with self.subTest(records=records):
+                self.assertEqual(list(australia.adjacent(records)), [])
+
+    def test_consecutive_pairs_from_an_iterator(self):
+        rows = [{"a": (2, 7)}, {"a": (3, 1)}, {"a": (4, 8)}]
+        self.assertEqual(list(australia.adjacent(iter(rows))), [4, 3])
 
     def test_no_link_over_missing_unit(self):
         rows = [{"a": (0, 1)}, {"b": (2, 3)}, {"a": (4, 5), "b": (6, 7)}]
