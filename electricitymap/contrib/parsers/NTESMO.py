@@ -10,13 +10,16 @@ import logging
 import math
 import re
 from collections.abc import Iterable, Iterator
+from contextlib import closing
 from datetime import UTC, date, datetime, time, timedelta
+from io import BytesIO
 from logging import Logger, getLogger
 from typing import Any, TypedDict
 from zoneinfo import ZoneInfo
 
 import pandas as pd
 from bs4 import BeautifulSoup
+from openpyxl import load_workbook
 from requests import Session
 from requests.adapters import Retry
 
@@ -184,37 +187,32 @@ def get_daily_report_data(
     return response.content
 
 
-def extract_consumption_and_price_data(file: bytes) -> pd.DataFrame:
-    return pd.read_excel(
-        file, "System Demand and Market Price", skiprows=4, header=0, usecols="A:C"
-    )
-
-
-def parse_consumption_and_price(
-    raw_consumption: pd.DataFrame,
-    target_datetime: datetime,
-    price: bool,
-) -> list[dict]:
-    target_datetime = target_datetime.astimezone(AUSTRALIA_TZ)
+def parse_consumption_and_price(file: bytes, *, price: bool) -> list[dict]:
+    with closing(
+        load_workbook(BytesIO(file), read_only=True, data_only=True)
+    ) as report:
+        sheet = report["System Demand and Market Price"]
+        # The latest available report can be several days older than the request.
+        trading_day = sheet["B2"].value
+        rows = list(sheet.iter_rows(min_row=6, max_row=53, max_col=3, values_only=True))
 
     data_points = []
-    for _, consumption in raw_consumption.iterrows():
-        # Market day starts at 4:30 and reports up until 4:00 the next day.
-        # Therefore timestamps between 0:00 and 4:30 excluded need to have an extra day.
-        raw_timestamp = consumption[0]
-        timestamp = datetime.combine(date=target_datetime.date(), time=raw_timestamp)
-        if raw_timestamp < time(hour=4, minute=30):
-            timestamp = timestamp + timedelta(days=1)
+    for period_end, demand, market_price in rows:
+        # The labels are interval ends, from 04:30 to 04:00 the next day.
+        # Use interval starts, as in the Generating Unit Output sheet.
+        end = datetime.combine(trading_day, period_end, tzinfo=AUSTRALIA_TZ)
+        if period_end <= time(4):
+            end += timedelta(days=1)
         data_point = {
             "zoneKey": "AU-NT",
-            "datetime": timestamp.replace(tzinfo=AUSTRALIA_TZ),
+            "datetime": end - timedelta(minutes=30),
             "source": "ntesmo.com.au",
         }
         if price:
-            data_point["price"] = consumption["Market Price"]
+            data_point["price"] = market_price
             data_point["currency"] = "AUD"
         else:
-            data_point["consumption"] = consumption["Demand"]
+            data_point["consumption"] = demand
         data_points.append(data_point)
     return data_points
 
@@ -286,12 +284,7 @@ def fetch_consumption(
         target_datetime=target_datetime,
     )
 
-    consumption_and_price_data = extract_consumption_and_price_data(daily_report_data)
-    return parse_consumption_and_price(
-        raw_consumption=consumption_and_price_data,
-        target_datetime=target_datetime,
-        price=False,
-    )
+    return parse_consumption_and_price(daily_report_data, price=False)
 
 
 @refetch_frequency(timedelta(days=1))
@@ -313,12 +306,7 @@ def fetch_price(
         target_datetime=target_datetime,
     )
 
-    consumption_and_price_data = extract_consumption_and_price_data(daily_report_data)
-    return parse_consumption_and_price(
-        raw_consumption=consumption_and_price_data,
-        target_datetime=target_datetime,
-        price=True,
-    )
+    return parse_consumption_and_price(daily_report_data, price=True)
 
 
 @refetch_frequency(timedelta(days=1))
