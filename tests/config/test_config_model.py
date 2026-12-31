@@ -60,6 +60,20 @@ class ConfigModelTestcase(unittest.TestCase):
                             assert zone_sources is not None  # pyright type-narrowing
                             self.assertIn(source, zone_sources, f"zone: {zone_key}")
 
+    def test_get_function_resolves_packaged_parsers(self):
+        from electricitymap.contrib.capacity_parsers import EIA as capacity_eia
+        from electricitymap.contrib.parsers import EIA
+
+        parsers = Parsers(
+            production="EIA.fetch_production_mix",
+            productionCapacity="EIA.fetch_production_capacity",
+        )
+        self.assertIs(parsers.get_function("production"), EIA.fetch_production_mix)
+        self.assertIs(
+            parsers.get_function("productionCapacity"),
+            capacity_eia.fetch_production_capacity,
+        )
+
     def test_parser_model_contains_all_parser_data_types(self):
         dummy_parser_model = Parsers()
         # Check 1:1 match between ParserDataType enum and Parsers model, except for exchange parsers, as they're defined in a different model
