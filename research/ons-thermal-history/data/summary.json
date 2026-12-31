@@ -1,0 +1,35 @@
+{
+  "from": "2022-01-01 00:00:00",
+  "through": "2026-12-29 23:00:00",
+  "subsystem_hours": 175104,
+  "clock_labels": 43776,
+  "raw_plant_rows": 29171219,
+  "missing_plant_values": 486274,
+  "negative_plant_values": 33,
+  "months": 60,
+  "months_by_subsystem": 240,
+  "months_over_half_pct_wape": 93,
+  "months_over_five_pct_wape": 50,
+  "largest_monthly_wape": [
+    {
+      "period": "2024-03",
+      "zone": "BR-N",
+      "with_nuclear_wape_pct": 19.2389861198175
+    },
+    {
+      "period": "2023-03",
+      "zone": "BR-N",
+      "with_nuclear_wape_pct": 18.99721412047784
+    },
+    {
+      "period": "2024-04",
+      "zone": "BR-N",
+      "with_nuclear_wape_pct": 18.50093201372685
+    },
+    {
+      "period": "2022-01",
+      "zone": "BR-N",
+      "with_nuclear_wape_pct": 18.455435406964398
+    }
+  ]
+}

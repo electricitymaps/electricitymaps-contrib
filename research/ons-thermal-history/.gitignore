@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.venv/
+intermediate/
+raw/
+work/

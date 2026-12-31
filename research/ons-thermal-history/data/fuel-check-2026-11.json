@@ -1,0 +1,142 @@
+{
+  "month": "2026-11",
+  "sources": [
+    {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2026.csv",
+      "bytes": 4583143,
+      "encoding": "utf-8-sig",
+      "sha256": "af20418d78ca301452c079a2db30bbcea9bd05ab57b6c4f19a99f2e3e60a3079"
+    },
+    {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_11.csv",
+      "bytes": 65126429,
+      "encoding": "utf-8-sig",
+      "sha256": "682a52d960ef1c08c4dcf93049d95ca0240b3897ee9626228c05699c94cf6088"
+    }
+  ],
+  "plant_rows": 497856,
+  "summary": [
+    {
+      "zone": "BR-N",
+      "scenario": "four",
+      "hours": 720,
+      "incomplete_input_hours": 0,
+      "classified_MWh": "1915930.4610000000053152",
+      "excess_MWh": "0",
+      "peak_excess_MW": "0",
+      "hours_over_10kW": 0,
+      "hours_over_1MW": 0,
+      "hours_over_10MW": 0,
+      "hours_over_1MW_without_missing": 0
+    },
+    {
+      "zone": "BR-N",
+      "scenario": "without_biomass",
+      "hours": 720,
+      "incomplete_input_hours": 0,
+      "classified_MWh": "1894058.8695000000052911",
+      "excess_MWh": "0",
+      "peak_excess_MW": "0",
+      "hours_over_10kW": 0,
+      "hours_over_1MW": 0,
+      "hours_over_10MW": 0,
+      "hours_over_1MW_without_missing": 0
+    },
+    {
+      "zone": "BR-NE",
+      "scenario": "four",
+      "hours": 720,
+      "incomplete_input_hours": 0,
+      "classified_MWh": "196537.5081385520827818",
+      "excess_MWh": "0",
+      "peak_excess_MW": "0",
+      "hours_over_10kW": 0,
+      "hours_over_1MW": 0,
+      "hours_over_10MW": 0,
+      "hours_over_1MW_without_missing": 0
+    },
+    {
+      "zone": "BR-NE",
+      "scenario": "without_biomass",
+      "hours": 720,
+      "incomplete_input_hours": 0,
+      "classified_MWh": "194646.3341385520827818",
+      "excess_MWh": "0",
+      "peak_excess_MW": "0",
+      "hours_over_10kW": 0,
+      "hours_over_1MW": 0,
+      "hours_over_10MW": 0,
+      "hours_over_1MW_without_missing": 0
+    },
+    {
+      "zone": "BR-S",
+      "scenario": "four",
+      "hours": 720,
+      "incomplete_input_hours": 720,
+      "classified_MWh": "870559.5175000000076605",
+      "excess_MWh": "1067.2225",
+      "peak_excess_MW": "737.7210",
+      "hours_over_10kW": 3,
+      "hours_over_1MW": 3,
+      "hours_over_10MW": 3,
+      "hours_over_1MW_without_missing": 0,
+      "peak_time": "2026-11-23 12:00:00",
+      "peak_MW": {
+        "balance": "1476.681",
+        "nuclear": "0",
+        "gas": "0.0",
+        "coal": "1284.6805",
+        "oil": "929.7215",
+        "biomass": "0.0"
+      },
+      "positive_oil_rows": [
+        {
+          "id_ons": "SCTRO1",
+          "nom_usina": "UTE TROMBUDO",
+          "id_estado": "SC",
+          "fuel": "Óleo Diesel",
+          "MW": "929.7215"
+        }
+      ]
+    },
+    {
+      "zone": "BR-S",
+      "scenario": "without_biomass",
+      "hours": 720,
+      "incomplete_input_hours": 720,
+      "classified_MWh": "869020.5095000000076625",
+      "excess_MWh": "1067.2225",
+      "peak_excess_MW": "737.7210",
+      "hours_over_10kW": 3,
+      "hours_over_1MW": 3,
+      "hours_over_10MW": 3,
+      "hours_over_1MW_without_missing": 0
+    },
+    {
+      "zone": "BR-CS",
+      "scenario": "four",
+      "hours": 720,
+      "incomplete_input_hours": 720,
+      "classified_MWh": "2185954.1455730691768856",
+      "excess_MWh": "0",
+      "peak_excess_MW": "0",
+      "hours_over_10kW": 0,
+      "hours_over_1MW": 0,
+      "hours_over_10MW": 0,
+      "hours_over_1MW_without_missing": 0
+    },
+    {
+      "zone": "BR-CS",
+      "scenario": "without_biomass",
+      "hours": 720,
+      "incomplete_input_hours": 720,
+      "classified_MWh": "1816606.1235000000030400",
+      "excess_MWh": "0",
+      "peak_excess_MW": "0",
+      "hours_over_10kW": 0,
+      "hours_over_1MW": 0,
+      "hours_over_10MW": 0,
+      "hours_over_1MW_without_missing": 0
+    }
+  ]
+}

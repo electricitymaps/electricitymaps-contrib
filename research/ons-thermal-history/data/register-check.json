@@ -1,0 +1,122 @@
+{
+  "registers": {
+    "capacidade-geracao": {
+      "name": "capacidade-geracao",
+      "title": "Capacidade Instalada de Geração",
+      "author": "ONS",
+      "license_title": "Creative Commons Atribuição",
+      "license_url": "http://www.opendefinition.org/licenses/cc-by",
+      "metadata_modified": "2026-12-30T22:01:11.571889",
+      "homepage": "https://dados.ons.org.br/dataset/capacidade-geracao",
+      "dictionary": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/capacidade-geracao/DicionarioDados_Capacidade_Instalada_Geracao.pdf",
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/capacidade-geracao/CAPACIDADE_GERACAO.parquet",
+      "sha256": "152a3bee242247b5c452eff06323af0872c2b206908ab3b8afb472b320959f8c",
+      "bytes": 244610
+    },
+    "modalidade-usina": {
+      "name": "modalidade-usina",
+      "title": "Modalidade de Operação de Usinas",
+      "author": "ONS",
+      "license_title": "Creative Commons Atribuição",
+      "license_url": "http://www.opendefinition.org/licenses/cc-by",
+      "metadata_modified": "2026-12-30T22:05:25.706470",
+      "homepage": "https://dados.ons.org.br/dataset/modalidade-usina",
+      "dictionary": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/modalidade_usina/DicionarioDados_Modalidade_Operacao_Usina.pdf",
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/modalidade_usina/MODALIDADE_USINA.parquet",
+      "sha256": "56b24853c536ceb4fc98f6a58cead31a9866cf4b416389cb814870ec61454122",
+      "bytes": 203055
+    }
+  },
+  "cases": [
+    {
+      "month": "2024-02",
+      "zone": "BR-N",
+      "time": "2024-02-08 10:00:00",
+      "ceg": "UTE.PE.RR.031984-8.01",
+      "label": "Novo Paraíso",
+      "id_ons": "RRUTNP",
+      "fuel": "Óleo Combustível",
+      "source_plant_MW": 1274.587,
+      "hours_in_plant_file": 696,
+      "null_hours_in_rows": 0,
+      "positive_hours": 1,
+      "positive_readings": [
+        [
+          "2024-02-08 10:00:00",
+          1274.587
+        ]
+      ],
+      "register": "capacidade-geracao",
+      "field": "val_potenciaefetiva",
+      "recorded_nominal_MW": 20.075,
+      "observation_to_nominal_ratio": 63.49125778331258,
+      "hours_above_nominal": 1,
+      "dat_entradaoperacao": "1990-12-31",
+      "dat_desativacao": "2025-07-29"
+    },
+    {
+      "month": "2026-11",
+      "zone": "BR-S",
+      "time": "2026-11-23 12:00:00",
+      "ceg": "UTE.GN.SC.035310-8.01",
+      "label": "UTE TROMBUDO",
+      "id_ons": "SCTRO1",
+      "fuel": "Óleo Diesel",
+      "source_plant_MW": 929.7215,
+      "hours_in_plant_file": 336,
+      "null_hours_in_rows": 0,
+      "positive_hours": 11,
+      "positive_readings": [
+        [
+          "2026-11-23 12:00:00",
+          929.7215
+        ],
+        [
+          "2026-11-23 13:00:00",
+          4.0
+        ],
+        [
+          "2026-11-23 14:00:00",
+          119.6945
+        ],
+        [
+          "2026-11-23 15:00:00",
+          334.4855
+        ],
+        [
+          "2026-11-23 16:00:00",
+          381.0185
+        ],
+        [
+          "2026-11-24 10:00:00",
+          117.8205
+        ],
+        [
+          "2026-11-24 11:00:00",
+          1.0
+        ],
+        [
+          "2026-11-24 12:00:00",
+          1.0
+        ],
+        [
+          "2026-11-24 13:00:00",
+          1.0
+        ],
+        [
+          "2026-11-24 14:00:00",
+          1.0
+        ],
+        [
+          "2026-11-24 15:00:00",
+          0.5565
+        ]
+      ],
+      "register": "modalidade-usina",
+      "field": "val_potenciaautorizada",
+      "recorded_nominal_MW": 28.023,
+      "observation_to_nominal_ratio": 33.177086678799554,
+      "hours_above_nominal": 5
+    }
+  ]
+}

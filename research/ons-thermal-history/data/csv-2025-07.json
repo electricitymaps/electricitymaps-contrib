@@ -1,0 +1,64 @@
+{
+  "month": "2025-07",
+  "sources": [
+    {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2025.csv",
+      "bytes": 4077517,
+      "encoding": "utf-8-sig",
+      "sha256": "69c163bca9c02c3ad256dca4ca390fc17922040ce7bb1341f85f0d0e770d2eac"
+    },
+    {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_07.csv",
+      "bytes": 69039918,
+      "encoding": "utf-8-sig",
+      "sha256": "3dee1910c1e7bbf3d614f7447687a97451d81450ca418cee13d1916c00855489"
+    }
+  ],
+  "plant_rows": 528192,
+  "by_area": [
+    {
+      "area": "N",
+      "hours": 744,
+      "missing": 0,
+      "balance_MWh": "1749930.06999839",
+      "absolute_gap_MWh": "55226.12900161",
+      "with_nuclear_wape_pct": "3.155904910055109234682268604",
+      "counterfactual_wape_pct": "2.816611237461354523779520390",
+      "counterfactual_max_abs_MW": "167.02200000",
+      "counterfactual_under_10kW": 288
+    },
+    {
+      "area": "NE",
+      "hours": 744,
+      "missing": 0,
+      "balance_MWh": "252996.38199890",
+      "absolute_gap_MWh": "0.00000110",
+      "with_nuclear_wape_pct": "4.347888263496126506227451660E-10",
+      "counterfactual_wape_pct": "4.347888263496126506227451660E-10",
+      "counterfactual_max_abs_MW": "1E-8",
+      "counterfactual_under_10kW": 744
+    },
+    {
+      "area": "S",
+      "hours": 744,
+      "missing": 744,
+      "balance_MWh": "1179898.62199857",
+      "absolute_gap_MWh": "0.24100143",
+      "with_nuclear_wape_pct": "0.00002042560483643755676402180399",
+      "counterfactual_wape_pct": "3.652824589999583488931051065",
+      "counterfactual_max_abs_MW": "72.77600001",
+      "counterfactual_under_10kW": 4
+    },
+    {
+      "area": "SE",
+      "hours": 744,
+      "missing": 744,
+      "balance_MWh": "6352917.14799817",
+      "absolute_gap_MWh": "0.00000183",
+      "with_nuclear_wape_pct": "2.880566450605515033013713733E-11",
+      "counterfactual_wape_pct": "0.6784188270390208316397645877",
+      "counterfactual_max_abs_MW": "72.77600000",
+      "counterfactual_under_10kW": 4
+    }
+  ]
+}
