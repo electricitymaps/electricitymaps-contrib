@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from logging import Logger, getLogger
 from re import findall
 from zoneinfo import ZoneInfo
@@ -72,6 +72,38 @@ def fetch_data(session: Session, logger: Logger):
     return data_list
 
 
+def _timestamps(labels: list[str]) -> list[datetime]:
+    """Match the chart's local clock labels to consecutive UTC quarters."""
+    now = datetime.now(UTC)
+    if not labels:
+        raise ParserException("AX.py", "Empty time series in chart")
+    try:
+        times = [datetime.strptime(label.strip(), "%H:%M").time() for label in labels]
+    except ValueError as exc:
+        raise ParserException("AX.py", "Invalid time label in chart") from exc
+    end = datetime.combine(now.astimezone(TIME_ZONE).date(), times[-1], TIME_ZONE)
+    # The last reading can still be from yesterday just after midnight.
+    # Check both UTC offsets, including a label in the spring gap.
+    if all(end.replace(fold=fold).astimezone(UTC) > now for fold in (0, 1)):
+        end -= timedelta(days=1)
+
+    # When clocks go back the last label can occur twice. Try the most
+    # recent occurrence first, checking the preceding labels to break ties.
+    for fold in (1, 0):
+        last = end.replace(fold=fold).astimezone(UTC)
+        if last > now:
+            continue
+        stamps = [
+            last - timedelta(minutes=15 * i) for i in reversed(range(len(labels)))
+        ]
+        if all(
+            stamp.astimezone(TIME_ZONE).time() == label
+            for stamp, label in zip(stamps, times, strict=True)
+        ):
+            return stamps
+    raise ParserException("AX.py", "Inconsistent quarter-hour labels in chart")
+
+
 def formatted_data(
     zone_key: ZoneKey | None,
     zone_key1: ZoneKey | None,
@@ -82,21 +114,11 @@ def formatted_data(
 ):
     """Format data to Electricity Map standards."""
     data_list = fetch_data(session, logger)
-    data_list.reverse()
-    date_time = datetime.now(TIME_ZONE)
-    date = date_time.replace(
-        hour=int(data_list[0]["time"].split(":")[0]),
-        minute=int(data_list[0]["time"].split(":")[1]),
-        second=0,
-        microsecond=0,
-    )
-    if date > date_time:
-        date = date - timedelta(days=1)
+    timestamps = _timestamps([row["time"] for row in data_list])
     exchanges = ExchangeList(logger)
     production_breakdowns = ProductionBreakdownList(logger)
     consumption = TotalConsumptionList(logger)
-    for data in data_list:
-        corrected_date = date - timedelta(minutes=15 * data_list.index(data))
+    for data, corrected_date in zip(data_list, timestamps, strict=True):
         if data_type == "production" and zone_key is not None:
             production_mix = ProductionMix(wind=data["wind"], oil=data["fossil"])
             production_breakdowns.append(
