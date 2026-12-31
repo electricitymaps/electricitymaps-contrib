@@ -25,6 +25,7 @@ Real-time electricity data is obtained using [parsers](https://github.com/electr
 - Canada:
   - Alberta: [AESO](http://ets.aeso.ca/ets_web/ip/Market/Reports/CSDReportServlet)
   - New Brunswick: [NB Power](https://tso.nbpower.com/Public/en/op/market/data.aspx)
+  - Newfoundland and Labrador: [NL Hydro](https://nlhydro.com/about-us/our-electricity-system/supply-and-demand/) (Island System demand only; excludes Labrador)
   - Nova Scotia: [Nova Scotia Power](https://www.nspower.ca/clean-energy/todays-energy-stats)
   - Ontario: [IESO](http://www.ieso.ca/power-data)
   - Québec: [Hydro-Québec](https://www.hydroquebec.com/residentiel/)
