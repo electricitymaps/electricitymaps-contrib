@@ -1,0 +1,143 @@
+[
+  {
+    "file": "nov-fortnight.xlsx",
+    "retrieved_utc": "2026-12-31T03:26:13+00:00",
+    "method": "GET",
+    "url": "https://www.coes.org.pe/Portal/browser/download?url=Operaci%C3%B3n%2FCostos+Marginales+CP%2FRevisados%2F2026%2F11_NOVIEMBRE%2F02_Reportes+Costos+Marginales+CP%2FPreliminar%2FRptCostoMarginal_Noviembre+%281era+quincena%29.xlsx",
+    "form": {},
+    "bytes": 3162663,
+    "sha256": "f232098a3df4510afb6073bdb61582746659b568a7396293e4b134c1d794cf91",
+    "selected_sha256": "add06536812cccab362ffd5c6085bf8a354a843323f33c10e68c159c138ce861"
+  },
+  {
+    "file": "nov-preliminary.xlsx",
+    "retrieved_utc": "2026-12-31T03:25:33+00:00",
+    "method": "GET",
+    "url": "https://www.coes.org.pe/Portal/browser/download?url=Operaci%C3%B3n%2FCostos+Marginales+CP%2FRevisados%2F2026%2F11_NOVIEMBRE%2F02_Reportes+Costos+Marginales+CP%2FPreliminar%2FRptCostoMarginal_Noviembre+%282da+quincena%29.xlsx",
+    "form": {},
+    "bytes": 6415904,
+    "sha256": "15d97f7ad10b8bfa5149a79a7ad73f33ae04fa3886fce444bc324a0d1bfc7993",
+    "selected_sha256": "d161f8fb828af99f929404c5bf1c981b08bcf3392775941208aca7c9192308d6"
+  },
+  {
+    "file": "nov-final.xlsx",
+    "retrieved_utc": "2026-12-31T03:24:12+00:00",
+    "method": "GET",
+    "url": "https://www.coes.org.pe/Portal/browser/download?url=Operaci%C3%B3n%2FCostos+Marginales+CP%2FRevisados%2F2026%2F11_NOVIEMBRE%2F02_Reportes+Costos+Marginales+CP%2FFinal%2FRptCostoMarginal_Noviembre.xlsx",
+    "form": {},
+    "bytes": 6416260,
+    "sha256": "025518094bf4f54047898a4f9fa5bc330a5e3ca8645c2e527e20d48cdb147921",
+    "selected_sha256": "62cb50c4953bf60a0e33c94f2a0296066c1cb5b71c3b4c9a379e38ac9be55809"
+  },
+  {
+    "file": "dec-fortnight.xlsx",
+    "retrieved_utc": "2026-12-31T03:22:46+00:00",
+    "method": "GET",
+    "url": "https://www.coes.org.pe/Portal/browser/download?url=Operaci%C3%B3n%2FCostos+Marginales+CP%2FRevisados%2F2026%2F12_DICIEMBRE%2F02_Reportes+Costos+Marginales+CP%2FPreliminar%2FRptCostoMarginal_Diciembre+%281era+quincena%29.xlsx",
+    "form": {},
+    "bytes": 4761774,
+    "sha256": "ecc0fa32fb3d7883ff0c2da03c1cbfae56c77ef884b49c03b3ac270a7d20ac48",
+    "selected_sha256": "a4d32179e0927d40bced86e926fe2d3cc4fd9cf97a0e9530f2843e11bf43a850"
+  },
+  {
+    "file": "day-ieod.zip",
+    "retrieved_utc": "2026-12-31T03:22:44+00:00",
+    "method": "GET",
+    "url": "https://www.coes.org.pe/Portal/browser/download?url=Post+Operaci%C3%B3n%2FReportes%2FIEOD%2F2026%2F12_Diciembre%2F29%2FCMg20261229.zip",
+    "form": {},
+    "bytes": 5533982,
+    "sha256": "b0c976d074228ce4935f13c3178512284b98f0158f95f5b678358cf64ad7ab34",
+    "selected_sha256": "55a40ff60ae5988778a3602bf04b7c13c190878a36c730ae4bf078f09ca8041d"
+  },
+  {
+    "file": "nov-bulk.xlsx",
+    "retrieved_utc": "2026-12-31T03:26:12+00:00",
+    "method": "GET",
+    "url": "https://www.coes.org.pe/Portal/mercadomayorista/costosmarginales/ExportarMasivo?fechaInicio=01/11/2026&fechaFin=30/11/2026&defecto=S",
+    "form": {},
+    "bytes": 4778543,
+    "sha256": "bdf5df17c4f5676a22dd8141e69d5d857db2dda762c9a7ee36f0fd8fa74b2177",
+    "selected_sha256": "5b3c3615b9f04b38364bdc699a4009fae00c8a7ff4bfd04351fe87a0bc33f459"
+  },
+  {
+    "file": "dec-bulk.xlsx",
+    "retrieved_utc": "2026-12-31T03:23:50+00:00",
+    "method": "GET",
+    "url": "https://www.coes.org.pe/Portal/mercadomayorista/costosmarginales/ExportarMasivo?fechaInicio=01/12/2026&fechaFin=15/12/2026&defecto=S",
+    "form": {},
+    "bytes": 2339254,
+    "sha256": "b28d7c01ea6096c37abcd991cd4ba059dba4e498d1bb72a671f70c75304910dd",
+    "selected_sha256": "da01c49643f163bf191902746a2badb867c8fcb82ac532ac06a126357f579a31"
+  },
+  {
+    "file": "day-bulk.xlsx",
+    "retrieved_utc": "2026-12-31T03:19:37+00:00",
+    "method": "GET",
+    "url": "https://www.coes.org.pe/Portal/mercadomayorista/costosmarginales/ExportarMasivo?fechaInicio=29/12/2026&fechaFin=29/12/2026&defecto=S",
+    "form": {},
+    "bytes": 172914,
+    "sha256": "56e395e8e8c77338672807f9572db4fedef0497cebce5d95b55035df89ea3dd8",
+    "selected_sha256": "972e3c8229245a5ed1e63917bbbce28cce027a239955a50e0dc61792fb2d7e43"
+  },
+  {
+    "file": "day-all.xlsx",
+    "retrieved_utc": "2026-12-31T03:20:21+00:00",
+    "method": "GET",
+    "url": "https://www.coes.org.pe/Portal/mercadomayorista/costosmarginales/ExportarMasivo?fechaInicio=29/12/2026&fechaFin=29/12/2026&defecto=",
+    "form": {},
+    "bytes": 298510,
+    "sha256": "c29be32211e72bbb64c909a3212459d0ecb871531a09cb25c5f622191ddb6d10",
+    "selected_sha256": "972e3c8229245a5ed1e63917bbbce28cce027a239955a50e0dc61792fb2d7e43"
+  },
+  {
+    "file": "day-index.json",
+    "retrieved_utc": "2026-12-31T03:19:38+00:00",
+    "method": "POST",
+    "url": "https://www.coes.org.pe/Portal/mercadomayorista/costosmarginales/listaproceso",
+    "form": {
+      "fecha": "29/12/2026"
+    },
+    "bytes": 30349,
+    "sha256": "20348f099bb3114d980dc273de789a4cf501fc4c63a0b8f0f06992dd2c2293e7",
+    "slots": 48
+  },
+  {
+    "file": "day-0030.html",
+    "retrieved_utc": "2026-12-31T03:23:11+00:00",
+    "method": "POST",
+    "url": "https://www.coes.org.pe/Portal/mercadomayorista/costosmarginales/lista",
+    "form": {
+      "correlativo": "518517",
+      "defecto": ""
+    },
+    "bytes": 59913,
+    "sha256": "9ebdff3837c3d8c2e0eaf7dbf8c2e54facb5a8e60b79312526d561026be74b7d",
+    "selected_sha256": "725e2de512277797fad411a233727b1b55b89fb2ec728530519398f58073dae7"
+  },
+  {
+    "file": "day-1430.html",
+    "retrieved_utc": "2026-12-31T03:23:12+00:00",
+    "method": "POST",
+    "url": "https://www.coes.org.pe/Portal/mercadomayorista/costosmarginales/lista",
+    "form": {
+      "correlativo": "518491",
+      "defecto": ""
+    },
+    "bytes": 60263,
+    "sha256": "14d5d96c5191aa9a96ad2140ae4e8b7cf326a62446a238d1cdd5bc4b493eeca7",
+    "selected_sha256": "6407c7c11634ce097fe903e2412770227e64b07ca0de62d2cd8ab07d3a32de35"
+  },
+  {
+    "file": "day-2359.html",
+    "retrieved_utc": "2026-12-31T03:23:12+00:00",
+    "method": "POST",
+    "url": "https://www.coes.org.pe/Portal/mercadomayorista/costosmarginales/lista",
+    "form": {
+      "correlativo": "518523",
+      "defecto": ""
+    },
+    "bytes": 60358,
+    "sha256": "7e5ea91009301949c8baa9f40bef8bdb12361902e2abd4679371d5e6f1634201",
+    "selected_sha256": "28218feefb4f3cc267a181736fbc26ca9af963e78928a4f0e32477d339df6800"
+  }
+]

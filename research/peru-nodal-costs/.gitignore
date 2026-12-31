@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.venv/
+raw/
+work/
+*.part
+*.xlsx
+*.zip
