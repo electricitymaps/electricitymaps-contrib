@@ -1,0 +1,75 @@
+{
+  "ie-air.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?geo=IE&lang=EN&sinceTimePeriod=2017",
+    "retrieved_utc": "2026-12-31T05:18:45Z",
+    "bytes": 185518,
+    "sha256": "c4ae6df87ef4ef4a90566ce2a7f68471af2251a79e6c2cee2e7db7d1120d7075",
+    "title": "Greenhouse gas emissions by source sector",
+    "revision": "2026-06-02T23:00:00+0200"
+  },
+  "ie-balance.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?geo=IE&lang=EN&unit=KTOE&sinceTimePeriod=2017",
+    "retrieved_utc": "2026-12-31T05:19:00Z",
+    "bytes": 1240848,
+    "sha256": "a7dcedf8a736fb86b8eaf051b539288ecf6b81e03bdfccd26d9f664073b27f6e",
+    "title": "Complete energy balances",
+    "revision": "2026-12-17T23:00:00+0100"
+  },
+  "ie-output.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?geo=IE&lang=EN&sinceTimePeriod=2017",
+    "retrieved_utc": "2026-12-31T05:18:48Z",
+    "bytes": 276290,
+    "sha256": "9983757d911e2cc354c57c549169b6c275dc2f973cf4476fdd71b6411d836153",
+    "title": "Electricity and derived heat production by type of fuel",
+    "revision": "2026-12-17T23:00:00+0100"
+  },
+  "meg01.json": {
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MEG01/JSON-stat/2.0/en",
+    "retrieved_utc": "2026-12-31T05:18:04Z",
+    "bytes": 6792731,
+    "sha256": "ad166936e9d76d335711135b16fd9f0ade29d43f4abc9707fdf980bd3ec8abf7",
+    "title": "Metered Electricity Generation",
+    "revision": "2024-02-14T11:00:00.000Z"
+  },
+  "factors.xlsx": {
+    "url": "https://www.seai.ie/sites/default/files/data-and-insights/seai-statistics/conversion-factors/SEAI-conversion-and-emission-factors.xlsx",
+    "retrieved_utc": "2026-12-31T05:20:07Z",
+    "bytes": 198340,
+    "sha256": "3c9ad92d4d21261e9f19a54752b0398f4f196069c2ccc20c63fe5c5e84df0109"
+  },
+  "balance.xlsx": {
+    "url": "https://www.seai.ie/sites/default/files/2025-05/National-Energy-Balance.xlsx",
+    "retrieved_utc": "2026-12-31T05:19:23Z",
+    "bytes": 1378540,
+    "sha256": "ea9181402c9e0531b0f4e736201546369ca1419a146162058fa013ae962fab36"
+  },
+  "ets-25.xlsx": {
+    "url": "https://climate.ec.europa.eu/document/download/53018483-62b3-499e-9ab9-b4a831cc44f4_en?filename=verified_emissions_2025_en.xlsx",
+    "retrieved_utc": "2026-12-31T05:20:35Z",
+    "bytes": 8228376,
+    "sha256": "8f4e628d9d8d7decb0a9bae4cde067442dec9a25c12ec2a561f52687cfb6b99a"
+  },
+  "ets-24.xlsx": {
+    "url": "https://climate.ec.europa.eu/document/download/385daec1-0970-44ab-917d-f500658e72aa_en?filename=verified_emissions_2024_en.xlsx",
+    "retrieved_utc": "2026-12-31T05:20:38Z",
+    "bytes": 6866768,
+    "sha256": "716e113b16227bb494b82516b607d1f62f25eefd0cfeb57a504422f05b17873f"
+  },
+  "ci_impact_over_5pct.csv": {
+    "url": "https://gist.githubusercontent.com/PaulRoms/050244bcd9f230c7fc13b03f7f676ea9/raw/a4e6438723b248e420cf84b804f4a93aa667d6fb/ci_impact_over_5pct.csv",
+    "retrieved_utc": "2026-12-31T05:35:14Z",
+    "bytes": 7436,
+    "sha256": "293717f77e59fd8d3ede602b7ca1ed0f44ee0496b9f303d19f0c6818dcb4f7a9"
+  },
+  "ci_impact_drivers.csv": {
+    "url": "https://gist.githubusercontent.com/PaulRoms/050244bcd9f230c7fc13b03f7f676ea9/raw/e3abc3c67419ca9f98589e622a00d64aff864aab/ci_impact_drivers.csv",
+    "retrieved_utc": "2026-12-31T05:35:15Z",
+    "bytes": 19523,
+    "sha256": "41df628f6b1f6c62d7b3d56f9eebaabbc83d3da598a92797b04d9daf04b2ba64"
+  },
+  "IE.yaml": {
+    "url": "https://raw.githubusercontent.com/electricitymaps/electricitymaps-contrib/bb16db2fe182439c50ec1ba90201a904831c2899/config/zones/IE.yaml",
+    "bytes": 19510,
+    "sha256": "671078d250ab5204c6f346269722e9ee0a10dc8743360aac7520772114fee27e"
+  }
+}
