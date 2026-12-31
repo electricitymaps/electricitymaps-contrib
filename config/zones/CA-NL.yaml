@@ -59,6 +59,8 @@ fallbackZoneMixes:
         wind: 0.0048549
 has_day_ahead_price_license: False
 hide_day_ahead_price: False
+parsers:
+  consumption: CA_NL.fetch_consumption
 region: Americas
 timezone: America/St_Johns
 zone_name: Newfoundland and Labrador
