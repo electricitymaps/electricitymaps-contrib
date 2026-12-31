@@ -1,0 +1,82 @@
+{
+  "inventory": {
+    "reference": "IMN, Costa Rica national greenhouse gas inventory 1990–2021",
+    "pages": [50, 74, 75, 295, 299],
+    "url": "https://cglobal.imn.ac.cr/documentos/publicaciones/InventariosGEI/InventarioGEI-2021/offline/ingei1990-2021.pdf",
+    "bytes": 17773469,
+    "sha256": "06d630505b3a13f616cc7cdf885f52ce58f14a14357f5dd4b2a22393c5e31983"
+  },
+  "prior": {
+    "reference": "IMN, Costa Rica national greenhouse gas inventory 1990–2017",
+    "pages": [332],
+    "url": "https://cambioclimatico.minae.go.cr/wp-content/uploads/2022/06/InventarioGEI2017.pdf",
+    "bytes": 38929472,
+    "sha256": "ffafd0a62003c7ffe185a36ea60b83daebc4cb1b7c56ae1fe6bf4a24a09a8011"
+  },
+  "operator": {
+    "reference": "ICE-CENCE, 2021 annual generation and demand report",
+    "pages": [8, 23, 29],
+    "url": "https://apps.grupoice.com/CenceWeb/documentos/3/3008/16/Informe%20%20Anual%20CENCE%202021.pdf",
+    "bytes": 4705623,
+    "sha256": "a11b00bd51e76056f61a81efe7c13d5d910c01f80daac24d4d065632d63e9e96"
+  },
+  "next_report": {
+    "reference": "ICE-DOCSE, 2022 annual generation and demand report",
+    "pages": [8],
+    "url": "https://apps.grupoice.com/CenceWeb/documentos/3/3008/19/Informe%20Anual%20DOCSE%202022.pdf",
+    "bytes": 1719205,
+    "sha256": "8feda88624903a6601efec99bfb0ed7cfcac3781768686b1d79732ee5e3fa7b0"
+  },
+  "ice2023": {
+    "reference": "Sánchez-Rivera and Solís-Salguero (ICE), Costa Rica Country Update Report, World Geothermal Congress 2023",
+    "pages": [5],
+    "url": "https://worldgeothermal.org/cpdb2027/download.php?id=37108",
+    "bytes": 1334242,
+    "sha256": "4e1b69069d7fe1649e74ba3aea974369e4a4d6b1f951554ad399bb81646b36f0",
+    "landing_page": "https://worldgeothermal.org/cpdb2027/paper.php?id=37108"
+  },
+  "ice2026": {
+    "reference": "Vallejos-Ruiz and Castillo-Bolaños (ICE), Costa Rica Country Update Report, World Geothermal Congress 2026",
+    "pages": [4, 5],
+    "url": "https://worldgeothermal.org/cpdb2027/download.php?id=1002354",
+    "bytes": 1335803,
+    "sha256": "39596893ea99a184e89d86d8a664be1c1bae0c3b8bedfbd0bb799dd332c6cea1",
+    "landing_page": "https://worldgeothermal.org/cpdb2027/paper.php?id=1002354"
+  },
+  "review": {
+    "reference": "Gutiérrez-Negrín (2024), Evolution of worldwide geothermal power 2020–2023, Geothermal Energy 12, 14",
+    "pages": [14],
+    "url": "https://geothermal-energy-journal.springeropen.com/counter/pdf/10.1186/s40517-024-00290-w",
+    "bytes": 2668248,
+    "sha256": "8fd829601e68517201651447b86850c2e4bf7816c88352cccda7475e481e5f53",
+    "landing_page": "https://doi.org/10.1186/s40517-024-00290-w"
+  },
+  "operator_2015": {
+    "reference": "ICE-CENCE, 2015 annual electricity report",
+    "pages": [19],
+    "url": "https://apps.grupoice.com/CenceWeb/documentos/3/3008/7/Informe%20Anual%202015.pdf",
+    "bytes": 2609333,
+    "sha256": "f67f6cf9c604ded6bfaa9ae6c9daf5cfd1fbfecfd158b9f31cd5d3ea0683c312"
+  },
+  "operator_2017": {
+    "reference": "ICE-CENCE, 2017 annual electricity report",
+    "pages": [21],
+    "url": "https://apps.grupoice.com/CenceWeb/documentos/3/3008/10/Informe%20Anual%202017.pdf",
+    "bytes": 1951590,
+    "sha256": "0894365c5f46bc18c69a500d2420c7e91b1b9e076b4818f9e3b6c37e3adca7ac"
+  },
+  "operator_2019": {
+    "reference": "ICE-CENCE, 2019 annual electricity report",
+    "pages": [20],
+    "url": "https://apps.grupoice.com/CenceWeb/documentos/3/3008/12/Bolet%C3%83%C2%ADn%20Anual%202019.pdf",
+    "bytes": 17783613,
+    "sha256": "d1368e8d7eb16a51697f5b16c9fe10172ef2509e534be88ee1e83ab4c42e589c"
+  },
+  "operator_2020": {
+    "reference": "ICE-CENCE, 2020 annual electricity report",
+    "pages": [21],
+    "url": "https://apps.grupoice.com/CenceWeb/documentos/3/3008/13/Bolet%C3%ADn%20CENCE%202020.pdf",
+    "bytes": 6700052,
+    "sha256": "f3716a446821bd690c5c211a3edd991f83d36492def860dd98ffeb7c818bb6b5"
+  }
+}

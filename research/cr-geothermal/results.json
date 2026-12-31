@@ -1,0 +1,175 @@
+{
+  "inventory_ratios": {
+    "2020": {
+      "geothermal_MWh": "1689173.52",
+      "reported_Gg": "119.13",
+      "implied_g_CO2_per_geothermal_kWh": "70.52561421",
+      "contribution_g_CO2_per_system_kWh": "10.32837828"
+    },
+    "2021": {
+      "geothermal_MWh": "1601729.16",
+      "reported_Gg": "110.85",
+      "implied_g_CO2_per_geothermal_kWh": "69.20645685",
+      "contribution_g_CO2_per_system_kWh": "8.83965649"
+    }
+  },
+  "inventory_uncertainty_percent": {
+    "activity": "5.0",
+    "factor": "100.0",
+    "combined": "100.12"
+  },
+  "operator_rounding_residuals_MWh": {
+    "months_minus_year": {
+      "Miravalles I": "0.000",
+      "Miravalles II": "0.001",
+      "Miravalles III": "0.000",
+      "Boca de Pozo 1": "0.000",
+      "Miravalles V": "0.000",
+      "Pailas": "0.002",
+      "Las Pailas II": "0.000"
+    },
+    "stations_minus_monthly_subtotals": [
+      "0.000",
+      "0.001",
+      "-0.001",
+      "0.000",
+      "0.001",
+      "0.000",
+      "0.001",
+      "-0.001",
+      "0.001",
+      "0.000",
+      "0.001",
+      "0.001"
+    ],
+    "months_minus_annual_subtotal": "0.000",
+    "stations_minus_annual_subtotal": "0.001",
+    "stations_minus_national_geothermal": "0.000",
+    "system_minus_national_total": "0.004"
+  },
+  "prior_activity_check": {
+    "1995": {
+      "calculated_Gg": "57.1204",
+      "reported_Gg": "57.12",
+      "rounding_allowance_Gg": "0.0111",
+      "consistent_at_printed_precision": true
+    },
+    "2000": {
+      "calculated_Gg": "119.133",
+      "reported_Gg": "119.13",
+      "rounding_allowance_Gg": "0.0111",
+      "consistent_at_printed_precision": true
+    },
+    "2005": {
+      "calculated_Gg": "126.0138",
+      "reported_Gg": "126.02",
+      "rounding_allowance_Gg": "0.0111",
+      "consistent_at_printed_precision": true
+    },
+    "2010": {
+      "calculated_Gg": "129.3322",
+      "reported_Gg": "129.33",
+      "rounding_allowance_Gg": "0.0111",
+      "consistent_at_printed_precision": true
+    },
+    "2015": {
+      "calculated_Gg": "117.043077",
+      "reported_Gg": "117.05",
+      "rounding_allowance_Gg": "0.0113065",
+      "consistent_at_printed_precision": true
+    },
+    "2017": {
+      "calculated_Gg": "93.225472",
+      "reported_Gg": "93.23",
+      "rounding_allowance_Gg": "0.0113065",
+      "consistent_at_printed_precision": true
+    }
+  },
+  "station_grouping_check": {
+    "2015": {
+      "older_group_MWh": "948060.548",
+      "Pailas_I_MWh": "332886.955",
+      "matches_flash_activity": true,
+      "matches_binary_activity": true
+    },
+    "2017": {
+      "older_group_MWh": "753455.578",
+      "Pailas_I_MWh": "314387.254",
+      "matches_flash_activity": true,
+      "matches_binary_activity": true
+    },
+    "2019": {
+      "older_group_MWh": "991241.046",
+      "Pailas_I_MWh": "295628.705",
+      "Pailas_II_MWh": "171293.021",
+      "four_flash_only_Gg": "137.241092414",
+      "Pailas_II_at_flash_rate_Gg": "143.05010272565",
+      "Pailas_II_at_binary_rate_Gg": "122.85979434038",
+      "difference_between_scenarios_Gg": "20.19030838527"
+    },
+    "2020": {
+      "older_group_MWh": "953000.051",
+      "Pailas_I_MWh": "277618.067",
+      "Pailas_II_MWh": "410550.304",
+      "four_flash_only_Gg": "161.709457554",
+      "Pailas_II_at_flash_rate_Gg": "167.49970592671",
+      "Pailas_II_at_binary_rate_Gg": "119.10814159423",
+      "difference_between_scenarios_Gg": "48.39156433248",
+      "four_flash_minus_inventory_Gg": "42.579457554",
+      "binary_scenario_minus_inventory_Gg": "-0.02185840577"
+    },
+    "2021": {
+      "older_group_MWh": "884376.386",
+      "Pailas_I_MWh": "306456.168",
+      "Pailas_II_MWh": "404642.371",
+      "four_flash_only_Gg": "153.61972881",
+      "Pailas_II_at_flash_rate_Gg": "158.52595232784",
+      "Pailas_II_at_binary_rate_Gg": "110.83075605807",
+      "difference_between_scenarios_Gg": "47.69519626977",
+      "four_flash_minus_inventory_Gg": "42.76972881",
+      "binary_scenario_minus_inventory_Gg": "-0.01924394193"
+    }
+  },
+  "four_flash_rows_2021": {
+    "included_MWh": {
+      "Miravalles I": "360031.360",
+      "Miravalles II": "337290.051",
+      "Miravalles III": "157214.323",
+      "Las Pailas II": "404642.371"
+    },
+    "excluded_MWh": {
+      "Boca de Pozo 1": "29840.652",
+      "Miravalles V": "6254.235",
+      "Pailas": "306456.168"
+    },
+    "generation_MWh": "1259178.105",
+    "applied_t_CO2_per_GWh": "122.0",
+    "conditional_subtotal_Gg": "153.61972881",
+    "subtotal_minus_inventory_Gg": "42.76972881",
+    "minimum_gap_under_display_rounding_Gg": "42.70176966085",
+    "conditional_g_CO2_per_geothermal_kWh": "95.90867960",
+    "upper_rate_if_all_reported_CO2_assigned_to_four_g_per_kWh": "88.03361459"
+  },
+  "review_table_4_cross_check": {
+    "flash_GWh": "1258.0",
+    "flash_only_Gg_at_inventory_rate": "153.476",
+    "total_GWh": "1599.0",
+    "operator_minus_review_flash_GWh": "1.178105",
+    "operator_minus_review_total_GWh": "2.72916"
+  },
+  "sensitivity_only": {
+    "direct_default": "0",
+    "lifecycle_default": "38",
+    "illustrative_direct_value": "69.21",
+    "fallback_mix_only": {
+      "2021-01-01": {
+        "geothermal_share": "0.12172462184138333",
+        "illustrative_change_g_per_mix_kWh": "8.4245610776421402693"
+      },
+      "2024-01-01": {
+        "geothermal_share": "0.11898027071322358",
+        "illustrative_change_g_per_mix_kWh": "8.2346245360622039718"
+      }
+    }
+  }
+}
