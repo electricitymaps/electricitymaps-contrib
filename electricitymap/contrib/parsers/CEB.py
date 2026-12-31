@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 """Quarter-hourly data parser for Sri Lanka
-Fetches data for the previous day in 15-minute increments
+Fetches data for a local calendar day in 15-minute increments
 Data is from the backend for the load curve graph on https://edlcare.edl.lk/gensum/details
 """
 
@@ -16,6 +16,7 @@ from electricitymap.contrib.lib.models.event_lists import ProductionBreakdownLis
 from electricitymap.contrib.lib.models.events import ProductionMix, StorageMix
 from electricitymap.contrib.parsers.lib.config import refetch_frequency
 from electricitymap.contrib.parsers.lib.exceptions import ParserException
+from electricitymap.contrib.parsers.lib.utils import to_utc
 from electricitymap.contrib.types import ZoneKey
 
 TIMEZONE = ZoneInfo("Asia/Colombo")
@@ -40,16 +41,12 @@ def fetch_production(
     target_datetime: datetime | None = None,
     logger: Logger = getLogger(__name__),
 ):
-    """Requests the previous day's production mix (in MW) for Sri Lanka, per quarter-hour"""
-    if target_datetime is None:
-        target_datetime = datetime.now(tz=TIMEZONE)
-
+    """Request Sri Lanka's quarter-hourly production mix (in MW) for the local date."""
     if session is None:
         session = Session()
 
-    params = {
-        "date": target_datetime.strftime("%Y-%m-%d"),
-    }
+    local_date = to_utc(target_datetime).astimezone(TIMEZONE).date()
+    params = {"date": local_date.isoformat()}
 
     response = session.get(GENERATION_BREAKDOWN_URL, params=params)
 
