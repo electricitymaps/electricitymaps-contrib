@@ -1,10 +1,11 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from json import loads
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
 import requests
+from freezegun import freeze_time
 from requests_mock import ANY, GET
 
 from electricitymap.contrib.parsers.NTESMO import (
@@ -20,8 +21,8 @@ australia = ZoneInfo("Australia/Darwin")
 @pytest.fixture()
 def fixture_session_mock(requests_mock, session) -> tuple[requests.Session, object]:
     index_page = """<div class="smp-tiles-article__item">
-            <a href="https://ntesmo.com.au/__data/assets/excel_doc/0013/116113/Market-Information_System-Control-daily-trading-day_220401.xlsx">
-                <div class="smp-tiles-article__title">01 December 2022</div>
+            <a href="https://ntesmo.com.au/__data/assets/excel_doc/0019/152056/Market-Information_System-Control-daily-trading-day_221208.xlsx">
+                <div class="smp-tiles-article__title">08 December 2022</div>
 
                 <div class="smp-tiles-article__lower d-flex flex-nowrap justify-content-between align-content-center align-items-center">
                     <div class="col-9 no-padding">
@@ -58,7 +59,7 @@ def fixture_session_mock(requests_mock, session) -> tuple[requests.Session, obje
 def test_fetch_production(fixture_session_mock):
     session, requests_mock = fixture_session_mock
 
-    historical_datetime = datetime(year=2022, month=12, day=1, tzinfo=UTC)
+    historical_datetime = datetime(year=2022, month=12, day=8, tzinfo=UTC)
     data_list = fetch_production(session=session, target_datetime=historical_datetime)
     assert data_list is not None
 
@@ -85,7 +86,7 @@ def test_fetch_production(fixture_session_mock):
 def test_fetch_price(fixture_session_mock):
     session, requests_mock = fixture_session_mock
 
-    historical_datetime = datetime(year=2022, month=12, day=1, tzinfo=UTC)
+    historical_datetime = datetime(year=2022, month=12, day=8, tzinfo=UTC)
     data_list = fetch_price(session=session, target_datetime=historical_datetime)
 
     assert data_list is not None
@@ -102,21 +103,14 @@ def test_fetch_price(fixture_session_mock):
         assert actual["price"] == expected_data[index]["price"]
         assert actual["currency"] == expected_data[index]["currency"]
 
-    # Check that the dates corresponds to two days:
-
-    assert data_list[0]["datetime"] == datetime(
-        year=2022, month=12, day=1, hour=4, minute=30, tzinfo=australia
-    )
-
-    assert data_list[-1]["datetime"] == datetime(
-        year=2022, month=12, day=2, hour=4, minute=00, tzinfo=australia
-    )
+    assert data_list[0]["datetime"] == datetime(2022, 12, 8, 4, tzinfo=australia)
+    assert data_list[-1]["datetime"] == datetime(2022, 12, 9, 3, 30, tzinfo=australia)
 
 
 def test_fetch_consumption(fixture_session_mock):
     session, requests_mock = fixture_session_mock
 
-    historical_datetime = datetime(year=2022, month=12, day=1, tzinfo=UTC)
+    historical_datetime = datetime(year=2022, month=12, day=8, tzinfo=UTC)
     data_list = fetch_consumption(session=session, target_datetime=historical_datetime)
 
     assert data_list is not None
@@ -133,13 +127,24 @@ def test_fetch_consumption(fixture_session_mock):
         assert actual["source"] == "ntesmo.com.au"
         assert actual["consumption"] == expected_data[index]["consumption"]
 
-    # Check that the dates corresponds to two days:
-    assert data_list[0]["datetime"] == datetime(
-        year=2022, month=12, day=1, hour=4, minute=30, tzinfo=australia
-    )
-    assert data_list[-1]["datetime"] == datetime(
-        year=2022, month=12, day=2, hour=4, minute=00, tzinfo=australia
-    )
+    assert data_list[0]["datetime"] == datetime(2022, 12, 8, 4, tzinfo=australia)
+    assert data_list[-1]["datetime"] == datetime(2022, 12, 9, 3, 30, tzinfo=australia)
+
+
+@pytest.mark.parametrize(
+    "fetch",
+    [fetch_consumption, fetch_price, fetch_production],
+    ids=["consumption", "price", "production"],
+)
+@freeze_time("2022-12-10 00:00:00")
+def test_latest_report_uses_trading_day_interval_starts(fixture_session_mock, fetch):
+    # The most recent report is two days older than the request.
+    session, _ = fixture_session_mock
+    events = fetch(session=session)
+    start = datetime(2022, 12, 8, 4, tzinfo=australia)
+    assert [event["datetime"] for event in events] == [
+        start + timedelta(minutes=30 * i) for i in range(48)
+    ]
 
 
 BASE_PATH_TO_MOCK = Path("electricitymap/contrib/parsers/tests/mocks/NTESMO")
