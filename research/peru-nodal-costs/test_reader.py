@@ -13,7 +13,6 @@ from unittest.mock import MagicMock
 from zipfile import ZipFile
 
 from openpyxl import Workbook
-
 from reader import (
     LIMA,
     LONG_HEADER,

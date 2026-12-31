@@ -64,7 +64,8 @@ def prepare():
     return {"days": dict(days), "pairs": comparisons}
 
 
-def main():
+def render() -> str:
+    """Render the complete report from the checked tables without writing files."""
     data = prepare()
     doc = (HERE / "report.tpl").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace(
@@ -72,10 +73,8 @@ def main():
     )
     if doc.count("@@PAYLOAD@@") != 1:
         raise ValueError("Expected exactly one report data block")
-    (HERE / "report.html").write_text(
-        doc.replace("@@PAYLOAD@@", payload), encoding="utf-8"
-    )
+    return doc.replace("@@PAYLOAD@@", payload)
 
 
 if __name__ == "__main__":
-    main()
+    (HERE / "report.html").write_bytes(render().encode("utf-8"))

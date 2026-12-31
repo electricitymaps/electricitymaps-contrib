@@ -6,6 +6,7 @@ import unittest
 from datetime import datetime, time
 from itertools import permutations
 
+import report
 from analysis import collapse, compare, compare_slot, digest, overview
 from build import availability, bus_counts
 from reader import LIMA, STEP, cost
@@ -159,6 +160,12 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(summary["mean_abs_shared_mean_change"], 4.5)
         self.assertEqual(summary["changed_slots"], 1)
         self.assertEqual(summary["peak_start"], T.isoformat())
+
+
+class ReportTests(unittest.TestCase):
+    def test_published_report_matches_the_checked_tables(self):
+        expected = (report.HERE / "report.html").read_text(encoding="utf-8")
+        self.assertEqual(report.render(), expected)
 
 
 if __name__ == "__main__":

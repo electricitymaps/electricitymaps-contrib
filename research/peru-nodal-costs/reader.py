@@ -19,7 +19,6 @@ from zipfile import ZipFile
 from zoneinfo import ZoneInfo
 
 from openpyxl import load_workbook
-
 from sources import LIMIT, Source, process_ids
 
 LIMA = ZoneInfo("America/Lima")

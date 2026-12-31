@@ -8,11 +8,11 @@
 
 COES publishes marginal costs by bus in **PEN/MWh**. Three default bulk downloads cover 1,943 of 2,208 expected half-hours. Of those observed half-hours, 129 have only a subset of the 73 distinct 220 kV names found in each export. The matching revised workbooks have the same 86 distinct names at all 2,208 times.
 
-| Operating dates in 2026, Lima | Expected | Bulk available | All 73 bulk names present | All 86 revised names present | Revised source |
-| --- | ---: | ---: | ---: | ---: | --- |
-| 1–30 November | 1,440 | 1,263 | 1,156 | 1,440 | Monthly final |
-| 1–15 December | 720 | 636 | 614 | 720 | First preliminary report |
-| 29 December | 48 | 44 | 44 | 48 | Daily IEOD |
+| Operating dates in 2026, Lima | Expected | Bulk available | All 73 bulk names present | All 86 revised names present | Revised source           |
+| ----------------------------- | -------: | -------------: | ------------------------: | ---------------------------: | ------------------------ |
+| 1–30 November                 |    1,440 |          1,263 |                     1,156 |                        1,440 | Monthly final            |
+| 1–15 December                 |      720 |            636 |                       614 |                          720 | First preliminary report |
+| 29 December                   |       48 |             44 |                        44 |                           48 | Daily IEOD               |
 
 These are three non-overlapping samples. The archive was checked on 31 December 2026 UTC. The results describe the retrieved files. The original availability and latency at dispatch time cannot be inferred from later downloads.
 
@@ -28,10 +28,10 @@ The November first preliminary file covers 1–15 November. The second prelimina
 The 29 December [interval picker](https://www.coes.org.pe/Portal/MercadoMayorista/CostosMarginales/Index) lists all 48 labels. Both the default and all-bus bulk exports omit **14:30, 15:30, 18:00 and 20:00** (source end labels). The detailed page for 14:30 returns costs. Treat such a gap as missing coverage in this export.
 
 | 29 December end label | Detail, 67 names | Daily IEOD, 86 names | Default bulk, 73 names |
-| --- | ---: | ---: | ---: |
-| 00:30 | 91.964 | 92.392 | 91.867 |
-| 14:30 | 92.762 | 93.029 | Missing |
-| 23:59 | 95.132 | 95.642 | 93.759 |
+| --------------------- | ---------------: | -------------------: | ---------------------: |
+| 00:30                 |           91.964 |               92.392 |                 91.867 |
+| 14:30                 |           92.762 |               93.029 |                Missing |
+| 23:59                 |           95.132 |               95.642 |                 93.759 |
 
 Across these three checks the detail and daily tables agree on all 189 shared name–time pairs after grouping. Their equal-name means differ because the sets of names differ. The checks are illustrative and cannot establish a general alias or deduplication rule.
 
