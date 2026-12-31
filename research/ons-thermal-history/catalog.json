@@ -1,0 +1,416 @@
+{
+  "plants": {
+    "title": "Geração por Usina em Base Horária",
+    "name": "geracao-usina-2",
+    "author": "ONS",
+    "license_title": "Creative Commons Atribuição",
+    "license_url": "http://www.opendefinition.org/licenses/cc-by",
+    "metadata_modified": "2026-12-30T22:08:21.612049",
+    "homepage": "https://dados.ons.org.br/dataset/geracao-usina-2",
+    "dictionary": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/DicionarioDados_GeracaoPorUsina.pdf",
+    "resources": {
+      "2022-01": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_01.parquet",
+        "size": 3995665,
+        "last_modified": null,
+        "id": "7dae14ea-e1c3-45c7-9304-ca9a553d4922"
+      },
+      "2022-02": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_02.parquet",
+        "size": 3587677,
+        "last_modified": null,
+        "id": "cf108df9-b152-4edd-89c7-550aa2d038ec"
+      },
+      "2022-03": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_03.parquet",
+        "size": 3999250,
+        "last_modified": null,
+        "id": "21eec620-3e38-4f0e-ba89-9c18a0abe2b9"
+      },
+      "2022-04": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_04.parquet",
+        "size": 3858654,
+        "last_modified": null,
+        "id": "1fd091f1-f10b-439b-990c-4d0735c8f541"
+      },
+      "2022-05": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_05.parquet",
+        "size": 4064052,
+        "last_modified": null,
+        "id": "d463e360-e2e0-45c8-9ad1-39e6ed1fda8c"
+      },
+      "2022-06": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_06.parquet",
+        "size": 3979421,
+        "last_modified": null,
+        "id": "27c369a7-b7c6-427f-94a7-ccf76ed8b939"
+      },
+      "2022-07": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_07.parquet",
+        "size": 4213076,
+        "last_modified": null,
+        "id": "a17e1570-f75e-48ec-abca-1e0eeb35d97e"
+      },
+      "2022-08": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_08.parquet",
+        "size": 4241840,
+        "last_modified": null,
+        "id": "798d3196-f7ab-4f1f-9f66-5b7dea44735a"
+      },
+      "2022-09": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_09.parquet",
+        "size": 4162666,
+        "last_modified": null,
+        "id": "f3d34ccb-f69e-48ef-b977-66c442975fcd"
+      },
+      "2022-10": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_10.parquet",
+        "size": 4345604,
+        "last_modified": null,
+        "id": "dcb60b9d-73ec-4064-866c-808917a0bff9"
+      },
+      "2022-11": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_11.parquet",
+        "size": 4186586,
+        "last_modified": null,
+        "id": "d43c8bbe-3272-418f-a27e-44087ea38352"
+      },
+      "2022-12": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2022_12.parquet",
+        "size": 4320327,
+        "last_modified": null,
+        "id": "6422198d-3715-42a8-a375-559cb934b29e"
+      },
+      "2023-01": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_01.parquet",
+        "size": 4272050,
+        "last_modified": null,
+        "id": "57080d14-b0f3-41ab-800d-ecce88d3a8ae"
+      },
+      "2023-02": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_02.parquet",
+        "size": 3821240,
+        "last_modified": null,
+        "id": "80a9c8fe-ca05-4aea-a4cb-3a907ee54057"
+      },
+      "2023-03": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_03.parquet",
+        "size": 4243749,
+        "last_modified": null,
+        "id": "7e4f43d7-d397-4646-9264-315e0d3a4638"
+      },
+      "2023-04": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_04.parquet",
+        "size": 4133338,
+        "last_modified": null,
+        "id": "26819921-1e23-46a6-bf22-e39d5bc6b968"
+      },
+      "2023-05": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_05.parquet",
+        "size": 4523333,
+        "last_modified": null,
+        "id": "5bacc471-b31f-40f1-ba6b-5616a909c33d"
+      },
+      "2023-06": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_06.parquet",
+        "size": 4447402,
+        "last_modified": null,
+        "id": "5ef0b35b-c32c-49b5-8028-35d38e471d49"
+      },
+      "2023-07": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_07.parquet",
+        "size": 4623986,
+        "last_modified": null,
+        "id": "9f5cee45-ba35-4ae8-b3ca-72671849b927"
+      },
+      "2023-08": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_08.parquet",
+        "size": 4688054,
+        "last_modified": null,
+        "id": "64141205-297c-4ec9-8d26-f9e177108327"
+      },
+      "2023-09": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_09.parquet",
+        "size": 4523477,
+        "last_modified": null,
+        "id": "d8506293-75d9-45ea-be3c-34f82e609321"
+      },
+      "2023-10": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_10.parquet",
+        "size": 4727903,
+        "last_modified": null,
+        "id": "c146cfe9-6684-4ce5-887c-5910d1789a2b"
+      },
+      "2023-11": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_11.parquet",
+        "size": 4591625,
+        "last_modified": null,
+        "id": "e453c775-fded-4e47-bf82-1cb407ea5930"
+      },
+      "2023-12": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_12.parquet",
+        "size": 4756830,
+        "last_modified": null,
+        "id": "b7ed32e4-5b86-4364-999d-4bf2c36f03b7"
+      },
+      "2024-01": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_01.parquet",
+        "size": 4603601,
+        "last_modified": "2025-02-13T18:21:02.272675",
+        "id": "56b06bad-7af7-4dc2-a122-0a01f7508695"
+      },
+      "2024-02": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_02.parquet",
+        "size": 4352075,
+        "last_modified": "2025-02-13T18:28:25.149690",
+        "id": "fe3d0fbe-bebd-446e-989b-92afb0f3fc56"
+      },
+      "2024-03": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_03.parquet",
+        "size": 4636616,
+        "last_modified": "2025-02-13T18:37:23.242503",
+        "id": "69de128a-849d-4085-b9b6-5604d9cb2f1a"
+      },
+      "2024-04": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_04.parquet",
+        "size": 4492664,
+        "last_modified": "2025-02-13T18:44:32.399758",
+        "id": "5e4c77e2-1d52-48dd-bf70-8977863956e6"
+      },
+      "2024-05": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_05.parquet",
+        "size": 4720627,
+        "last_modified": "2025-02-13T18:53:45.941504",
+        "id": "c2f27c56-65e7-4b60-bf33-e9c640eae885"
+      },
+      "2024-06": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_06.parquet",
+        "size": 4599837,
+        "last_modified": "2025-02-13T19:02:39.275066",
+        "id": "7a3c60d5-e3f6-46ef-b7cf-41cfe8c445ae"
+      },
+      "2024-07": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_07.parquet",
+        "size": 4804834,
+        "last_modified": "2025-02-13T19:10:49.274058",
+        "id": "fd9efd74-ddd5-4dd1-9565-84ef7d0b43de"
+      },
+      "2024-08": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_08.parquet",
+        "size": 4852960,
+        "last_modified": "2025-02-13T19:18:42.965862",
+        "id": "c5bb0b47-ba46-494c-b9ec-947be4c4fb6d"
+      },
+      "2024-09": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_09.parquet",
+        "size": 4720204,
+        "last_modified": "2025-02-13T19:26:08.718485",
+        "id": "235b64e2-6758-4835-b3c2-d28ca1e872ed"
+      },
+      "2024-10": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_10.parquet",
+        "size": 4838031,
+        "last_modified": "2025-02-13T19:33:04.500302",
+        "id": "2007a035-d3d8-40e9-b0ef-c9890e8f66b4"
+      },
+      "2024-11": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_11.parquet",
+        "size": 4663755,
+        "last_modified": "2025-02-13T19:40:57.876519",
+        "id": "fb01b41f-628a-4bf8-a6d6-9a24bd18d423"
+      },
+      "2024-12": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_12.parquet",
+        "size": 4740038,
+        "last_modified": "2025-02-13T19:49:22.004030",
+        "id": "c27dcbd1-a436-4b48-964d-245b577ebd3f"
+      },
+      "2025-01": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_01.parquet",
+        "size": 4619062,
+        "last_modified": "2025-02-28T22:14:31.099513",
+        "id": "ecf833c1-5ac9-4a5b-b29f-ea2cfc53dd5d"
+      },
+      "2025-02": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_02.parquet",
+        "size": 4146821,
+        "last_modified": "2025-03-31T22:19:02.320354",
+        "id": "7e154067-7902-4e3e-9b41-3aacc54a4df3"
+      },
+      "2025-03": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_03.parquet",
+        "size": 4629214,
+        "last_modified": "2025-04-30T22:17:19.042263",
+        "id": "c62017bf-08f5-4cf8-8036-c42f0843ed7f"
+      },
+      "2025-04": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_04.parquet",
+        "size": 4547817,
+        "last_modified": "2025-05-31T22:15:53.569361",
+        "id": "ac501d3a-4d07-418d-9e90-fe0826a52d72"
+      },
+      "2025-05": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_05.parquet",
+        "size": 4674960,
+        "last_modified": "2025-06-30T22:14:08.254344",
+        "id": "d55fbb9a-368f-4231-a824-a05989e675ae"
+      },
+      "2025-06": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_06.parquet",
+        "size": 4604885,
+        "last_modified": "2025-07-31T22:21:44.926294",
+        "id": "1a2484ec-d124-44a1-89bb-d0b8887ae454"
+      },
+      "2025-07": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_07.parquet",
+        "size": 4800798,
+        "last_modified": "2025-08-31T22:17:08.982172",
+        "id": "3fa16d41-2457-438e-a68a-c9500169bcc3"
+      },
+      "2025-08": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_08.parquet",
+        "size": 4824077,
+        "last_modified": "2025-09-30T22:15:09.067111",
+        "id": "1563e375-c364-4de1-97a0-85507b08fabe"
+      },
+      "2025-09": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_09.parquet",
+        "size": 4506677,
+        "last_modified": "2025-10-31T22:16:05.299757",
+        "id": "ee189cd1-4c9d-4cdd-9298-44e14b953ef1"
+      },
+      "2025-10": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_10.parquet",
+        "size": 4470658,
+        "last_modified": "2025-11-30T22:14:34.328745",
+        "id": "6b5dc27f-0f4d-4222-93f8-90a2f2a88292"
+      },
+      "2025-11": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_11.parquet",
+        "size": 4347750,
+        "last_modified": "2025-12-31T22:12:45.592948",
+        "id": "3a25b538-525c-4224-9eea-6a343ff89701"
+      },
+      "2025-12": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_12.parquet",
+        "size": 4483220,
+        "last_modified": "2026-01-31T22:16:32.657306",
+        "id": "97f1a318-3aa4-41cd-aef1-814d56b45962"
+      },
+      "2026-01": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_01.parquet",
+        "size": 4514617,
+        "last_modified": "2026-02-28T22:17:37.150900",
+        "id": "1ed2c3fa-7109-4324-a086-64ce57a113fe"
+      },
+      "2026-02": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_02.parquet",
+        "size": 4113547,
+        "last_modified": "2026-03-31T22:16:51.124881",
+        "id": "ee63f9ea-448d-4ce1-ba94-56253f74b126"
+      },
+      "2026-03": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_03.parquet",
+        "size": 4431724,
+        "last_modified": "2026-04-30T22:48:36.849575",
+        "id": "6847d538-85d6-4659-a482-fd0f15088474"
+      },
+      "2026-04": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_04.parquet",
+        "size": 4239276,
+        "last_modified": "2026-05-31T22:16:16.418534",
+        "id": "7f09d890-140e-4a6e-992c-7b027418539c"
+      },
+      "2026-05": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_05.parquet",
+        "size": 4497694,
+        "last_modified": "2026-06-30T22:09:38.489641",
+        "id": "0bab967c-32eb-48bc-91f2-737b5e675fd5"
+      },
+      "2026-06": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_06.parquet",
+        "size": 4403679,
+        "last_modified": "2026-07-31T22:08:06.103305",
+        "id": "2c7aa1c1-138a-414c-9998-085b92d0d7ad"
+      },
+      "2026-07": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_07.parquet",
+        "size": 4559494,
+        "last_modified": "2026-08-31T22:08:18.433976",
+        "id": "d2087566-6d57-460f-b1f0-eaa6262609a5"
+      },
+      "2026-08": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_08.parquet",
+        "size": 4610599,
+        "last_modified": "2026-09-30T22:08:20.501868",
+        "id": "b5303107-4030-4f1a-a9d4-64ac83d52358"
+      },
+      "2026-09": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_09.parquet",
+        "size": 4476385,
+        "last_modified": "2026-10-31T22:08:34.414974",
+        "id": "c6d1f291-c114-4872-b69d-b487f7410e5c"
+      },
+      "2026-10": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_10.parquet",
+        "size": 4629287,
+        "last_modified": "2026-11-30T22:09:45.896330",
+        "id": "6edb2f1a-5772-44f1-8dad-6180b20bf130"
+      },
+      "2026-11": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_11.parquet",
+        "size": 4481548,
+        "last_modified": "2026-12-30T22:08:18.928999",
+        "id": "89387035-49a0-45f3-b27b-458c56c26e02"
+      },
+      "2026-12": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_12.parquet",
+        "size": 4375542,
+        "last_modified": "2026-12-30T22:06:09.262334",
+        "id": "2720665e-092c-413c-8636-382fe628b985"
+      }
+    }
+  },
+  "balance": {
+    "title": "Balanço de Energia nos Subsistemas",
+    "name": "balanco-energia-subsistema",
+    "author": "ONS",
+    "license_title": "Creative Commons Atribuição",
+    "license_url": "http://www.opendefinition.org/licenses/cc-by",
+    "metadata_modified": "2026-12-30T22:01:49.406847",
+    "homepage": "https://dados.ons.org.br/dataset/balanco-energia-subsistema",
+    "dictionary": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/DicionarioDados_Balanco_Energia_Subsistema.pdf",
+    "resources": {
+      "2022": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2022.parquet",
+        "size": 2750811,
+        "last_modified": "2024-10-20T14:57:37.996367",
+        "id": "7db560cb-fe12-4ea9-add0-a6527584c204"
+      },
+      "2023": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2023.parquet",
+        "size": 2075363,
+        "last_modified": "2025-07-28T13:30:49.657732",
+        "id": "2d4245c6-a6aa-4e3c-ac1a-dec2789104cd"
+      },
+      "2024": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2024.parquet",
+        "size": 2086316,
+        "last_modified": "2025-07-28T13:31:52.784761",
+        "id": "5ad14c0b-f800-4e82-83a1-8af024fdce7a"
+      },
+      "2025": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2025.parquet",
+        "size": 2105644,
+        "last_modified": "2026-01-31T22:01:34.580266",
+        "id": "cdc17ef6-29a0-48a6-8c07-fbbc2a4c5db9"
+      },
+      "2026": {
+        "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2026.parquet",
+        "size": 2130720,
+        "last_modified": "2026-12-30T22:01:44.321325",
+        "id": "1eaa8072-a556-4d05-825c-6267f0c8623d"
+      }
+    }
+  }
+}

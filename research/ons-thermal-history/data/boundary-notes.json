@@ -1,0 +1,542 @@
+[
+  {
+    "key": "2022-01",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "210df40e97be7d1a4aa31063f0e7847291fcda6345aee8efcdb6077e8d0799e9",
+    "reduced_sha256": "86202e77273a021e64d7c6f99eabbf5ed31dfc7f12a2b5e096a2a39639a2b299"
+  },
+  {
+    "key": "2022-02",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "221313b4769d8b5f4433a6fa141265c51d1d0b98e4dafc72b52d7615eff69289",
+    "reduced_sha256": "486c4a1e25b3a104791f1b946318d7d3c1fb9ddd5aa459628d6068a212cd3f94"
+  },
+  {
+    "key": "2022-03",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "d8697bc9bfcb64f27b7591796ecf7eb8777b1a4fef8162a620c51968aff86fff",
+    "reduced_sha256": "aba0c41074a72c58e5bef52509d8b8f97943839fd2c6edde5b51edb69a2c72e9"
+  },
+  {
+    "key": "2022-04",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "b9719b0e4a853581f911448c8eaa2f6e2b798bf9c254c50e73f93a0e6b5e502a",
+    "reduced_sha256": "4927a785bdc629da87f6f55b6b1baf9ee7387c29bfcceb27f600849e3a225351"
+  },
+  {
+    "key": "2022-05",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "c25e142e9b941fae172fc6bdc0b77d4f862211eefd30858c9455006115043707",
+    "reduced_sha256": "2a21148e09affb82284ae57761bf54b4389e8447c02c623a8c600e699d9daa9f"
+  },
+  {
+    "key": "2022-06",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "b1378ea12691f9287d6e9b11bfaf12650964da62b1b2652b949ac4e4f10641e5",
+    "reduced_sha256": "a8af96e908f08b89c789fc0da8eedb42f493c294f7a57a7ea24b6bfb1e4a6b43"
+  },
+  {
+    "key": "2022-07",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "d208e1676f978f78eae11bdae47684f2dfed7871cd47e24392ac5eee25400aa7",
+    "reduced_sha256": "f0f69d30c1ae9e04a1adb9626902b6891f1d286d54b1481bfa0d5940b888f2f5"
+  },
+  {
+    "key": "2022-08",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "f8705c816f25446091d26353d38b8652226a5a0328c1307f1b31cb407dc063fe",
+    "reduced_sha256": "983ef3ef529c752020ef97c04402230861cced7531556bf44fa359dc75148ca8"
+  },
+  {
+    "key": "2022-09",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "2cc7478d4071729aacbb20b22893358f8051158fc44e13edcb48916bdb0eefcf",
+    "reduced_sha256": "7ee9ea4c52c4982c1b0195c487c4ea5055c19ad20256b138fcadf85c62dc024b"
+  },
+  {
+    "key": "2022-10",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "84503e111e1ca6b77f044606f83fa730e9b7877b23522722b18f134f1ec3d557",
+    "reduced_sha256": "1d1faf124783e4c928cbd507bd4be9b94fae6442d806922678eb7d2f358b2441"
+  },
+  {
+    "key": "2022-11",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "ced8b117179959f8efa5985d3aa52cbef5d33e15ead5ceb16641de14b014c299",
+    "reduced_sha256": "c5afaa7e8a7bb5c717ddcf0e495016e39ad0dee780ef49ff9b09da59c00f9310"
+  },
+  {
+    "key": "2022-12",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "32f3c819a7eba8a5efa94ac1b35dd1982f062ae311c9b888432e2ae13dc5ed66",
+    "reduced_sha256": "ea4aa7e90070491aab8b7ed2cea5588b6869bbcca3bd87f0c5480999c4f31054"
+  },
+  {
+    "key": "2023-01",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "df2e487cc6a1971311e8cfa19278ef7c8a619e2fefe72a6e5ef90223a9aaec63",
+    "reduced_sha256": "2911290d14f0a366de796501349fb2a5991c425809ef8c58d755c0b014440662"
+  },
+  {
+    "key": "2023-02",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "43f3cdc58353e25f7251c4c85e0323359b2e3f909a7a0a878dca84c0c9aaa9b5",
+    "reduced_sha256": "7ab6bd940874d758da96a55fb535866bdd7d4d1bb501dc4783a9a01c1601a78a"
+  },
+  {
+    "key": "2023-03",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "aaa244ca76e6c6498eef31af528464c596404386fb075d0c6b776fbe8f9c0304",
+    "reduced_sha256": "0768dcc13627f82973a35abecbf2f6d872ca8c4362d3174f033edf2c46ba4c22"
+  },
+  {
+    "key": "2023-04",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "25725e7df41cdcec7e4575ba96303c05b3fe88d4db4e97311d8624ea3c853335",
+    "reduced_sha256": "76236e427323d127bed4c9f505a100f7b1fcc1ea8e5c7fecbd66370eef0cf9cd"
+  },
+  {
+    "key": "2023-05",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "9b4cfa2b49939f068235da595f4556a4905a4fd3cffbcbe0b7f9704d24ccce3e",
+    "reduced_sha256": "84963fc2d29e96441cd7082005d17c9721adbc287b94acc5792b816a203646eb"
+  },
+  {
+    "key": "2023-06",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "7efde756927a2389371ee21d9560ee9da36103d056eaa00f7c931dacbbde214f",
+    "reduced_sha256": "dcaf208abc51079275b947e2b4cff18a5d257f79cfc81cc77072dd396c286bcf"
+  },
+  {
+    "key": "2023-07",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "dbcd2a8d5f35dcdd2efb8736ec28e0c5d09bcd9bb6b5dfcb7f81afc2318d9258",
+    "reduced_sha256": "d723e2725d2adfc7b777f34f8d04ed5cc95075c5d0be2a5e636eab9f2d5690e3"
+  },
+  {
+    "key": "2023-08",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "801659872cdcbb63c41f90953a65f666cc932a13d1482099fec38eb533c38f54",
+    "reduced_sha256": "ea017789b1ded9cedd6db5b54ee7993beae6e260789f7ffc3ce7b868a6d5a206"
+  },
+  {
+    "key": "2023-09",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "74b20157e5bde74c5226722f1f9ce1dbb8bc7d791966907859b6ce00fedf9354",
+    "reduced_sha256": "4b30aac934e8078edbdeeb6fa29a4ed6d3b22d1495498a6310738b7555cc475b"
+  },
+  {
+    "key": "2023-10",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "c6356cd99988eec69b2db80ef547911aa6620b3b57800e6fa3b2df7fae73702e",
+    "reduced_sha256": "cbec1fc918f1f8a9dfc600335264919eedaf08b57a4448f4c712436b01a9a77c"
+  },
+  {
+    "key": "2023-11",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "15aba654bbec7b26ad8c3622f07e137e4774d68c56b3287df901b12be5fa2f9f",
+    "reduced_sha256": "9ac2229595f7a7abfc6b04410560ebabc8a6d4f118a52409183d54fa73b6013a"
+  },
+  {
+    "key": "2023-12",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "d2c2bd4812f50ceadc202a9e10758af08dbb5cc0d99cd2ca7f3ccde3eafe547e",
+    "reduced_sha256": "dd65ca9a9c6dbac6f8f52d27723648c3885af421c6544664e18fb171546e7b96"
+  },
+  {
+    "key": "2024-01",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "588e00c7cd7417ad02edd641896de5c23eb9ab8826282f6fa33c78199f29b7c0",
+    "reduced_sha256": "abbc735ef3b9287b3baf84d24d5040f874cb7ea2d46a4196308d98943a1444a1"
+  },
+  {
+    "key": "2024-02",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "9418eb58c46d2c7d134044cacc675c62dfec3d741546acf5426ee02796218daa",
+    "reduced_sha256": "5a55b4d8adcc5be329f13c37ba94673891eba1a50765ddc30ef182eaff1fea4c"
+  },
+  {
+    "key": "2024-03",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "2c2738398ff4ec846398cded775fb9d5b13e9f2056c99e01708a754c49c42e02",
+    "reduced_sha256": "61ef0571417dfadbfe266d8ae7bc56ca780eb5133de7bdcb84d19692e63c96a2"
+  },
+  {
+    "key": "2024-04",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "7b43f2e0308dafa690d2591724ffe2c70b11957bb9f635bd0c6ac3c63100cb53",
+    "reduced_sha256": "c049a1c590b37904044e2f65b69f3a8eaa5b6b634b12f45862b15e050352c456"
+  },
+  {
+    "key": "2024-05",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "76269fd59fb9cac17aaed3b2131064491691957b32c92c4a5ed02dcc6bd15254",
+    "reduced_sha256": "c4e0c4863a3d9c38f111625dabfe9173a78516fe3bf0678fdf7d7130800da8d2"
+  },
+  {
+    "key": "2024-06",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "8ec145eee3642bcbff1f15be9a11c83183558b3546032a6615106fbce836af86",
+    "reduced_sha256": "3747f2cbb0d4759a8bc6fe7df26a61896d6caa73f7c9b8639b86c93256d067a0"
+  },
+  {
+    "key": "2024-07",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "301e74528c41ede326b9e89ba333e6c5a63585651315bd64f5e54b085ecdb305",
+    "reduced_sha256": "74b6fc86a67bb5869dfec0a2941cf3c832698a1208210f2ae41c7f10b8973f53"
+  },
+  {
+    "key": "2024-08",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "d362b458887fb009cebb567f00425f86c4767aaea790cb3c44321d7c58e9138d",
+    "reduced_sha256": "c1b2149443d9df37fedb9e92b842972cc28bfb15deb23f95c8b4ec59f98be0c0"
+  },
+  {
+    "key": "2024-09",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "6f63e1d4c0f2b17b25eb26e5afb2a8b48397e0008215a3be3f8c9e88578a1831",
+    "reduced_sha256": "bed016bb98e6ce0370cb40cc88e348f20620efe59cb59a5441749c55392d2386"
+  },
+  {
+    "key": "2024-10",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "37349104ba47464edd7b444673a12d2f012ef3b9fcf8941beae370de5368a380",
+    "reduced_sha256": "6b140609b87f7a7f39d4e520783ea2cad47bf807720cc8149e97ed037abe8cf8"
+  },
+  {
+    "key": "2024-11",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "0d2ef26719106eaef64275fd5b03cf3827ea1bb8023e0cf7cf6b3db18dcbe053",
+    "reduced_sha256": "662ca0c454314a8c716eb3f8f000bc5e5488d1d76ffaf069d701ff944d9bbcf2"
+  },
+  {
+    "key": "2024-12",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "72ad2602a8b34ecc050811bfcf5bce6301d46e179cf411bb6688c9490d43872f",
+    "reduced_sha256": "4bc098d1087536cabcf7444f801decd4adb80202ceb83638860243a8536ac708"
+  },
+  {
+    "key": "2025-01",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "e2fc1e1d7dbd061198f63348c424b99e03620ef261813b199a1d0c012fd7f0ac",
+    "reduced_sha256": "408bd3a533b2b57de457bf11942ceae25591bd62a7d79ad83251f5d39f957f81"
+  },
+  {
+    "key": "2025-02",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "60eb1f50f67a8a531423d0c9a2b2f19f2658d444a1c71946f42d5f8ece62c55c",
+    "reduced_sha256": "ed1c85d0b1d75647426884ed6a4d7a10393a87c40812e9138d0dfcc58cd497b3"
+  },
+  {
+    "key": "2025-03",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "feaa7532d387395cd55616f16b51c970efe71b69f7e9826dc3bcdb7faeebfb7f",
+    "reduced_sha256": "1a416fb14843791825865659526177f8bbfc7a0bd5a1587b2b14a6477d6ac3ba"
+  },
+  {
+    "key": "2025-04",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "c673855b8f510ce470497b2322a02ec9a9d4cb62cf065e3ddb33069b24934fa1",
+    "reduced_sha256": "79a6a3c319aa8a7c637e50ad6e706cef63b3086cb3b0ec18552f2c84584692ac"
+  },
+  {
+    "key": "2025-05",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "306994d883b8e118aedc51839fd7d9b5cac4f2bda7ba89c7ab1bc5f0415c839f",
+    "reduced_sha256": "321936af628ed189e1782ccf2784c52204e7cc9d05b29a239e359499bf735f8a"
+  },
+  {
+    "key": "2025-06",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "c4bcd99ecb240cd6394f01428c4747e29c7ab204342db883d58b75d4308e6811",
+    "reduced_sha256": "2c9515ad4945ec3a1d7344c0df9ce953effd45eb86cbfa584783b55394cdffaf"
+  },
+  {
+    "key": "2025-07",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "7968c094da67469ae748d417da8028cc516c0183e850a3804861247ad7e01957",
+    "reduced_sha256": "e8671869e4e100f3a34dec78cfd92add6f2c4cba12effb0b36849378b39fb52a"
+  },
+  {
+    "key": "2025-08",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "105e14fc913b51b0aced08e5c8062147c0a41d0d2c9cd43ba1b43df747dd3abc",
+    "reduced_sha256": "6c53104b721386e62c237c51036c46b40fa98e66ee1e05bc47a5d7c041ecdd4e"
+  },
+  {
+    "key": "2025-09",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "adc987c963829d622290fadc2b62a0688ed2cc6f88c91c8ad9c34113e75056af",
+    "reduced_sha256": "8898c679efae8da738e36ee38717bea0a2f4b847775eae2eff4127397541947a"
+  },
+  {
+    "key": "2025-10",
+    "iv_names": [],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": [],
+    "source_sha256": "108482042cc2de3a817cdc9e3e87edb5ecf437af2d6a77529e22b712e3c45577",
+    "reduced_sha256": "88e3a4f4cf9ae48036cc0856ef7bf1c434914019331ac84e251d7939712035b1"
+  },
+  {
+    "key": "2025-11",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "84790f2d84d96267921d800c2af6959d287ea94748e400f2f41e95885518e465",
+    "reduced_sha256": "5c941fea5a7a0b54c2e834156506380d7e1b439026ca48bbfea18d85d642ec1b"
+  },
+  {
+    "key": "2025-12",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "6eab1db070c3ea962a65bee8f18b53409ec0909e49d43ff4fb19e270099d1be7",
+    "reduced_sha256": "a29776441123a582defd08310e8c5982d9e767d6461539d44f7abbff285a31c4"
+  },
+  {
+    "key": "2026-01",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "57db2a68425f74fd51f13dc5bacb8271f53618d86f94461ffd0e2223915a282b",
+    "reduced_sha256": "c4a875642966605cb03683495798f535519ca6b84e602353e3c1576e2b21dfba"
+  },
+  {
+    "key": "2026-02",
+    "iv_names": [],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": [],
+    "source_sha256": "a0995f815a5a503cc7677e3b772f18bebb9f77eb3684c6dd2eaf9d8218b05aa0",
+    "reduced_sha256": "ed721b2ff16d10446c5a29fb978609300d0664da92a2e90209a3aafa96b8f707"
+  },
+  {
+    "key": "2026-03",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "082a67b10a69b74cce27107ebbcea4fd36a2adc85cfa0be810c48fdb4b760f87",
+    "reduced_sha256": "d3e15e67ac5926f4df39ea6aef522ed023185f2e7ffdc3c752f905287f35911f"
+  },
+  {
+    "key": "2026-04",
+    "iv_names": ["Conj. Ivinhema 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "bc6c339cc135fd91f3587ce745abc75fc8e5566f191094b729a61be123c67236",
+    "reduced_sha256": "69a22dd2d81d3a2de71d4e82773b30f68e4cf00a4a16e2be059e397baf0593e6"
+  },
+  {
+    "key": "2026-05",
+    "iv_names": ["CONJUNTO TERMELETRICO IVINHEMA 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "c90f2bed4471381a23a971e61ce3e93046555adabe1dfa5cafa5db87b074ddf5",
+    "reduced_sha256": "9fbcdf31ec6e5a47aea0d73b75e0d4b81193dbb288d57b847f87d356b98a2221"
+  },
+  {
+    "key": "2026-06",
+    "iv_names": ["CONJUNTO TERMELETRICO IVINHEMA 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "0787fe30e3c9ade5c8914ce846a41b23748866c6378fefae010205e39caea205",
+    "reduced_sha256": "e06fd9bbbe1972e267bcefa28a6152952491d4b1e90f4b9b26828d3cc031e70c"
+  },
+  {
+    "key": "2026-07",
+    "iv_names": ["CONJUNTO TERMELETRICO IVINHEMA 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "b5a385e25ea3f09b5a6016d94aa558c000ce54c9445def5ec74d27d5eb750ce6",
+    "reduced_sha256": "d25f3c9e4c332f22f2f68bfbc1a73e52ea79432a987be7b5487409d14d32be07"
+  },
+  {
+    "key": "2026-08",
+    "iv_names": ["CONJUNTO TERMELETRICO IVINHEMA 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "3fda1f68650edc9c4a2ceae9a53e4591c1422c201bd119fed1828bcdd33059bc",
+    "reduced_sha256": "6722bb1dbc75ffd9f9385da675d2048179844bd587f295f0ffa3ba644a51ac85"
+  },
+  {
+    "key": "2026-09",
+    "iv_names": ["CONJUNTO TERMELETRICO IVINHEMA 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "de289d8c8d8db65b98b4fd99f0a77d5dd809029a34e85b368895815885f83d90",
+    "reduced_sha256": "d09b0347f8eed89f1305d1ba195e28ab974afd0f5e7c709ea29bddbf468471c4"
+  },
+  {
+    "key": "2026-10",
+    "iv_names": ["CONJUNTO TERMELETRICO IVINHEMA 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "62f525c8f3200fa9c1788c3b577ff4b3599e25a304545ec9436531e7975e1184",
+    "reduced_sha256": "e6fe51dda16fff08f4765c8fecd44503602b5f8911fb3aaf7449ef62db424df9"
+  },
+  {
+    "key": "2026-11",
+    "iv_names": ["CONJUNTO TERMELETRICO IVINHEMA 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "37181317fc6509ba83aecdbdfc6cb2256405648f47d7dd31569ba3f560b8bdfb",
+    "reduced_sha256": "259d1559cc371c0a45d425414cab4e924f5dbbf0fbfc947b64c4e23819ad4c30"
+  },
+  {
+    "key": "2026-12",
+    "iv_names": ["CONJUNTO TERMELETRICO IVINHEMA 2"],
+    "iv_name_matches_with_different_id": 0,
+    "subsystems_for_rr": ["N"],
+    "subsystems_for_iv": ["SE"],
+    "source_sha256": "4f8628b8515a9dd9e8f46d4042b9405911e59d4712f364244d478473b11563e3",
+    "reduced_sha256": "073d633cb24da61d4c8fe9643947a3c33eedf7b4f5909b0f7a3e8c58c72a573a"
+  }
+]
