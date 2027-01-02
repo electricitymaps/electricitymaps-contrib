@@ -91,12 +91,13 @@ def retry_policy(retry_policy: Retry):
                 old_adapters = deepcopy(session.adapters)
             session.mount("https://", HTTPAdapter(max_retries=retry_policy))
             session.mount("http://", HTTPAdapter(max_retries=retry_policy))
-            result = f(*args, **kwargs)
-            del session.adapters["https://"]
-            del session.adapters["http://"]
-            if old_adapters is not None:
-                session.adapters.update(old_adapters)
-            return result
+            try:
+                return f(*args, **kwargs)
+            finally:
+                del session.adapters["https://"]
+                del session.adapters["http://"]
+                if old_adapters is not None:
+                    session.adapters.update(old_adapters)
 
         return wrapped_f
 
